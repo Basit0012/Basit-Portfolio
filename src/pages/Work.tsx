@@ -10,6 +10,7 @@ const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', y
 export function Work({ of: w, github }: { of: Project | Game; github: Github }) {
   const watch = useWatch()
   const game = 'video' in w || !('chart' in w) ? (w as Game) : undefined
+  const project = game ? undefined : (w as Project)
   const all: (Project | Game)[] = game ? games : projects
   const place = all.indexOf(w)
   const home = game ? '/games' : '/projects'
@@ -29,6 +30,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
               {updated && <p>Code last changed {date.format(new Date(updated))}</p>}
               <p className="sheet-do">
                 {game?.video && <button type="button" className="button" onClick={() => watch(game)}><PlayIcon /> Watch gameplay</button>}
+                {project?.live && <Out className="button" href={project.live}>Open the website</Out>}
               </p>
             </div>
           </div>
