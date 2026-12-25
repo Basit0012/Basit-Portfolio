@@ -23,3 +23,16 @@ test('text is easy to read in the light theme', () => {
 test('text is easy to read in the dark theme', () => {
   for (const paper of [dark.bg, dark.card, dark.shade]) for (const ink of [dark.ink, dark.soft]) readable(ink, paper)
 })
+
+test('black words are easy to read on orange, yellow and green', () => {
+  for (const name of ['orange', 'yellow', 'green']) readable(light.black, light[name])
+})
+
+test('white words are easy to read on red and blue', () => {
+  for (const name of ['red', 'blue']) readable('#ffffff', light[name])
+})
+
+test('the outline that shows where the keyboard is stands out in both themes', () => {
+  readable(light.focus, light.bg, 3)
+  readable(dark.focus, dark.bg, 3)
+})
