@@ -74,4 +74,8 @@ export default function Call({ onClose }: { onClose: () => void }) {
     }
   }
 
+  const today = dayOf(new Date())
+  const days = weeks()
+  const times = free?.get(day) ?? []
+
 }
