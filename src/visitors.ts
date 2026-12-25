@@ -30,3 +30,8 @@ function myId() {
   }
 }
 
+/** Says "I'm here" now and every half minute while the page is being looked at, and "I've left" on the way out. */
+export function countMe() {
+  if (!window.isSecureContext) return () => {} // no random ids there
+  const id = myId()
+}
