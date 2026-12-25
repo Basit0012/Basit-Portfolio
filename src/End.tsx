@@ -97,6 +97,7 @@ export function End() {
           <p className="footer-ask">Convinced yet?</p>
           <div className="footer-do">
             <a className="button" href={`mailto:${links.email}`}>Email me</a>
+            {canBook && <button type="button" className="button is-quiet" onClick={call}>Book a call</button>}
           </div>
         </div>
       </div>
