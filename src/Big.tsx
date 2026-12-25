@@ -94,6 +94,9 @@ function useLean<T extends HTMLElement>() {
   useEffect(() => {
     if (wantsLess() || !matchMedia('(hover: hover)').matches || !box.current!.querySelector('.prop')) return
     const el = box.current!
+    let frame = 0
+    let last = 0
+    let [x, y, toX, toY] = [0, 0, 0, 0]
   }, [])
   return box
 }
