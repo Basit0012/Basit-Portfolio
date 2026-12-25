@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
+import { games, projects } from './data'
 import type { Github } from './live'
 import { Home } from './pages/Home'
 import { Projects } from './pages/Projects'
+import { Work } from './pages/Work'
 
 export type Page = {
   path: string
@@ -24,4 +26,5 @@ export const pages: Page[] = [
     description: 'Web apps, AI agents, games and tools by Basit. Four of them with the full story: how they work, the hard part, and what is still missing.',
     draw: (github) => <Projects github={github} />,
   },
+  ...projects.map((p) => ({ path: `/projects/${p.slug}`, title: `${p.name}, a project by Basit`, description: p.what, draw: (github: Github) => <Work key={p.slug} of={p} github={github} /> })),
 ]
