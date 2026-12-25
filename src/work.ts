@@ -170,6 +170,7 @@ export const stories: Record<string, Story> = {
     choices: [
       ['Parts that don’t know each other', 'The lava only announces that it did damage. The screen listens and shows the warning, so either can change without breaking the other.'],
       ['A curve through a few points', 'A Catmull-Rom spline turns a handful of points into a smooth road for the opening drive. That drive is switched off in the current scene.'],
+      ['Sound that follows speed', 'The engine’s pitch rises as you go faster.'],
     ],
     shots: [],
     missing: [],
