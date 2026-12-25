@@ -40,6 +40,7 @@ export const Home = ({ github }: { github: Github }) => (
     <section className="picks wrap" aria-labelledby="picks">
       <div className="picks-head">
         <h2 id="picks">Start with these</h2>
+        <a href="/projects">See all projects</a>
       </div>
       <ol>
         {picks.map((p) => (
@@ -59,7 +60,6 @@ export const Home = ({ github }: { github: Github }) => (
           </li>
         ))}
       </ol>
-      <p className="picks-all"><a href="/projects">See all projects</a></p>
     </section>
 
     <nav className="doors wrap" aria-label="More">
