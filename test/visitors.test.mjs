@@ -97,3 +97,7 @@ test('someone heard from just in time is still here', () => {
   countHere(visit(one), book, 0)
   assert.equal(countHere(visit(two), book, AWAY).here, 2)
 })
+
+test('one missed heartbeat does not make anyone leave', () => {
+  assert.ok(AWAY > 2 * 30_000)
+})
