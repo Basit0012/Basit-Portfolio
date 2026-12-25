@@ -14,3 +14,15 @@ test('no phone number is written in the CV facts', () => {
 test('no grades are written in the CV facts', () => {
   assert.doesNotMatch(words, /\bCGPA\b|\bGPA\b|\d\.\d+\s*\/\s*10\b/i)
 })
+
+test('every project a CV asks for exists', () => {
+  each(({ projects, beside = [] }, name) => {
+    for (const [key] of [...projects, ...beside]) assert.ok(cv.projects[key], `${name}: ${key}`)
+  })
+})
+
+test('every group of skills a CV asks for exists', () => {
+  each(({ skills }, name) => {
+    for (const key of skills) assert.ok(cv.skills[key], `${name}: ${key}`)
+  })
+})
