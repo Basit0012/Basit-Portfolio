@@ -62,6 +62,7 @@ export const stories: Record<string, Story> = {
       ['No AI in the matching', 'Seven answers and seven fixed weights, with sleep counting most at 22%. The same two students always get the same score, and it can be explained.'],
       ['Groups move together', 'All the beds for a group are claimed in one step. If the room is one bed short, nobody is moved.'],
       ['Answers stay private', 'Other students see one match percentage. They never see how you answered.'],
+      ['A drawn floor plan', 'Each floor is an SVG with its corridor, doors and beds, so you can see which beds are free before you choose.'],
     ],
     shots: [],
     missing: [],
