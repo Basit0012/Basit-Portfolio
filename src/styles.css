@@ -536,6 +536,7 @@ article + footer { padding-top: 72px; }
   .hero .photo { position: relative; right: auto; justify-self: end; width: 80vw; margin: -13vw -20px 0 0; }
   .hero-text { align-self: start; max-width: none; padding: 24px 0 40px; }
   .hero-say { font-size: 25px; }
+  .band { padding-top: 112px; }
   .project { padding: 20px 16px; }
   .project h3 { font-size: 28px; }
   .list li > button { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 10px 0; }
