@@ -276,6 +276,7 @@ export const stories: Record<string, Story> = {
     built: [
       ['The guardian', 'A behaviour tree with three plans: catch you within 1.4 m, chase you within 8 m, or go on patrol.'],
       ['The island', 'Land made from Perlin noise when the game starts.'],
+      ['You', 'Run, jump, look around freely and carry a torch.'],
     ],
     hard: {
       title: 'Finding a way across an island that didn’t exist a second ago',
