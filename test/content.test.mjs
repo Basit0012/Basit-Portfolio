@@ -54,3 +54,7 @@ test('every 3D file is a whole GLB, not one cut short', () => {
 test('no 3D file carries a folder path or a person’s name from my computer', () => {
   for (const m of turnable) assert.doesNotMatch(JSON.stringify(glb(m.file).json), /[A-Z]:\\|\/Users\/|BASIT\\/i, m.file)
 })
+
+test('3D files need nothing from outside', () => {
+  for (const m of turnable) for (const part of [...(glb(m.file).json.buffers ?? []), ...(glb(m.file).json.images ?? [])]) assert.ok(!part.uri || part.uri.startsWith('data:'), m.file)
+})
