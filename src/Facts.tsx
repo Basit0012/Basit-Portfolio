@@ -45,3 +45,5 @@ export function Clock({ says }: { says?: boolean }) {
   return <>Hyderabad, {time}. {hour >= 1 && hour < 7 ? 'I’m asleep. The website isn’t.' : 'Good time to write.'}</>
 }
 
+const say = (n: number) => n.toLocaleString('en-IN')
+
