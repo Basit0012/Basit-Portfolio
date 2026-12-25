@@ -123,3 +123,10 @@ test('the guardian catches you at arm’s length, and stops running', () => {
   assert.equal(g.tick({ x: g.x + 1, z: g.z }, 1 / 60), 'catch')
   assert.equal(g.moving, false)
 })
+
+test('a chase brings the guardian closer to someone who stands still', () => {
+  const g = new Guardian()
+  const you = { x: g.x + 6, z: g.z }
+  live(g, you, 2)
+  assert.equal(g.branch, 'catch')
+})
