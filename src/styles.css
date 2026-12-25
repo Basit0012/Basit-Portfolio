@@ -474,7 +474,9 @@ article + footer { padding-top: 72px; }
 [data-nav] .island { view-transition-name: menu; }
 [data-nav]::view-transition-group(menu) { z-index: 2; }
 [data-nav='go']::view-transition-new(root) { animation: page-in 0.55s cubic-bezier(.3, .9, .25, 1); }
+[data-nav='go']::view-transition-old(root) { animation: page-under 0.55s cubic-bezier(.3, .9, .25, 1) forwards; }
 @keyframes page-in { from { transform: translateY(100vh); } }
+@keyframes page-under { to { transform: translateY(-12vh); filter: brightness(0.6); } }
 
 @media (max-width: 980px) {
   .list { --stacked: 1; min-height: 0; }
