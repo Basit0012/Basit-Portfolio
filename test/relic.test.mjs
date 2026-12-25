@@ -62,3 +62,7 @@ test('the island sinks to sea level at its corners', () => {
 test('no part of the island goes below the sea', () => {
   assert.ok(Math.min(...terrain(5, all)) >= 0)
 })
+
+test('without noise the middle of the island is a plain two metres high', () => {
+  assert.equal(terrain(5, [false, false, false])[middle], 2)
+})
