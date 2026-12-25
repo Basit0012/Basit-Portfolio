@@ -45,6 +45,15 @@ function Pushable() {
       frame = moving ? requestAnimationFrame(move) : 0
       if (!moving) last = 0
     }
+    push.current = (letter, lean, hop) => {
+      all.forEach((l, i) => {
+        const share = [1, 0.38, 0.12][Math.abs(i - letter)] ?? 0
+        l.turn = Math.max(-230, Math.min(230, l.turn + lean * share))
+        l.rise = Math.min(1.6, l.rise + hop * share)
+      })
+      frame ||= requestAnimationFrame(move)
+    }
+    return () => cancelAnimationFrame(frame)
   }, [])
 
 }
