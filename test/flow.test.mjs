@@ -47,3 +47,7 @@ test('every box fits inside its diagram', () => {
 test('no diagram is taller than its boxes need', () => {
   each(({ steps, height }, name) => assert.equal(height, Math.max(...steps.map((s) => s.y)) + 44, name))
 })
+
+test('every diagram ends in a box that looks like an end', () => {
+  each(({ steps }, name) => assert.ok(steps.some((s) => s.look === 'end'), name))
+})
