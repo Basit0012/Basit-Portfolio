@@ -49,6 +49,7 @@ export const stories: Record<string, Story> = {
     numbers: [
       ['201', 'automated tests'],
       ['14', 'hostels, mapped down to each bed'],
+      ['7', 'habits in every match score'],
     ],
     hard: {
       title: 'Two people, one bed, the same second',
