@@ -144,7 +144,9 @@ export const stories: Record<string, Story> = {
       ['Every change is undone', 'Each loop may change one thing in the building. The change is put back completely before the next loop, so mistakes can’t pile up.'],
       ['Saves with a spare', 'Each save keeps a backup file, so a damaged one can be recovered.'],
     ],
-    shots: [],
+    shots: [
+      { src: '/media/hall-exterior.webp', alt: 'Rainy night outside a building with a lit sign reading Marrow Point Residences', says: 'Marrow Point Residences' },
+    ],
     missing: [],
   },
 }
