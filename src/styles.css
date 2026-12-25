@@ -216,6 +216,18 @@ section.github { padding-top: 96px; }
 .inside { padding-top: 88px; }
 .inside > h3 { margin-bottom: 12px; font: 400 44px/1.05 var(--display); letter-spacing: 0; text-transform: uppercase; }
 .inside h4 { margin: 0; font: 400 28px/1.15 var(--display); text-transform: uppercase; }
+.island3d { --wide: min(100vw - 56px, 1040px); width: var(--wide); margin: 28px 0 16px calc((100% - var(--wide)) / 2); border-radius: 18px; background: #131d29; color: #eef3f7; overflow: hidden; }
+.island3d-view { position: relative; aspect-ratio: 1040 / 500; background: linear-gradient(#0c131c, #1d2d3d); }
+.island3d-view > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.4s; }
+.island3d-view .stage-canvas { cursor: default; touch-action: pan-y; }
+.island3d-view .stage-canvas:active { cursor: default; }
+.is-live .island3d-view > img { opacity: 0; }
+.island3d-count { position: absolute; top: 18px; right: 22px; font-size: 14px; font-weight: 550; pointer-events: none; }
+.island3d .stage-picks { margin: 16px auto 0; background: #0b121a; }
+.island3d-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; align-items: center; min-height: 168px; padding: 20px 28px 24px; }
+.island3d-info p { margin-top: 6px; max-width: 58ch; color: #c3cfd9; font-size: 15px; line-height: 1.5; }
+.island3d-info .card-links { margin-top: 8px; color: #fff; }
+.island3d :focus-visible { outline-color: #ffd36b; }
 .demo { padding-top: 0; overflow: hidden; }
 .demo:hover { translate: none; }
 .demo-view { position: relative; margin: 0 -24px 20px; aspect-ratio: 512 / 440; background: rgb(255 255 255 / 0.2); }
