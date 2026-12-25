@@ -35,3 +35,9 @@ test('the noise is flat on whole numbers, so grid lines never show', () => {
 test('the noise has no sudden steps', () => {
   for (let x = 0; x < 12; x += 0.01) assert.ok(Math.abs(perlin(x, 4.3) - perlin(x + 0.01, 4.3)) < 0.03)
 })
+
+test('the grid runs from one shore to the other', () => {
+  assert.equal(toWorld(0), -SPAN / 2)
+  assert.equal(toWorld(GRID - 1), SPAN / 2)
+  assert.equal(toWorld((GRID - 1) / 2), 0)
+})
