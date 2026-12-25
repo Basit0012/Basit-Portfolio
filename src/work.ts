@@ -48,6 +48,7 @@ export const stories: Record<string, Story> = {
     role: 'Built with one teammate. I wrote most of the code',
     numbers: [
       ['201', 'automated tests'],
+      ['14', 'hostels, mapped down to each bed'],
     ],
     hard: {
       title: 'Two people, one bed, the same second',
