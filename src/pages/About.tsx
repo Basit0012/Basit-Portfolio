@@ -25,6 +25,10 @@ function Canvas() {
       <div className="canvas-pick">
         <img src="/media/me.webp" alt="Basit" width={440} height={480} />
         <span className="canvas-frame" aria-hidden="true"><i /><i /><i /><i /><span className="canvas-size" /></span>
+        <span className="canvas-cursor" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="20" height="20"><path d="M2 2l6.2 16 2.5-6.8L17.5 8.6z" fill="currentColor" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" /></svg>
+          <b>Basit</b>
+        </span>
       </div>
     </div>
   )
