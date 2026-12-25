@@ -21,7 +21,7 @@ export type Page = {
 
 export const pages: Page[] = [
   {
-    path: '/', title: 'Basit, software developer from Hyderabad', picture: '/media/me.webp',
+    path: '/', title: 'Basit, software developer from Hyderabad',
     description: 'Basit is a software developer from Hyderabad. Web systems, Unity games with gameplay videos, and Blender models you can turn in 3D. Open to internships.',
     draw: (github) => <Home github={github} />,
   },
