@@ -51,6 +51,9 @@ function show(path: string, way: Way, y: number, hash = '', card?: HTMLElement) 
     draw()
   })
   void move.updateCallbackDone.then(arrive, () => {})
+  void move.finished.finally(() => {
+    delete root.dataset.nav
+  })
 }
 
 export function navigate(to: string, card?: HTMLElement) {
