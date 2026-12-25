@@ -323,5 +323,8 @@ export const stories: Record<string, Story> = {
       ['Files you can read', 'Each record is one line with | between its parts. The program refuses that character when you type, so a name can’t break the file.'],
       ['Bad lines are skipped', 'If a line in a file is damaged, the program leaves it out and loads the others.'],
     ],
+    shots: [
+      shot('rental-receipt', 'The program’s own output: a list of three vehicles, then a receipt for a Toyota Corolla rented for 3 days at 55.00 a day, 165.00 in total', 'Three days with a Corolla'),
+    ],
   },
 }
