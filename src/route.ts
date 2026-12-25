@@ -33,5 +33,10 @@ function show(path: string, way: Way, y: number, hash = '', card?: HTMLElement) 
     const target = hash && document.getElementById(hash)
     jumpTo(target ? target.getBoundingClientRect().top + scrollY - 24 : y)
   }
+  const arrive = () => {
+    // Screen readers and the Tab key carry on from the new page's title
+    if (!hash) document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true })
+  }
     draw()
+    return arrive()
 }
