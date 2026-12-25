@@ -203,6 +203,7 @@ export const stories: Record<string, Story> = {
       { src: '/media/hollow-taxi.webp', alt: 'A yellow taxi stopped at a tall wooden village gate at night, its headlights lighting the gate and the pines around it', says: 'The end of the ride' },
       shot('hollow-gate', 'A tall wooden gate over a dark forest road', 'The village gate'),
       shot('hollow-wheel', 'Looking over the taxi’s steering wheel at a road through tall pines', 'The road in'),
+      shot('hollow-yard', 'Rows of pale gravestones under a heavy grey sky', 'The graveyard'),
     ],
     missing: [],
   },
