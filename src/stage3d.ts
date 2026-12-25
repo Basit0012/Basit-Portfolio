@@ -74,7 +74,13 @@ function played(root: Object3D, clip: AnimationClip) {
   const mixer = new AnimationMixer(root)
   const action = mixer.clipAction(clip).setLoop(LoopOnce, 1)
   action.clampWhenFinished = true
+  const restart = (end = false) => {
+    action.reset().play()
+    mixer.setTime(end ? clip.duration : 0)
+  }
+  restart()
   return {
+    restart,
   }
 }
 
