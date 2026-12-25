@@ -23,6 +23,9 @@ export const usePath = () =>
     () => current,
   )
 
+/** Where the visitor had scrolled to is kept with each step of the browser's history. */
+const keepPlace = () => history.replaceState({ ...history.state, y: Math.round(scrollY) }, '')
+
 type Way = 'open' | 'go' | 'back'
 
 function show(path: string, way: Way, y: number, hash = '', card?: HTMLElement) {
