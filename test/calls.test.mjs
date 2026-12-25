@@ -70,3 +70,26 @@ test('it asks for the next four weeks, in the visitor’s time zone', async () =
   assert.equal(days, AHEAD)
   assert.equal(url.searchParams.get('timeZone'), zone())
 })
+
+test('a guest’s name and email never go into an address', async () => {
+  const asked = says(made())
+  await book(kind, start, guest)
+  const { url, method, body } = sent(asked)
+  assert.equal(method, 'POST')
+  assert.equal(url.search, '')
+  assert.deepEqual(JSON.parse(body).attendee, { name: guest.name, email: guest.email, timeZone: zone(), language: 'en' })
+})
+
+test('a guest’s note is sent only when there is one', async () => {
+  const asked = says(made())
+  await book(kind, start, guest)
+  await book(kind, start, { ...guest, about: 'A project' })
+  const [without, withNote] = asked.mock.calls.map((c) => JSON.parse(c.arguments[1].body))
+  assert.ok(!('bookingFieldsResponses' in without))
+  assert.deepEqual(withNote.bookingFieldsResponses, { notes: 'A project' })
+})
+
+test('the call link is shown when it is a secure address', async () => {
+  says(made())
+  assert.equal((await book(kind, start, guest)).link, 'https://meet.test/abc')
+})
