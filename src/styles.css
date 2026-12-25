@@ -336,6 +336,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 }
 @keyframes click {
   0%, 34.9% { scale: 0.2; opacity: 0; }
+  35% { scale: 0.2; opacity: 1; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 }
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
