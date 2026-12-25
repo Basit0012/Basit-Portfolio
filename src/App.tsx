@@ -35,6 +35,10 @@ export function App() {
   const github = useGithub()
   const page = pageAt(usePath())
   const [watching, setWatching] = useState<Watch | null>(null)
+  useEffect(() => {
+    document.title = page.title
+    setWatching(null)
+  }, [page])
 
   return (
     <WatchContext value={setWatching}>
