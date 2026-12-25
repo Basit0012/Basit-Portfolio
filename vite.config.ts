@@ -1,0 +1,25 @@
+import { defineConfig, type Connect, type Plugin } from 'vite'
+import react from '@vitejs/plugin-react'
+// @ts-expect-error plain JavaScript, shared with the live site
+import { GET } from './api/github.mjs'
+
+/** Answers /api/github on this computer the way Vercel does online. */
+function api(): Plugin {
+  let last: { at: number; body: string; status: number } | undefined
+  const answer: Connect.NextHandleFunction = async (_req, res) => {
+    if (!last || last.status !== 200 || Date.now() - last.at > 300_000) {
+      const r: Response = await GET()
+      last = { at: Date.now(), body: await r.text(), status: r.status }
+    }
+    res.statusCode = last.status
+    res.setHeader('Content-Type', 'application/json')
+    res.end(last.body)
+  }
+  return {
+    name: 'github-api',
+    configureServer: (s) => void s.middlewares.use('/api/github', answer),
+    configurePreviewServer: (s) => void s.middlewares.use('/api/github', answer),
+  }
+}
+
+export default defineConfig({ plugins: [react(), api()], server: { port: 5199, strictPort: true } })
