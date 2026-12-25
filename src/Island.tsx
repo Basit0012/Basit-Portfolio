@@ -56,7 +56,7 @@ export function Island() {
     }
   }, [open])
 
-  const here = current ? title(current) : 'Menu'
+  const here = title(current || 'menu')
   return (
     <header ref={island} className={open ? 'island is-open' : 'island'}>
       <a className="island-me" href="#top" aria-label="Basit, back to top" onClick={() => setOpen(false)}>
