@@ -1,9 +1,9 @@
-import { type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Contributions, Count } from './Contributions'
 import { links, projects, type Project } from './data'
 import { Flow } from './Flow'
 import { useGithub } from './live'
-import { useSmoothScroll } from './hooks'
+import { lockScroll, useSmoothScroll } from './hooks'
 import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, TechList, XIcon } from './icons'
 import { Island } from './Island'
 import { Photo } from './Photo'
@@ -47,9 +47,35 @@ function ProjectCard({ project: p, updated }: { project: Project; updated?: stri
   )
 }
 
+/** What the dialog plays: a file from this site, or a YouTube video. */
+type Watch = { name: string; video?: string; youtube?: string }
+
+function Player({ watch, onClose }: { watch: Watch | null; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    if (!watch) return
+    dialog.current?.showModal()
+    lockScroll(true)
+    return () => lockScroll(false)
+  }, [watch])
+  if (!watch) return null
+  return (
+    <dialog ref={dialog} className="player" aria-label={watch.name} onClose={onClose} onClick={(e) => e.target === dialog.current && dialog.current.close()}>
+      {watch.youtube
+        ? <iframe src={`https://www.youtube-nocookie.com/embed/${watch.youtube}?autoplay=1&rel=0`} title={watch.name} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+        : <video src={watch.video} controls autoPlay muted playsInline />}
+      <div>
+        <b>{watch.name}</b>
+        <button type="button" onClick={() => dialog.current?.close()}>Close</button>
+      </div>
+    </dialog>
+  )
+}
+
 export function App() {
   useSmoothScroll()
   const github = useGithub()
+  const [watching, setWatching] = useState<Watch | null>(null)
 
   return (
     <>
@@ -88,6 +114,7 @@ export function App() {
           <Contributions days={github.days} total={github.total} />
         </section>
       </main>
+      <Player watch={watching} onClose={() => setWatching(null)} />
     </>
   )
 }
