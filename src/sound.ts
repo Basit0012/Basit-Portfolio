@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 /** Small interface sounds, made in the browser. They stay off until the visitor turns them on. */
 
@@ -77,6 +77,8 @@ function saved() {
   }
 }
 
+const HOVER = '.project, .card, .film-main, .stage-picks button, .island a, .island button, .links a'
+
 function set(on: boolean) {
   enabled = on
   if (!on) stopTune()
@@ -97,4 +99,29 @@ export function useSoundSwitch() {
     }
   }
   return { on, toggle }
+}
+
+/** Plays a sound for every link and button. An element can ask for its own with data-sound, or for none. */
+export function useSounds() {
+  useEffect(() => {
+    set(saved())
+    let last: Element | null = null
+    const press = (e: MouseEvent) => {
+      const hit = (e.target as Element).closest<HTMLElement>('a, button')
+      if (hit && hit.dataset.sound !== 'none') play((hit.dataset.sound as Sound | undefined) ?? 'tap')
+    }
+    const hover = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      const hit = (e.target as Element).closest(HOVER)
+      if (hit && hit !== last) play('tick')
+      last = hit
+    }
+    document.addEventListener('click', press)
+    document.addEventListener('pointerover', hover)
+    return () => {
+      document.removeEventListener('click', press)
+      document.removeEventListener('pointerover', hover)
+    }
+  }, [])
+  return useSoundSwitch()
 }
