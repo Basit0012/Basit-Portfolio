@@ -33,6 +33,7 @@ export type Project = {
 }
 
 export type Game = {
+  slug: string
   name: string
   what: string
   image?: string
@@ -173,6 +174,7 @@ export const projects: Project[] = [
 
 export const games: Game[] = [
   {
+    slug: 'the-endless-hallway',
     name: 'The Endless Hallway',
     what: 'You walk the same hotel corridor eight times. If something changed, turn back. If not, keep going.',
     image: '/media/hall-exterior.webp',
@@ -186,6 +188,7 @@ export const games: Game[] = [
     code: 'https://github.com/Basit0012/Game/tree/feat/production-vertical-slice',
   },
   {
+    slug: 'magma-ridge',
     name: 'Magma Ridge',
     what: 'Off-road driving through a volcanic valley, with seven gates and lava that eats away at your 4x4.',
     image: '/media/magma-lava.webp',
@@ -199,6 +202,7 @@ export const games: Game[] = [
     code: repo('Magma-Ridge-Off-Road-Simulator'),
   },
   {
+    slug: 'hollow-loop',
     name: 'Hollow Loop',
     what: 'A short horror story told in Hinglish. A taxi drops you at a village that is on no map.',
     image: '/media/hollow-taxi.webp',
@@ -209,6 +213,7 @@ export const games: Game[] = [
     code: repo('HollowLoop'),
   },
   {
+    slug: 'relic-dash',
     name: 'Relic Dash',
     what: 'Collect three relics on an island before its guardian catches you.',
     image: '/media/relic-chase.webp',
