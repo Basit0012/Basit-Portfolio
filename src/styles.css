@@ -518,6 +518,7 @@ article + footer { padding-top: 72px; }
   .pick-shot { aspect-ratio: 16 / 10; margin: 0 0 0 24px; }
   .split > h2 { position: static; }
   .doors > div { grid-template-columns: 1fr; }
+  .hero-grid { row-gap: 20px; }
   .door-top:has(.door-count) { aspect-ratio: auto; padding: 14px 0 10px; }
   .games { gap: 48px; }
   .project-cards, .film { grid-template-columns: 1fr; }
