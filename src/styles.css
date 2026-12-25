@@ -529,7 +529,6 @@ article + footer { padding-top: 72px; }
   .list li > button { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 10px 0; }
   .list li > button span:last-child { display: none; }
   .preview-body { padding: 20px 16px; }
-  .photo { width: 136px; }
   .film-name { position: static; display: block; padding: 16px; background: #17171a; }
   .film-name b { font-size: 28px; }
   .film-wide { aspect-ratio: 1.25; }
