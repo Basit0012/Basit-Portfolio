@@ -33,4 +33,5 @@ export const pages: Page[] = [
     description: 'Four Unity 6 games by Basit, with gameplay videos and parts you can try in the browser.',
     draw: () => <Games />,
   },
+  ...games.map((g) => ({ path: `/games/${g.slug}`, title: `${g.name}, a Unity game by Basit`, description: g.what, draw: (github: Github) => <Work key={g.slug} of={g} github={github} /> })),
 ]
