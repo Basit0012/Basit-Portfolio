@@ -205,9 +205,6 @@ h1:focus { outline: none; }
 .island-cta:active { scale: 0.97; }
 .island-menu { display: none; }
 
-.intro { display: grid; grid-template-columns: 1fr auto; gap: 28px 24px; align-items: end; padding-top: 104px; }
-.intro h1 { font-size: 60px; font-weight: 620; line-height: 1; letter-spacing: -0.05em; }
-.intro h1 + p { margin-top: 12px; color: var(--soft); }
 .open { margin-top: 4px; }
 .open a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-weight: 550; text-decoration: none; }
 .open a::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #22a565; box-shadow: 0 0 0 4px color-mix(in srgb, #22a565 22%, transparent); }
@@ -537,8 +534,6 @@ article + footer { padding-top: 72px; }
   .list li > button { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 10px 0; }
   .list li > button span:last-child { display: none; }
   .preview-body { padding: 20px 16px; }
-  .intro { padding-top: 88px; gap: 20px 12px; }
-  .intro h1 { font-size: 46px; }
   .photo { width: 136px; }
   .film-name { position: static; display: block; padding: 16px; background: #17171a; }
   .film-name b { font-size: 28px; }
