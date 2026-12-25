@@ -100,6 +100,7 @@ h1:focus { outline: none; }
 .door > span:last-child b { font: 400 clamp(40px, 4.4vw, 64px)/1.1 var(--display); text-transform: uppercase; }
 .door.is-green { background: var(--green); color: #17171a; }
 .door.is-green img { inset: 0 0 24%; height: 76%; object-fit: contain; }
+.door.is-green::before { display: none; }
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
 .band-title { display: flex; align-items: start; }
