@@ -11,3 +11,5 @@ const sheets: Record<string, Sheet> = {
   '/about': { word: 'About', colour: 'blue', model: '3d/table' },
 }
 const picture = (path: string) => `/media/${sheets[path].model}.webp`
+export const hasCurtain = (path: string) => path in sheets
+
