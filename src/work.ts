@@ -186,6 +186,7 @@ export const stories: Record<string, Story> = {
     numbers: [
       ['7', 'days from start to finish'],
       ['5', 'parts: flight, taxi, village, gate, ending'],
+      ['1', 'key to find in the dark'],
     ],
     hard: {
       title: 'Handing the game over halfway through a ride',
