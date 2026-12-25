@@ -1,6 +1,6 @@
 import { Prop, Ring } from '../Big'
 import { Clip } from '../Clip'
-import { film, links, repo } from '../data'
+import { film, links, models, repo } from '../data'
 import { PlayIcon } from '../icons'
 import { Band, Out, useWatch } from '../parts'
 import { Stage } from '../Stage'
@@ -34,7 +34,7 @@ const things = {
 
 export const Blender = () => (
   <>
-    <Band title="Blender" colour="green">A short night scene, and models you can pick up and turn right here on the page.</Band>
+    <Band title="Blender" on={things} count={[models.length, 'models to turn']} colour="green">A short night scene, and models you can pick up and turn right here on the page.</Band>
     <div className="wrap">
       <section>
         <h2>Pick one and turn it</h2>
