@@ -13,6 +13,10 @@ export type Watch = { name: string; video?: string; youtube?: string }
 export const WatchContext = createContext<(w: Watch) => void>(() => {})
 export const useWatch = () => useContext(WatchContext)
 
+/** Opens the calendar to book a call with me. */
+export const CallContext = createContext<() => void>(() => {})
+export const useCall = () => useContext(CallContext)
+
 /** A word ringed in red pen. The ring draws itself once the page opens. */
 export const Circled = ({ children }: { children: ReactNode }) => (
   <span className="circled">
