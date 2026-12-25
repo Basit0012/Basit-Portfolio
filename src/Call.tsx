@@ -92,6 +92,8 @@ export default function Call({ onClose }: { onClose: () => void }) {
           <div className="call-done" role="status">
             <h3 ref={step} tabIndex={-1}>{booked.waits ? 'Nearly there' : 'See you then'}</h3>
             <p className="call-when">{longDay(booked.start)}<br />{clock(booked.start)} to {clock(booked.end)}</p>
+            <p>{practice ? 'On the live site, the invitation goes out by email now.' : booked.waits ? 'I’ll confirm it, and then the invitation lands in your inbox.' : 'The invitation is on its way to your inbox, with links to move or cancel it.'}</p>
+            {booked.link && <a className="button" href={booked.link} target="_blank" rel="noreferrer">Open the call link</a>}
           </div>
       </div>
     </dialog>
