@@ -43,6 +43,10 @@ export function countMe() {
     opened = false
     try {
       const r = await fetch('/api/visitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, opened: first }) })
+      if (!r.ok) {
+        off = true // no counter connected: don't ask again
+        return
+      }
     } catch {
     }
   }
