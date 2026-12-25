@@ -161,7 +161,7 @@ export const MagmaDemo = () => (
 )
 
 export const HallwayDemo = () => (
-  <Demo name="Try to catch it moving" colour="violet" focus load={loadSight} label="A room from above. You turn your torch, and the Observer vanishes when you look straight at it">
+  <Demo name="Try to catch it moving" colour="red" focus load={loadSight} label="A room from above. You turn your torch, and the Observer vanishes when you look straight at it">
     <p>This is a room from above, and the light is your torch. Point where you want to look.</p>
     <p>Look away and the Observer walks. Look straight at it and it’s gone.</p>
     <p className="card-links"><Source href={`${hallway}/Observer/ObserverVisionDetector.cs`}>ObserverVisionDetector.cs</Source><Source href={`${hallway}/Observer/ObserverTeleportValidator.cs`}>ObserverTeleportValidator.cs</Source></p>
