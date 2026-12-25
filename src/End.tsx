@@ -13,5 +13,11 @@ function Pushable() {
   const name = useRef<HTMLParagraphElement>(null)
   const push = useRef((_letter: number, _lean: number, _hop: number) => {})
 
+  useEffect(() => {
+    if (wantsLess()) return
+    const all = [...name.current!.querySelectorAll('span')].map((el) => ({ el: el as HTMLElement, lean: 0, turn: 0, up: 0, rise: 0 }))
+    const king = name.current!.querySelector('img')!.parentElement!
+  }, [])
+
 }
 
