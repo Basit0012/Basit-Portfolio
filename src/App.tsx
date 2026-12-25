@@ -1,5 +1,5 @@
-import { links } from './data'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { End } from './End'
 import { lockScroll, useSmoothScroll } from './hooks'
 import { Island } from './Island'
 import { useGithub } from './live'
@@ -52,13 +52,7 @@ export function App() {
       <a className="skip" href="#main">Skip to the page</a>
       <Island />
       <main id="main" key={page.path}>{page.draw(github)}</main>
-      <footer>
-        <div className="wrap">
-          <p className="footer-ask">Convinced yet?</p>
-          <a className="button" href={`mailto:${links.email}`}>Email me</a>
-          <Contacts />
-        </div>
-      </footer>
+      <End />
       <Player watch={watching} onClose={() => setWatching(null)} />
       {calling && <Suspense><Call onClose={() => setCalling(false)} /></Suspense>}
     </WatchContext>
