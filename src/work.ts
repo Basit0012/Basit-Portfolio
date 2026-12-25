@@ -78,6 +78,7 @@ export const stories: Record<string, Story> = {
     numbers: [
       ['3', 'ways to answer: from memory, the web or your files'],
       ['94', 'tests written for the server'],
+      ['60 s', 'at most for each call to the model'],
     ],
     hard: {
       title: 'Sources that can’t be made up',
