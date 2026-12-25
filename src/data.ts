@@ -14,8 +14,8 @@ export const links = {
 
 /** One page each, made from cv/facts.mjs. */
 export const cvs = [
-  { name: 'Software CV', what: 'Web systems, AI agents and the tests behind them', href: '/cv/Md_Abdul_Basit_Software_Developer.pdf' },
-  { name: 'Games CV', what: 'Unity, C# and Blender', href: '/cv/Md_Abdul_Basit_Unity_Game_Developer.pdf' },
+  { name: 'Software CV', what: 'Web systems, AI agents and the tests behind them', href: '/cv/Md_Abdul_Basit_Software_Developer.pdf', plain: '/cv/Md_Abdul_Basit_Resume_Software_Engineer.pdf' },
+  { name: 'Games CV', what: 'Unity, C# and Blender', href: '/cv/Md_Abdul_Basit_Unity_Game_Developer.pdf', plain: '/cv/Md_Abdul_Basit_Resume_Game_Developer.pdf' },
 ]
 
 export const repo = (name: string) => `${links.github}/${name}`

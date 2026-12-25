@@ -70,7 +70,7 @@ export const About = ({ github }: { github: Github }) => (
       <section className="split">
         <h2>CV</h2>
         <ul className="rows">
-          {cvs.map((c) => <li key={c.name}><div><Out href={c.href}>{c.name}</Out><p>{c.what}</p></div><span>One page, PDF</span></li>)}
+          {cvs.map((c) => <li key={c.name}><div><Out href={c.href}>{c.name}</Out><p>{c.what}. <Out href={c.plain} label={`${c.name}, plain version`}>Plain version</Out></p></div><span>One page, PDF</span></li>)}
         </ul>
       </section>
       <section className="split">
