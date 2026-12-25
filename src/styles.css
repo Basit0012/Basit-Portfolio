@@ -759,6 +759,7 @@ h2 + p + .call-zone { margin-top: auto; }
 .call-times button { min-height: 48px; border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--line); background: none; color: inherit; font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s, color 0.2s; }
 .call-times button:hover { box-shadow: none; background: var(--yellow); color: var(--black); }
 .call-wait { color: var(--soft); }
+.call form { display: grid; gap: 16px; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
 .player::backdrop { background: rgb(0 0 0 / 0.75); }
