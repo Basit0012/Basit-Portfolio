@@ -154,8 +154,6 @@ h1:focus { outline: none; }
 .open a::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #22a565; box-shadow: 0 0 0 4px color-mix(in srgb, #22a565 22%, transparent); }
 .open a:hover { text-decoration: underline; }
 
-.photo::before { content: ''; position: absolute; inset: auto 0 0; aspect-ratio: 1; border-radius: 50%; background: var(--avatar); animation: circle 0.7s var(--out) backwards; }
-@keyframes circle { from { scale: 0; } }
 /* My photo comes up in front of my name. After that I lean toward the pointer. */
 /* The cut-out ends in a circle, so it stops at the shoulders, where it is widest */
 .photo { --x: 0; --y: 0; aspect-ratio: 440 / 338; overflow: hidden; }
