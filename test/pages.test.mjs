@@ -1,0 +1,20 @@
+// Every page as it is written into HTML: what search engines and screen readers get before any script runs.
+import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
+import { test } from 'node:test'
+import { load } from './load.mjs'
+
+const { facts, html, missing, pages } = await load('/src/prerender.tsx')
+const { pageAt } = await load('/src/pages/index.tsx')
+const { hasCurtain } = await load('/src/lib/curtain.ts')
+const { links } = await load('/src/content/data.ts')
+const site = 'https://site.test'
+const all = [...pages, missing].map((page) => ({ page, path: page.path, text: html(page) }))
+const each = (check) => all.forEach((one) => check(one.text, one.path, one.page))
+const tags = (text, name) => [...text.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'g'))].map(([tag]) => tag)
+const of = (tag, name) => new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1]
+const plain = (text) => text.replace(/<[^>]*>/g, '').trim()
+
+test('no two pages share an address', () => {
+  assert.equal(new Set(pages.map((p) => p.path)).size, pages.length)
+})
