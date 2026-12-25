@@ -51,4 +51,5 @@ const say = (n: number) => n.toLocaleString('en-IN')
 export function Visitors() {
   const t = useTraffic()
   const { open, around, button } = usePopup()
+  if (!t) return <div className="is-waiting" aria-hidden="true"><dt>Visitors</dt><dd>&nbsp;</dd></div>
 }
