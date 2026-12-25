@@ -195,7 +195,7 @@ h1:focus { outline: none; }
 .tile:hover .tile-shot { translate: 8px -8px; }
 .tile-text { display: flex; flex: 1; flex-direction: column; padding: clamp(20px, 2.6vw, 34px) clamp(20px, 3.4vw, 44px) clamp(24px, 3vw, 40px); }
 .tile-kind { font-weight: 600; }
-.tile :is(h2, h3) { margin: 4px 0 12px; }
+.tile :is(h2, h3) { margin: 4px 0 12px; font: 400 clamp(42px, 5.2vw, 72px)/1.05 var(--display); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
