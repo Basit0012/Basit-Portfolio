@@ -144,6 +144,12 @@ section.github { padding-top: 96px; }
 .shade-0 { fill: var(--none); } .shade-1 { fill: var(--a); } .shade-2 { fill: var(--b); } .shade-3 { fill: var(--c); } .shade-4 { fill: var(--d); }
 .graph rect:hover { stroke: var(--ink); stroke-width: 1.5; }
 
+.tech { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; padding-top: 8px; color: var(--soft); font-size: 13px; }
+.tech li { display: inline-flex; align-items: center; gap: 5px; }
+.card-links { display: flex; gap: 18px; }
+.card .card-links, .card-links { color: var(--ink); font-size: 14px; font-weight: 600; }
+.card-links a { padding: 4px 0; }
+
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 @media (max-width: 700px) {
