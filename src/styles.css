@@ -230,6 +230,7 @@ h2 { margin-bottom: 20px; font-size: 22px; font-weight: 650; }
 .project h3 a, .game h2 a { text-decoration: none; }
 .project h3 a::after, .game h2 a::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
 .project h3 a:focus-visible, .game h2 a:focus-visible { outline: none; }
+.project h3 a:focus-visible::after, .game h2 a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 3px; }
 .project.is-orange { background: var(--orange); }
 .project.is-yellow { background: var(--yellow); }
 .project.is-violet { background: var(--violet); }
