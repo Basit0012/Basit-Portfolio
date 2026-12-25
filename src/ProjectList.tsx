@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { Clip } from './Clip'
-import { games, more, projects, repo, type Colour, type Game } from './data'
+import { extra, games, more, projects, repo, type Colour, type Game, type Project } from './data'
 import { BEAT, Flow, turns, type FlowChart } from './Flow'
 import { PlayIcon, SoundOffIcon, SoundOnIcon } from './icons'
 import type { Repo } from './live'
@@ -14,6 +14,7 @@ const line = (p: Project): Entry => ({ ...p, made: p.tech.join(', '), page: `/pr
 const entries: Entry[] = [
   ...projects.map(line),
   ...games.map((g) => ({ name: g.name, kind: 'Game', what: g.what, made: g.tech.join(', '), colour: g.colour, game: g, code: g.code, page: `/games/${g.slug}` })),
+  ...extra.map(line),
   ...more,
 ]
 
