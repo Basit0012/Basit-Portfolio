@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type FocusEvent, type ReactNode } from 'react'
+import { useEffect, useRef, type CSSProperties, type FocusEvent, type ReactNode } from 'react'
 import { travelTo } from './hooks'
 
 /**
@@ -9,6 +9,24 @@ import { travelTo } from './hooks'
 export function Ride({ title, count, children }: { title: string; count: number; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLUListElement>(null)
+
+  // Firefox and older Safari can't tie an animation to the scroll position yet, so there a few lines do it
+  useEffect(() => {
+    if (CSS.supports('animation-timeline: view()')) return
+    const el = box.current!
+    const move = () => {
+      const room = el.offsetHeight - innerHeight
+      const done = room > 0 ? Math.max(0, Math.min(1, -el.getBoundingClientRect().top / room)) : 0
+      el.style.setProperty('--done', String(done))
+    }
+    move()
+    addEventListener('scroll', move, { passive: true })
+    addEventListener('resize', move)
+    return () => {
+      removeEventListener('scroll', move)
+      removeEventListener('resize', move)
+    }
+  }, [])
 
   // With the Tab key: scroll the page to where the card being visited is in view
   const follow = (e: FocusEvent) => {
