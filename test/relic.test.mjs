@@ -93,3 +93,7 @@ test('no relic lies in the pond', () => {
 test('no relic is stuck inside a tree', () => {
   for (const r of relics) for (const t of trees) assert.ok(apart(r, t) > 1, JSON.stringify([r, t]))
 })
+
+test('no tree grows in the pond', () => {
+  for (const t of trees) assert.ok(apart(t, pond) > pond.radius)
+})
