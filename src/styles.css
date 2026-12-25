@@ -263,6 +263,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .band { padding: 116px 0 clamp(36px, 4.4vw, 60px); }
 .band-title { display: flex; align-items: start; }
 .band > .wrap { container-type: inline-size; }
+.band-foot { display: flex; align-items: start; justify-content: space-between; gap: 24px 56px; }
 .band-count { margin: 0.35em 0 0 0.3em; font: 400 clamp(24px, 4vw, 56px)/1 var(--display); }
 .band p { max-width: 46ch; margin-top: 20px; font-size: clamp(19px, 1.9vw, 25px); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
 :root[data-theme='dark'] .band { padding-bottom: 0; }
