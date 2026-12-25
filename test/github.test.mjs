@@ -104,3 +104,10 @@ test('the site’s own address answers with the year, kept for an hour', async (
   assert.equal(said.status, 200)
   assert.match(said.headers.get('cache-control'), /s-maxage=3600/)
 })
+
+test('when GitHub is down the answer says so, and is not kept', async () => {
+  answer([repo()], '')
+  const said = await GET()
+  assert.equal(said.status, 502)
+  assert.equal(said.headers.get('cache-control'), null)
+})
