@@ -10,6 +10,8 @@ import { Talk } from '../Talk'
 import { shown, Tile, Tiles } from '../Tile'
 
 const first = ['metriverify', 'hostel-allocation', 'the-endless-hallway'].map(shown)
+const others = games.filter((g) => !first.some((f) => f.name === g.name))
+
 }
 
 export const Home = ({ github }: { github: Github }) => (
