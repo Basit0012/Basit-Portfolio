@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
+import { drawCurtain, hasCurtain } from './curtain'
 import { jumpTo, travelTo } from './hooks'
 import { noGraphicsCard, wantsLess } from './screen'
 
