@@ -49,3 +49,7 @@ test('a visitor leaves only when the page says exactly that', () => {
   assert.equal(readVisit({ id: one, left: true }).left, true)
   for (const left of ['true', 1, {}]) assert.equal(readVisit({ id: one, left }).left, false)
 })
+
+test('anything else sent with a visit is dropped', () => {
+  assert.deepEqual(Object.keys(readVisit({ id: one, name: 'Someone', admin: true })).sort(), ['id', 'left', 'opened'])
+})
