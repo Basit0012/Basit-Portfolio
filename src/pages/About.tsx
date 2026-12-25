@@ -42,7 +42,10 @@ export const About = ({ github }: { github: Github }) => (
     </Band>
     <div className="wrap">
       <section className="split">
-        <h2>Me</h2>
+        <div className="me">
+          <h2>Me</h2>
+          <Canvas />
+        </div>
         <div className="prose">
           <p>I’m Basit, a software developer from Hyderabad, in my final year of computer science. I build web systems, and I make games in Unity and scenes in Blender.</p>
           <p>I’ve solved more than 195 problems on LeetCode and GeeksforGeeks, mostly in C++. If you need an intern, you’ve just saved yourself a lot of interviews.</p>
