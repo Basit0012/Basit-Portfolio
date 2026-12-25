@@ -20,6 +20,9 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
           <Title className={w.name.length > 20 ? 'is-long' : undefined}>{w.name}</Title>
           <div className="sheet-lead">
             <p>{w.what}</p>
+            <div>
+              <p>{role}</p>
+            </div>
           </div>
         </div>
       </header>
