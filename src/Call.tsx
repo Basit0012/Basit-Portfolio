@@ -6,3 +6,5 @@ import { lockScroll } from './hooks'
 const say = (time: Date | string, how: Intl.DateTimeFormatOptions) => new Date(time).toLocaleString('en-GB', how)
 const clock = (time: string) => new Date(time).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
 const zoneName = () => new Intl.DateTimeFormat('en-GB', { timeZoneName: 'long' }).formatToParts().find((p) => p.type === 'timeZoneName')?.value
+const longDay = (time: Date | string) => say(time, { weekday: 'long', day: 'numeric', month: 'long' })
+
