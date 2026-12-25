@@ -53,3 +53,8 @@ test('another seed makes another island', () => {
 test('the island has a height for every point of the grid', () => {
   assert.equal(terrain(1, all).length, GRID * GRID)
 })
+
+test('the island sinks to sea level at its corners', () => {
+  const ground = terrain(3, all)
+  for (const i of [0, GRID - 1, GRID * (GRID - 1), GRID * GRID - 1]) assert.equal(ground[i], 0)
+})
