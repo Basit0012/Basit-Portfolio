@@ -77,6 +77,7 @@ export const stories: Record<string, Story> = {
     role: 'Built alone',
     numbers: [
       ['3', 'ways to answer: from memory, the web or your files'],
+      ['94', 'tests written for the server'],
     ],
     hard: {
       title: 'Sources that can’t be made up',
