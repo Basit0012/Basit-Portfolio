@@ -197,7 +197,7 @@ h1:focus { outline: none; }
 .tile-kind { font-weight: 600; }
 .tile :is(h2, h3) { margin: 4px 0 12px; font: 400 clamp(42px, 5.2vw, 72px)/1.05 var(--display); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
 .tile :is(h2, h3) a, .mini h3 a { text-decoration: none; }
-.tile :is(h2, h3) a::after, .mini h3 a::after { content: ''; }
+.tile :is(h2, h3) a::after, .mini h3 a::after { content: ''; position: absolute; inset: 0; }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
