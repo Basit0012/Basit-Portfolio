@@ -245,3 +245,7 @@ test('every skill group names at least three things', () => {
 test('no skill is listed twice', () => {
   once(skills.flatMap(([, list]) => list.split(', ')))
 })
+
+test('nothing on the site is still a placeholder', () => {
+  assert.doesNotMatch(words, /lorem|ipsum|\bTODO\b|\bTBD\b|coming soon|example\.com/i)
+})
