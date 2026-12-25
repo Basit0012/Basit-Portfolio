@@ -1,4 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { links } from './data'
+import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon, YoutubeIcon } from './icons'
+const ways = [
+  { name: 'Email', icon: <MailIcon />, href: `mailto:${links.email}?subject=Internship`, shown: links.email },
+]
 
 /** "Open to internships". Point at it, tap it or press Enter, and a card with every way to reach me opens above it. */
 export function Talk() {
@@ -19,6 +24,15 @@ export function Talk() {
       <div className="talk-card" id="talk" role="group" aria-label="Ways to reach me">
         <b>Go on, say hi</b>
         <p>I finish my degree in May 2027. Smart teams won’t wait that long.</p>
+        <ul>
+          {ways.map((w) => (
+            <li key={w.name}>
+              <a href={w.href} {...(!w.href.startsWith('mailto:') && { target: '_blank', rel: 'noreferrer' })}>
+                {w.icon}<span>{w.name}</span><span className="talk-where">{w.shown}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )
