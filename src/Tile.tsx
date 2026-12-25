@@ -12,5 +12,7 @@ export function shown(slug: string): Shown {
   const p = projects.find((one) => one.slug === slug)
   const g = games.find((one) => one.slug === slug)
   const { name, what, colour } = (p ?? g)!
+  const { numbers, shots } = stories[slug]
+  return { href: `/${p ? 'projects' : 'games'}/${slug}`, kind: p?.kind ?? 'Game', name, what, colour, number: numbers[0], image: p ? shots[0].src : g!.image!, alt: g?.alt ?? '', game: g }
 }
 
