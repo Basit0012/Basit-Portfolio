@@ -22,6 +22,7 @@ export function Big({ children, on = {}, turn }: { children: string; on?: Record
     <h1 ref={title} className="big" tabIndex={-1} aria-label={children} style={{ '--wide': wide.toFixed(4), '--start': start } as CSSProperties}>
       {[...children].map((letter, i) => (
         <Fragment key={i}>
+          {i === turn && <span className="big-turn" />}
           <span className="big-letter">
             <span className="big-cut" aria-hidden="true"><i style={{ '--i': i } as CSSProperties}>{letter}</i></span>
           </span>
