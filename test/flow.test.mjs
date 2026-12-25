@@ -22,3 +22,10 @@ test('every arrow starts and ends at a box', () => {
 test('no arrow is drawn twice', () => {
   each(({ links }, name) => assert.equal(new Set(links.map(([from, to]) => `${from} ${to}`)).size, links.length, name))
 })
+
+test('no box stands alone', () => {
+  each(({ steps, links }, name) => {
+    const joined = new Set(links.flatMap(([from, to]) => [from, to]))
+    for (const s of steps) assert.ok(joined.has(s.id), `${name}: ${s.name}`)
+  })
+})
