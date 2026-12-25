@@ -30,6 +30,7 @@ export const stories: Record<string, Story> = {
     },
     choices: [
       ['A seal inside the QR code', 'It’s an HMAC-SHA256 signature over the certificate number, the scale’s serial number and the expiry date. Change any of the three and the scan fails.'],
+      ['Keys that can be replaced', 'Each certificate remembers which key signed it. A new key can take over and the old certificates still check out.'],
     ],
     shots: [],
     missing: [],
