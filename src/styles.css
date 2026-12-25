@@ -63,6 +63,7 @@ h1:focus { outline: none; }
 
 /* A project's own page: its card, opened */
 .sheet { --on: #17171a; padding: 120px 0 clamp(120px, 16vw, 260px); background: var(--own); color: var(--on); }
+.sheet-place { display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; }
 .sheet .title { margin: 20px 0 28px; font-size: clamp(60px, 11.6vw, 176px); line-height: 1.04; }
 .sheet .title.is-long { font-size: clamp(50px, 9vw, 132px); }
 /* The floating menu. Its shape follows themeocean's navbar on 21st.dev. No blur behind it: that makes scrolling heavy. */
