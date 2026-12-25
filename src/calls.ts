@@ -29,6 +29,10 @@ async function ask<T>(path: string, version: string, body?: object): Promise<T> 
     ...(body && { method: 'POST', body: JSON.stringify(body) }),
     signal: AbortSignal.timeout(15_000),
   })
+  const answer = await res.json().catch(() => null)
+  if (!res.ok) {
+    throw new Error(why || `cal.com answered ${res.status}`)
+  }
   return answer.data
 }
 
