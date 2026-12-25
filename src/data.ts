@@ -313,7 +313,9 @@ export const extra: Project[] = [
     name: 'Vehicle Renting System',
     kind: 'Console app',
     what: 'Rent a car, bike or truck by the day and get a receipt. An admin side keeps the vehicle list.',
-    made: 'C++17',
+    how: 'A vehicle that was ever rented can’t be deleted, so old receipts always make sense.',
+    fact: ['8', 'classes'],
+    tech: ['C++'],
     colour: 'blue',
     chart: {
       height: 126,
