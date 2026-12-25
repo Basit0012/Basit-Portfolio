@@ -309,7 +309,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 /* The ring a click sends out */
 .canvas-cursor::before { content: ''; position: absolute; top: -24px; left: -24px; width: 48px; height: 48px; border: 2.5px solid var(--orange); border-radius: 50%; opacity: 0; }
 .canvas-cursor svg { position: relative; display: block; margin: -2px 0 0 -2px; transform-origin: 2px 2px; }
-.canvas-cursor b { position: absolute; top: 15px; left: 11px; }
+.canvas-cursor b { position: absolute; top: 15px; left: 11px; padding: 2px 8px; }
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
 .prose > * + * { margin-top: 16px; }
