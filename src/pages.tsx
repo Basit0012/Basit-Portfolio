@@ -44,7 +44,7 @@ export const pages: Page[] = [
   },
   {
     path: '/about', title: 'About Basit',
-    description: 'Basit is a final-year computer science student and software developer from Hyderabad, looking for an internship.',
+    description: 'Basit is a final-year computer science student and software developer from Hyderabad. Open to internships.',
     draw: (github) => <About github={github} />,
   },
 ]
