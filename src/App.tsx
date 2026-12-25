@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react'
 import { links } from './data'
+import { useGithub } from './live'
 import { useSmoothScroll } from './hooks'
 import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon } from './icons'
 import { Island } from './Island'
@@ -23,6 +24,7 @@ const Circled = ({ children }: { children: ReactNode }) => (
 
 export function App() {
   useSmoothScroll()
+  const github = useGithub()
 
   return (
     <>
