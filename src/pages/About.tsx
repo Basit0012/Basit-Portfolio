@@ -15,6 +15,7 @@ function Canvas() {
   useEffect(() => {
     const watch = new IntersectionObserver(([seen]) => {
       if (!seen.isIntersecting) setState(' is-waiting')
+      else if (seen.intersectionRatio >= 0.6) setState(' is-drawing')
     }, { threshold: [0, 0.6] })
     watch.observe(box.current!)
     return () => watch.disconnect()
