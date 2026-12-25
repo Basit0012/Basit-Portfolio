@@ -72,3 +72,10 @@ test('the same browser keeps its number', () => {
   assert.equal(again.you, 1)
   assert.equal(again.people, 2)
 })
+
+test('a view is counted when the page opens, not at every heartbeat', () => {
+  const book = empty()
+  countHere(visit(one, { opened: true }), book)
+  countHere(visit(one), book)
+  assert.equal(countHere(visit(one), book).views, 1)
+})
