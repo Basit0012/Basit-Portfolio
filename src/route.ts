@@ -57,6 +57,12 @@ export function navigate(to: string, card?: HTMLElement) {
   show(path, card ? 'open' : 'go', 0, hash, card)
 }
 
+/** Going back, or reloading, returns to the same place on the page. Runs before anything is drawn. */
+export function returnToPlace() {
+  history.scrollRestoration = 'manual'
+  if (history.state?.y) scrollTo({ top: history.state.y, behavior: 'instant' })
+}
+
 let started = false
 export function startRouter() {
   if (started) return
