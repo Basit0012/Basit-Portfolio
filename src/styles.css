@@ -881,7 +881,7 @@ h2 + p + .call-zone { margin-top: auto; }
   .hero-do .talk { position: static; }
   .talk-where i { display: none; }
   .talk-card { left: 0; right: 0; width: auto; max-width: 420px; }
-  .band { padding-top: 112px; }
+  .band { padding-top: 96px; }
   .sheet { padding-top: 104px; }
   .numbers { grid-template-columns: 1fr; gap: 18px; }
   .numbers div { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
