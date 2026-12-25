@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Prop } from '../Big'
 import { Contributions, Count } from '../Contributions'
 import { certificates, links } from '../data'
@@ -9,6 +10,14 @@ const things = { 3: <Prop name="3d/table" size={[1040, 541]} tall={0.52} x={-0.0
 
 /** My picture on a design canvas. My cursor arrives, clicks, says my name, and drags the picture out, each time it comes on screen. */
 function Canvas() {
+  const box = useRef<HTMLDivElement>(null)
+  const [state, setState] = useState('') // '' is the finished picture: before the scripts run, and with reduced motion
+  useEffect(() => {
+    const watch = new IntersectionObserver(([seen]) => {
+    }, { threshold: [0, 0.6] })
+    watch.observe(box.current!)
+    return () => watch.disconnect()
+  }, [])
 }
 
 export const About = ({ github }: { github: Github }) => (
