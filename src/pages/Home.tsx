@@ -2,6 +2,17 @@ import { games, links, projects, type Colour } from '../data'
 import type { Github } from '../live'
 import { Circled, Contacts, Title } from '../parts'
 import { Photo } from '../Photo'
+import { stories } from '../work'
+
+/** The three things to see first. */
+const pick = (slug: string) => {
+  const p = projects.find((one) => one.slug === slug)
+  const g = games.find((one) => one.slug === slug)
+  const { name, what, colour } = (p ?? g)!
+  const { numbers, shots } = stories[slug]
+  return { slug, name, what, colour: colour as Colour, href: `/${p ? 'projects' : 'games'}/${slug}`, kind: p ? p.kind : 'Game', number: numbers[0], shot: shots[0], clip: g?.clip }
+}
+const picks = ['metriverify', 'hostel-allocation', 'the-endless-hallway'].map(pick)
 
 export const Home = ({ github }: { github: Github }) => (
   <>
@@ -18,5 +29,20 @@ export const Home = ({ github }: { github: Github }) => (
         <Contacts />
       </div>
     </header>
+
+    <section className="picks wrap" aria-labelledby="picks">
+      <h2 id="picks">Start with these</h2>
+      <ol>
+        {picks.map((p) => (
+          <li key={p.slug}>
+            <a className={`pick is-${p.colour}`} href={p.href} data-sheet aria-label={`${p.name}. ${p.what}`}>
+              <span className="pick-text">
+                <b>{p.name}</b>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
   </>
 )
