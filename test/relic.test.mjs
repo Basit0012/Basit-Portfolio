@@ -186,3 +186,12 @@ test('turning takes the short way round', () => {
   step(who, { x: -1, z: -10 }, 0.1) // just across the line where the angle jumps
   assert.ok(who.facing > Math.PI - 0.1 && who.facing < Math.PI + 0.1)
 })
+
+test('nobody can walk through the pond', () => {
+  const who = { x: pond.x - 12, z: pond.z + 0.3, facing: 0 }
+  for (let i = 0; i < 600; i++) {
+    step(who, { x: pond.x + 12, z: pond.z }, 0.1)
+    assert.ok(apart(who, pond) > pond.radius)
+  }
+  assert.ok(who.x > pond.x + 10, 'and they still get to the other side')
+})
