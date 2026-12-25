@@ -18,6 +18,7 @@ export function Talk() {
       </button>
       <div className="talk-card" id="talk" role="group" aria-label="Ways to reach me">
         <b>Go on, say hi</b>
+        <p>I finish my degree in May 2027. Smart teams won’t wait that long.</p>
       </div>
     </div>
   )
