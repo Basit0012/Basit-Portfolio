@@ -17,6 +17,8 @@ export const repo = (name: string) => `${links.github}/${name}`
 export type Colour = 'orange' | 'yellow' | 'violet' | 'green' | 'blue'
 
 export type Project = {
+  /** The end of its page’s address, and its key in work.ts. */
+  slug: string
   name: string
   kind: string
   what: string
@@ -49,6 +51,7 @@ export type Game = {
 
 export const projects: Project[] = [
   {
+    slug: 'metriverify',
     name: 'MetriVerify',
     kind: 'Web app',
     what: 'When a shop’s weighing scale passes inspection, it gets a certificate anyone can check by scanning a QR code. Change one detail and the scan says it was tampered with.',
@@ -79,6 +82,7 @@ export const projects: Project[] = [
     code: repo('Capstone-149'),
   },
   {
+    slug: 'hostel-allocation',
     name: 'Hostel Allocation',
     kind: 'Web app',
     what: 'Students at my university answer questions about sleep, noise and food, see who they would live well with, and apply for a room as a group.',
@@ -108,6 +112,7 @@ export const projects: Project[] = [
     code: repo('Hostel-Allocation-and-Roommate-Matching'),
   },
   {
+    slug: 'delvo',
     name: 'Delvo',
     kind: 'AI agent',
     what: 'Ask a question and it works out what it needs: the live web, the files you uploaded, or nothing at all. Each fact it looks up carries a numbered source.',
@@ -135,6 +140,7 @@ export const projects: Project[] = [
     code: repo('Delvo-Conversational-AI-Research-Assistant'),
   },
   {
+    slug: 'investment-research-agent',
     name: 'Investment Research Agent',
     kind: 'AI agent',
     what: 'Type a company name. One AI argues for investing, another argues against, and a third weighs both and says invest or pass, with how sure it is.',
