@@ -17,6 +17,13 @@ function Pushable() {
     if (wantsLess()) return
     const all = [...name.current!.querySelectorAll('span')].map((el) => ({ el: el as HTMLElement, lean: 0, turn: 0, up: 0, rise: 0 }))
     const king = name.current!.querySelector('img')!.parentElement!
+    let frame = 0
+    let last = 0
+    const move = (time: number) => {
+      const passed = Math.min(0.032, last ? (time - last) / 1000 : 0.016)
+      last = time
+      let moving = false
+    }
   }, [])
 
 }
