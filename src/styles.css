@@ -721,6 +721,7 @@ footer .facts .links a:hover { text-decoration: underline; text-underline-offset
 @media (min-width: 1001px) and (max-width: 1240px) {
   footer .facts > div, footer .facts .links a { font-size: 16px; }
   footer .facts > div { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
+  footer .facts .links { gap: 0 14px; }
 }
 article + footer { padding-top: 72px; }
 
