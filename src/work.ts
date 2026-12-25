@@ -64,7 +64,9 @@ export const stories: Record<string, Story> = {
       ['Answers stay private', 'Other students see one match percentage. They never see how you answered.'],
       ['A drawn floor plan', 'Each floor is an SVG with its corridor, doors and beds, so you can see which beds are free before you choose.'],
     ],
-    shots: [],
+    shots: [
+      shot('hostel-home', 'The portal’s home page, with a hanging sign for each boys’ and girls’ hostel and its number of free beds', 'Every hostel, with its free beds'),
+    ],
     missing: [],
   },
 }
