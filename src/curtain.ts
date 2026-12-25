@@ -38,4 +38,6 @@ export async function drawCurtain(path: string, change: () => void) {
   root.dataset.curtain = '' // the next page's title waits to be seen before it moves
   const finish = (a: Animation) => a.finished.catch(() => {})
   await finish(sheet.animate({ transform: ['translateY(100%)', 'none'] }, { duration: 360, easing: ease }))
+  old?.remove()
+  if (up !== sheet) return
 }
