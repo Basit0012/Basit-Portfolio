@@ -44,7 +44,7 @@ h1:focus { outline: none; }
 .is-orange, .is-yellow, .is-green { --on: var(--black); --off: #fff; }
 .is-red, .is-blue { --on: #fff; --off: var(--black); }
 .is-orange { --own: var(--orange); } .is-yellow { --own: var(--yellow); } .is-violet { --own: var(--violet); } .is-green { --own: var(--green); } .is-blue { --own: var(--blue); }
-.is-orange { --own: var(--orange); } .is-yellow { --own: var(--yellow); } .is-red { --own: var(--red); }
+.is-orange { --own: var(--orange); } .is-yellow { --own: var(--yellow); } .is-red { --own: var(--red); } .is-green { --own: var(--green); }
 /* The top of each section. In light it is a field of colour with dark letters; in dark, coloured letters on the dark page. */
 .field { background: var(--own); color: #17171a; }
 :root[data-theme='dark'] .field { background: none; color: var(--ink); }
