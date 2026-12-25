@@ -45,6 +45,10 @@ main, footer { width: min(100% - 40px, 680px); margin-inline: auto; }
 @keyframes rise { from { translate: 0 100%; } }
 .bio, .links { grid-column: 1 / -1; }
 .bio { max-width: 60ch; }
+.circled { position: relative; display: inline-block; margin-inline: 9px; white-space: nowrap; }
+.circled svg { position: absolute; inset: -6px -13px; width: calc(100% + 26px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
+.circled path { fill: none; stroke: var(--pen); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; animation: ring 0.9s cubic-bezier(.5, 0, .3, 1) 0.6s backwards; }
+@keyframes ring { from { stroke-dashoffset: 1; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .flow-dot, .flow-ring { display: none; }

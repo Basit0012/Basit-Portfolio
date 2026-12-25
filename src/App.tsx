@@ -9,6 +9,16 @@ const Out = ({ href, children, label }: { href: string; children: ReactNode; lab
   </a>
 )
 
+/** A word ringed in red pen. The ring draws itself once the page opens. */
+const Circled = ({ children }: { children: ReactNode }) => (
+  <span className="circled">
+    {children}
+    <svg viewBox="0 0 126 38" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" d="M88 6.4C66 2.2 3 2.4 3 19.4 3 31.4 32 36 64 35.8 98 35.6 123 30.4 123 19 123 7.2 88 1 48 2.6" />
+    </svg>
+  </span>
+)
+
 export function App() {
   useSmoothScroll()
 
@@ -24,6 +34,10 @@ export function App() {
             <p className="open"><a href={`mailto:${links.email}?subject=Internship`}>Open to internships</a></p>
           </div>
           <Photo />
+          <p className="bio">
+            I build <Circled>web systems</Circled> that hold up when someone pushes on them, and games in Unity. I’m in my final year of computer
+            science.
+          </p>
         </section>
       </main>
     </>
