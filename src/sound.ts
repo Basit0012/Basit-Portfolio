@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from 'react'
+
 /** Small interface sounds, made in the browser. They stay off until the visitor turns them on. */
 
 type Note = [from: number, to: number, start: number, length: number, volume: number, shape: OscillatorType]
@@ -66,3 +68,33 @@ export function playTune({ steps, beat, key, hovering }: { steps: number; beat: 
   }
 }
 export const hushTune = () => stopTune()
+
+function saved() {
+  try {
+    return localStorage.getItem('sound') === 'on'
+  } catch {
+    return false
+  }
+}
+
+function set(on: boolean) {
+  enabled = on
+  if (!on) stopTune()
+  listeners.forEach((tell) => tell())
+}
+
+/** The one sound switch. The menu and the project list both show it. */
+export function useSoundSwitch() {
+  const on = useSyncExternalStore((tell) => (listeners.add(tell), () => void listeners.delete(tell)), () => enabled, () => false)
+  const toggle = () => {
+    if (on) play('off')
+    set(!on)
+    if (!on) play('on')
+    try {
+      localStorage.setItem('sound', on ? 'off' : 'on')
+    } catch {
+      // Private browsing: the choice lasts for this visit only.
+    }
+  }
+  return { on, toggle }
+}
