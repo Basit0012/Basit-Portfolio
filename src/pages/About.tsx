@@ -5,6 +5,7 @@ import { certificates, cvs, links } from '../data'
 import type { Github } from '../live'
 import { Band, Contacts, Out } from '../parts'
 import { Skills } from '../Skills'
+import { Tools } from '../Tools'
 
 const things = { 3: <Prop name="3d/table" size={[1040, 541]} tall={0.52} x={-0.08} y={-0.05} deep={1.4} /> }
 
@@ -62,11 +63,12 @@ export const About = ({ github }: { github: Github }) => (
         <Contributions days={github.days} total={github.total} />
       </div>
     </section>
+    <section className="with">
+      <div className="wrap"><h2>What I work with</h2></div>
+      <Tools />
+      <div className="wrap"><Skills /></div>
+    </section>
     <div className="wrap">
-      <section>
-        <h2>What I work with</h2>
-        <Skills />
-      </section>
       <section className="split">
         <h2>CV</h2>
         <ul className="rows">

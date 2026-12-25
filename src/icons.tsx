@@ -20,6 +20,10 @@ export const TechList = ({ of }: { of: Tech[] }) => (
   <ul className="tech">{of.map((t) => <li key={t}><Glyph d={marks[t].path} size={14} />{t}</li>)}</ul>
 )
 
+export const ToolList = ({ of }: { of: Tech[] }) => (
+  <ul>{of.map((t) => <li key={t}><Glyph d={marks[t].path} size={40} />{t}</li>)}</ul>
+)
+
 export const GithubIcon = () => <Glyph d={siGithub.path} />
 
 const Line = ({ children }: { children: React.ReactNode }) => (

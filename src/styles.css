@@ -628,6 +628,24 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .stage + .card-links, .film + .card-links { margin-top: 12px; }
 
 .prose { max-width: 64ch; }
+/* What I work with, on two belts that run past each other */
+.tools { display: grid; grid-template-columns: minmax(0, 1fr); margin: 20px 0 52px; padding: 14px 0; background: var(--black); color: #fff; overflow: hidden; cursor: default; }
+[data-theme='dark'] .tools { background: var(--yellow); color: var(--black); }
+.marquee { display: flex; }
+.marquee > div { flex: none; }
+.marquee ul { display: flex; }
+.marquee li { display: flex; align-items: center; gap: 14px; padding-right: 48px; font: 400 clamp(36px, 4.4vw, 60px)/1.5 var(--display); text-transform: uppercase; white-space: nowrap; }
+.marquee svg { width: 0.72em; height: 0.72em; }
+.marquee.is-reverse { justify-content: flex-end; }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee > div { animation: belt var(--duration) linear infinite; animation-play-state: paused; }
+  .marquee.is-reverse > div { animation-name: belt-back; }
+  .tools.is-on:not(.is-held) .marquee > div { animation-play-state: running; }
+  @media (hover: hover) { .tools.is-on:hover .marquee > div { animation-play-state: paused; } }
+}
+@keyframes belt { to { translate: -100% 0; } }
+@keyframes belt-back { to { translate: 100% 0; } }
+
 .skills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
 .skills h3 { margin: 12px 0 2px; font-size: 16px; font-weight: 600; }
 .skills p { color: var(--soft); font-size: 14px; line-height: 1.5; }
