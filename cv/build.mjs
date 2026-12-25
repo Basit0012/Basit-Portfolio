@@ -4,6 +4,7 @@
  *   node cv/build.mjs                         the public one-page CVs, into public/cv: two designed, two plain
  *   node cv/build.mjs --private <folder>      the same CVs with my phone number (from CV_PHONE), and the full master copy.
  *                                             The folder must be outside this repo, because the repo is public.
+ *   python cv/word.py <folder>              the two plain CVs as Word files
  */
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -75,7 +76,7 @@ ${cv.beside ? `<h2>3D work</h2>${cv.beside.map(project).join('')}` : ''}
 <h2>Training</h2>${cv.training.map((t) => line(training[t])).join('')}${cv.solved ? `<p>${solved}</p>` : ''}
 </body></html>`
 
-/** The plain layout big tech companies ask for: one column, black on white, school first, no pictures, colours or summary. Programs that sort CVs read it easily. */
+/** The plain layout big tech companies ask for: one column, black on white, the job title on top, school first, no pictures, colours or summary. Programs that sort CVs read it easily. */
 const plainStyle = (size) => `
 @page { size: A4; margin: 12mm 14mm }
 * { box-sizing: border-box; margin: 0; padding: 0 }
@@ -83,6 +84,7 @@ body { font: 400 ${size}pt/1.3 'Times New Roman', Times, serif; color: #000; fon
 a { color: inherit; text-underline-offset: 1.5px; text-decoration-thickness: .5pt }
 header { text-align: center }
 h1 { font-size: 2.15em; line-height: 1.15 }
+.role { font-size: 1.12em; font-weight: 700 }
 h2 { margin: 8.5pt 0 4pt; padding-bottom: 1.5pt; border-bottom: .75pt solid #000; font-size: 1.12em; break-after: avoid }
 .job { margin-top: 5pt; break-inside: avoid }
 h2 + .job { margin-top: 0 }
@@ -99,8 +101,8 @@ const plainJob = ([id, count]) => {
 <ul>${p.did.slice(0, count).map((t) => `<li>${safe(t)}</li>`).join('')}</ul></div>`
 }
 const plainPage = (cv, size) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${me.name}, ${cv.title}</title><style>${plainStyle(size)}</style></head><body>
-<header><h1>${me.name}</h1>
-<p>${[me.place, phone, link([me.email, `mailto:${me.email}`])].filter(Boolean).join(' | ')}</p>
+<header><h1>${me.name}</h1><p class="role">${cv.title}</p>
+<p>${[me.place, me.open, phone, link([me.email, `mailto:${me.email}`])].filter(Boolean).join(' | ')}</p>
 <p>${me.links.map(link).join(' | ')}</p></header>
 <h2>Education</h2><div class="top"><b>${education.name}</b><span>${education.when}</span></div><p><i>${education.what}</i></p><p>Coursework: ${education.study}</p>
 <h2>Technical Skills</h2>${cv.skills.map((s) => `<p><b>${skills[s][0]}:</b> ${safe(skills[s][1])}</p>`).join('')}
@@ -110,18 +112,18 @@ const plainPage = (cv, size) => `<!doctype html><html lang="en"><head><meta char
 
 const pagesIn = (pdf) => (readFileSync(pdf, 'latin1').match(/\/Type\s*\/Page\b/g) ?? []).length
 const temp = mkdtempSync(join(tmpdir(), 'cv-'))
-function write(name, cv, one = true) {
+function write(name, cv, most = 1) {
   const html = join(temp, 'cv.html')
   const pdf = join(folder, `${name}.pdf`)
-  // The largest text that still fits on one page
-  for (const size of one ? cv.page === 'plain' ? [11, 10.8, 10.6, 10.4, 10.2, 10] : [10.2, 10, 9.8, 9.6, 9.4, 9.2, 9] : [10]) {
+  // The largest text that still fits
+  for (const size of cv.page === 'plain' ? [11, 10.8, 10.6, 10.4, 10.2, 10] : [10.2, 10, 9.8, 9.6, 9.4, 9.2, 9]) {
     writeFileSync(html, (cv.page === 'plain' ? plainPage : page)(cv, size))
     const run = spawnSync(browser, ['--headless=new', '--disable-gpu', `--user-data-dir=${join(temp, 'browser')}`, '--no-pdf-header-footer', `--print-to-pdf=${pdf}`, pathToFileURL(html).href], { stdio: 'ignore', timeout: 60000 })
     if (run.status !== 0 && !existsSync(pdf)) throw new Error('The browser could not make the PDF')
     const count = pagesIn(pdf)
-    if (!one || count === 1) return console.log(`${pdf}: ${count} page${count > 1 ? 's' : ''}, ${size}pt`)
+    if (count <= most) return console.log(`${pdf}: ${count} page${count > 1 ? 's' : ''}, ${size}pt`)
   }
-  throw new Error(`${name} does not fit on one page. Take a point out of facts.mjs`)
+  throw new Error(`${name} does not fit on ${most} page${most > 1 ? 's' : ''}. Take a point out of facts.mjs`)
 }
 
 mkdirSync(folder, { recursive: true })
@@ -132,7 +134,7 @@ try {
   write('Md_Abdul_Basit_Resume_Game_Developer', cvs.gamesPlain)
   if (flag > 0) {
     const all = (list) => Object.keys(list)
-    write('Md_Abdul_Basit_Master_CV', { title: 'Master CV: everything, to cut the others from', about: cvs.software.about, skills: all(skills), heading: 'Projects', projects: all(projects).map((id) => [id, 99]), note: cvs.games.note, training: all(training), solved: true }, false)
+    write('Md_Abdul_Basit_Master_CV', { title: 'Master CV: everything, to cut the others from', about: cvs.software.about, skills: all(skills), heading: 'Projects', projects: all(projects).map((id) => [id, 99]), note: cvs.games.note, training: all(training), solved: true }, 2)
   }
 } finally {
   rmSync(temp, { recursive: true, force: true })
