@@ -332,6 +332,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
   35% { scale: 1.25; animation-timing-function: cubic-bezier(0.3, 1.7, 0.5, 1); }
   40%, 50% { scale: 2; animation-timing-function: ease-in-out; }
   55%, 65%, 93%, 100% { scale: 1; }
+  68%, 90% { scale: 0.82; }
 }
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
