@@ -245,6 +245,10 @@ export const models: Model[] = [
     id: 'waves', name: 'Waves', alt: 'A red lifebuoy riding on moving blue waves', file: '/media/3d/sea.glb', poster: '/media/3d/waves.webp', colour: 'yellow',
     motion: { file: '/media/3d/sea.bin', floats: { centre: [-0.18, -1.03, -0.08], reach: 7.5, lift: 0.75 } }, space: [[-18, -5.8, -18], [18, 3, 18]], from: 0.5, height: 0.5, room: 0.84, cruise: 0.1,
   },
+  {
+    id: 'ball', name: 'Falling ball', alt: 'A soft ball falling onto four coloured blocks', file: '/media/3d/blocks.glb', poster: '/media/3d/ball.webp', colour: 'blue',
+    motion: { file: '/media/3d/ball.bin', again: 'Drop it again' }, space: [[-4, 0, -3], [4, 13.5, 6]], from: 0.6, height: 0.35, room: 0.95, cruise: 0,
+  },
 ]
 
 export const film = {
