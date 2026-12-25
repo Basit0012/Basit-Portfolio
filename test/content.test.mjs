@@ -108,3 +108,7 @@ test('no clip on the wall is left without its scene', () => {
 test('the film has its pictures and both short loops', () => {
   for (const path of [film.poster, film.loop.poster, film.loop.clip, film.burnt.poster, film.burnt.clip]) there(path)
 })
+
+test('the film’s YouTube id looks like one', () => {
+  assert.match(film.id, /^[\w-]{11}$/)
+})
