@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
 
 /** useLayoutEffect, except while the page is being written at build time, where there is no layout. */
 export const useBrowserLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -52,4 +52,22 @@ export function holdWhileScrolling(stop: () => void, go: () => void) {
     clearTimeout(timer)
     removeEventListener('scroll', hold)
   }
+}
+
+/** Calls back each time the element comes on screen or leaves it. Everything that moves uses this, so nothing runs out of sight. */
+export function useOnScreen<T extends Element>(callback: (on: boolean, el: T) => void, options?: IntersectionObserverInit): RefObject<T | null> {
+  const ref = useRef<T>(null)
+  const latest = useRef(callback)
+  useEffect(() => {
+    latest.current = callback
+  })
+  useEffect(() => {
+    const el = ref.current!
+    const watch = new IntersectionObserver((seen) => latest.current(seen[seen.length - 1].isIntersecting, el), options)
+    watch.observe(el)
+    return () => watch.disconnect()
+    // The options never change after the first render
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return ref
 }
