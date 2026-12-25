@@ -27,6 +27,12 @@ export const About = ({ github }: { github: Github }) => (
         <h2>What I work with</h2>
         <Skills />
       </section>
+      <section className="split">
+        <h2>Education</h2>
+        <ul className="rows">
+          <li><div><b>Lovely Professional University</b><p>B.Tech in Computer Science</p></div><span>Finishing May 2027</span></li>
+        </ul>
+      </section>
     </div>
   </>
 )
