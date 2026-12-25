@@ -138,6 +138,7 @@ export const stories: Record<string, Story> = {
     built: [
       ['Research first', 'A live web search collects the facts about the company you name.'],
       ['Then an argument', 'One side says why to invest. The other says why not.'],
+      ['Then a verdict', 'A judge reads both and says invest or pass, with how confident it is.'],
     ],
     hard: {
       title: 'Keeping the two sides from swaying each other',
