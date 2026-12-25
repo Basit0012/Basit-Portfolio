@@ -206,3 +206,7 @@ test('every CV on offer is there, in both designs', () => {
 test('the CV files are real PDFs', () => {
   for (const c of cvs) for (const path of [c.href, c.plain]) assert.equal(readFileSync(file(path)).toString('latin1', 0, 5), '%PDF-')
 })
+
+test('every certificate that has a link has its file', () => {
+  for (const c of certificates) if (c.href) there(c.href)
+})
