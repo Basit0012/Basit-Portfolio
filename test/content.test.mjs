@@ -58,3 +58,11 @@ test('no 3D file carries a folder path or a person’s name from my computer', (
 test('3D files need nothing from outside', () => {
   for (const m of turnable) for (const part of [...(glb(m.file).json.buffers ?? []), ...(glb(m.file).json.images ?? [])]) assert.ok(!part.uri || part.uri.startsWith('data:'), m.file)
 })
+
+test('no model takes more than 1.6 MB to open', () => {
+  for (const m of models) {
+    const all = [m.file, m.motion?.file, m.motion?.picture, m.baked?.light, m.baked?.shadow].filter(Boolean)
+    const size = all.reduce((sum, path) => sum + kilobytes(path), 0)
+    assert.ok(size < 1600, `${m.id} is ${Math.round(size)} KB`)
+  }
+})
