@@ -342,7 +342,7 @@ export const more: Small[] = [
   {
     name: 'Alumni Platform',
     kind: 'Web app',
-    what: 'Students find alumni by company, major or year, ask for mentorship and sign up for events.',
+    what: 'A college community site: a feed to post in, and a directory of alumni you can search by name and year. Connections, mentoring and events are started but not finished.',
     made: 'Laravel, Tailwind CSS',
     colour: 'orange',
     chart: {
