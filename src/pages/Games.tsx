@@ -1,8 +1,7 @@
-import { Clip } from '../Clip'
-import { games, type Game } from '../data'
-import { PlayIcon } from '../icons'
-import { Band, useWatch } from '../parts'
-import { stories } from '../work'
+import { Prop } from '../Big'
+import { games } from '../data'
+import { Band } from '../parts'
+import { shown, Tile, Tiles } from '../Tile'
 
 function Card({ game: g }: { game: Game }) {
   const watch = useWatch()
