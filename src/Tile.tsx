@@ -25,6 +25,11 @@ export function Tile({ of: t, shape, watch, heading: H = 'h3' }: { of: Shown; sh
         <img src={t.image} alt={t.alt} width="1440" height="900" loading="lazy" decoding="async" />
         {t.game?.clip && <Clip src={t.game.clip} />}
       </div>
+      <div className="tile-text">
+        <p className="tile-kind">{t.kind}</p>
+        <H><a href={t.href}>{t.name}</a></H>
+        <p>{t.what}</p>
+      </div>
     </li>
   )
 }
