@@ -38,7 +38,9 @@ export const Home = ({ github }: { github: Github }) => (
     </header>
 
     <section className="picks wrap" aria-labelledby="picks">
-      <h2 id="picks">Start with these</h2>
+      <div className="picks-head">
+        <h2 id="picks">Start with these</h2>
+      </div>
       <ol>
         {picks.map((p) => (
           <li key={p.slug}>
