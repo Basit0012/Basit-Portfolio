@@ -20,6 +20,13 @@ function Canvas() {
     watch.observe(box.current!)
     return () => watch.disconnect()
   }, [])
+  return (
+    <div ref={box} className={`canvas${state}`}>
+      <div className="canvas-pick">
+        <img src="/media/me.webp" alt="Basit" width={440} height={480} />
+      </div>
+    </div>
+  )
 }
 
 export const About = ({ github }: { github: Github }) => (
