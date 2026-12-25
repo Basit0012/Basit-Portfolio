@@ -76,6 +76,7 @@ export const Home = ({ github }: { github: Github }) => (
             <a href="/about">More about me</a>
           </div>
         </div>
+        <Contributions days={github.days} total={github.total} />
       </div>
     </section>
   </>
