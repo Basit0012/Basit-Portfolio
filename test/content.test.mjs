@@ -120,3 +120,7 @@ test('every game has its cover', () => {
 test('every game’s clip and gameplay video are there', () => {
   for (const g of games) for (const path of [g.clip, g.video]) if (path) there(path)
 })
+
+test('every game’s cover is described', () => {
+  for (const g of games) assert.ok(g.alt?.length > 20, g.slug)
+})
