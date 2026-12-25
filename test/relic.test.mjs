@@ -153,3 +153,10 @@ test('the guardian rests a second and a half at each stop', () => {
   live(g, far, 14, () => void (g.moving || (rest += 1 / 60)))
   assert.ok(Math.abs(rest - rules.wait) < 0.1, `rested ${rest} s`)
 })
+
+test('the patrol goes all the way round the island', () => {
+  const g = new Guardian()
+  const sides = new Set()
+  live(g, far, 70, () => void sides.add(`${g.x > 10 ? 'east' : g.x < -10 ? 'west' : ''} ${g.z > 10 ? 'north' : g.z < -8 ? 'south' : ''}`))
+  for (const corner of ['east north', 'east south', 'west south', 'west north']) assert.ok(sides.has(corner), corner)
+})
