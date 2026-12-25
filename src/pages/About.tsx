@@ -8,6 +8,12 @@ export const About = ({ github }: { github: Github }) => (
       sight of you.
     </Band>
     <div className="wrap">
+      <section className="split">
+        <h2>Me</h2>
+        <div className="prose">
+          <p>I’m Basit, a software developer from Hyderabad, in my final year of computer science. I build web systems, and I make games in Unity and scenes in Blender.</p>
+        </div>
+      </section>
     </div>
   </>
 )
