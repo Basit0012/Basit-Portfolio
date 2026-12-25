@@ -140,3 +140,7 @@ test('no case study is left without its project', () => {
 test('no two pages want the same address', () => {
   once(slugs)
 })
+
+test('addresses are small letters and dashes', () => {
+  for (const slug of slugs) assert.match(slug, /^[a-z0-9]+(-[a-z0-9]+)*$/)
+})
