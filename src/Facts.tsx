@@ -47,3 +47,8 @@ export function Clock({ says }: { says?: boolean }) {
 
 const say = (n: number) => n.toLocaleString('en-IN')
 
+/** Which visitor you are, and how many people are here. Stays blank until there is a real number to show. */
+export function Visitors() {
+  const t = useTraffic()
+  const { open, around, button } = usePopup()
+}
