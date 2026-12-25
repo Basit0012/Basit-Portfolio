@@ -21,3 +21,17 @@ export const Circled = ({ children }: { children: ReactNode }) => (
     </svg>
   </span>
 )
+
+/** A page's title in very large letters, which come up one after another when the page opens. */
+export function Title({ children, className }: { children: string; className?: string }) {
+  let n = 0
+  return (
+    <h1 className={className ? `title ${className}` : 'title'} tabIndex={-1} aria-label={children}>
+      {children.split(' ').map((word, w) => (
+        <span key={w} className="title-word" aria-hidden="true">
+          {[...word].map((letter, i) => <span key={i} className="title-letter"><i style={{ '--i': n++ } as CSSProperties}>{letter}</i></span>)}
+        </span>
+      ))}
+    </h1>
+  )
+}
