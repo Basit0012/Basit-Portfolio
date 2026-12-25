@@ -177,8 +177,8 @@ export const education = { name: 'Lovely Professional University', what: 'B.Tech
 
 export const training = {
   dsa: ['Data Structures and Algorithms, 70 hours', 'CipherSchools', 'Jun – Jul 2025'],
-  oci: ['Oracle Cloud Infrastructure AI Foundations Associate', 'Oracle', '2025'],
-  odp: ['Oracle Data Platform Foundations Associate', 'Oracle', '2025'],
+  oci: ['Oracle Cloud Infrastructure AI Foundations Associate', 'Oracle', 'May 2026'],
+  odp: ['Oracle Data Platform Foundations Associate', 'Oracle', 'May 2026'],
   ux: ['User Experience (UX) Design Principles, one-day workshop', 'World Technocon at IIT Roorkee', '2025'],
   comms: ['Computer Communications Specialization, 4 courses', 'University of Colorado, Coursera', 'Nov 2024'],
   google: ['The Bits and Bytes of Computer Networking', 'Google, Coursera', 'Sep 2024'],

@@ -419,8 +419,8 @@ export const more: Small[] = [
 
 export const certificates = [
   { name: 'Data Structures and Algorithms, 70 hours', by: 'CipherSchools, 2025', href: '/certificates/Cipher_Certificate.pdf' },
-  { name: 'Oracle Cloud Infrastructure AI Foundations Associate', by: 'Oracle, 2025', href: '/certificates/Basit_OCI_AI_Foundations.pdf' },
-  { name: 'Oracle Data Platform Foundations Associate', by: 'Oracle, 2025', href: '/certificates/Basit_Oracle_Data_Platform.pdf' },
+  { name: 'Oracle Cloud Infrastructure AI Foundations Associate', by: 'Oracle, May 2026', href: '/certificates/Basit_OCI_AI_Foundations.pdf' },
+  { name: 'Oracle Data Platform Foundations Associate', by: 'Oracle, May 2026', href: '/certificates/Basit_Oracle_Data_Platform.pdf' },
   { name: 'User Experience (UX) Design Principles, one-day workshop', by: 'World Technocon at IIT Roorkee, 2025' },
   { name: 'Computer Communications Specialization', by: 'University of Colorado on Coursera, 2024' },
 ]
