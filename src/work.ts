@@ -158,6 +158,7 @@ export const stories: Record<string, Story> = {
     numbers: [
       ['7', 'gates to drive through'],
       ['4', 'driven wheels, each with its own suspension'],
+      ['1,450 kg', 'the weight of the 4×4'],
     ],
     hard: {
       title: 'Keeping a tall 4×4 on its wheels',
