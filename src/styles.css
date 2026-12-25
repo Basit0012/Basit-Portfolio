@@ -104,6 +104,9 @@ h1:focus { outline: none; }
 .hero .links { flex-direction: column; gap: 0; }
 .hero .links a { min-height: 42px; }
 .field .links a { color: inherit; }
+
+/* Labelled lines with a thin rule above each */
+.facts { --rule: color-mix(in srgb, currentColor 26%, transparent); }
 .open { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .open span { text-decoration: underline dotted 1.5px; text-underline-offset: 6px; }
 .open::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #22a565; box-shadow: 0 0 0 4px color-mix(in srgb, #22a565 25%, transparent); }
