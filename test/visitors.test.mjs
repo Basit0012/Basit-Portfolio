@@ -174,3 +174,11 @@ test('a counted visit is never kept by a cache', async () => {
   assert.equal(answer.status, 200)
   assert.equal(answer.headers.get('cache-control'), 'no-store')
 })
+
+test('when the database is down, the visitor learns nothing about it', async () => {
+  connect()
+  mock.method(globalThis, 'fetch', async () => Promise.reject(new Error(`no route to ${database.url}`)))
+  const answer = await send(JSON.stringify({ id: one }))
+  assert.equal(answer.status, 502)
+  assert.doesNotMatch(await answer.text(), /counter\.test|secret/)
+})
