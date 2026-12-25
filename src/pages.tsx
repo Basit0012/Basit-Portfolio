@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { games, projects } from './data'
 import type { Github } from './live'
+import { Blender } from './pages/Blender'
 import { Games } from './pages/Games'
 import { Home } from './pages/Home'
 import { Projects } from './pages/Projects'
@@ -34,4 +35,9 @@ export const pages: Page[] = [
     draw: () => <Games />,
   },
   ...games.map((g) => ({ path: `/games/${g.slug}`, title: `${g.name}, a Unity game by Basit`, description: g.what, draw: (github: Github) => <Work key={g.slug} of={g} github={github} /> })),
+  {
+    path: '/blender', title: 'Blender work by Basit',
+    description: 'A short night scene made in Blender, and models you can turn in 3D on the page.',
+    draw: () => <Blender />,
+  },
 ]
