@@ -207,6 +207,7 @@ export const stories: Record<string, Story> = {
     built: [
       ['The driving', 'Four driven wheels, a handbrake, and a way back to the last gate when it goes wrong.'],
       ['The lava', 'Touch it and the vehicle loses health, with a warning on the screen.'],
+      ['The screen', 'Speed, health and gates passed, plus a pause menu.'],
     ],
     hard: {
       title: 'Keeping a tall 4×4 on its wheels',
