@@ -3,3 +3,10 @@
  * the page changes behind it, and the sheet lifts off.
  */
 type Sheet = { word: string; colour: string; model: string }
+const sheets: Record<string, Sheet> = {
+  '/': { word: 'Basit', colour: 'yellow', model: 'props/knight' },
+  '/projects': { word: 'Projects', colour: 'orange', model: 'props/cube' },
+  '/games': { word: 'Games', colour: 'red', model: 'props/black-knight' },
+  '/blender': { word: 'Blender', colour: 'green', model: 'props/ball' },
+  '/about': { word: 'About', colour: 'blue', model: '3d/table' },
+}
