@@ -33,3 +33,7 @@ test('no box stands alone', () => {
 test('every diagram has one place to start', () => {
   each(({ steps, links }, name) => assert.equal(steps.filter((s) => !links.some(([, to]) => to === s.id)).length, 1, name))
 })
+
+test('no two boxes overlap', () => {
+  each(({ steps }, name) => steps.forEach((a, i) => steps.slice(i + 1).forEach((b) => assert.ok(Math.abs(a.x - b.x) >= 100 || Math.abs(a.y - b.y) >= 44, `${name}: ${a.name} and ${b.name}`))))
+})
