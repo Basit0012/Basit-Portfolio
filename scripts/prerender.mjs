@@ -28,6 +28,7 @@ function write(page, file) {
     page.picture && `<link rel="preload" as="image" href="${page.picture}" fetchpriority="high" />`,
     ...fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${f}" />`),
     known ? `<script type="application/ld+json">${JSON.stringify(facts(page, site)).replaceAll('<', '\\u003c')}</script>` : '<meta name="robots" content="noindex" />',
+    known && site && `<link rel="canonical" href="${address}" />`,
     `<meta property="og:image" content="${site}/share.jpg" />`,
   ].filter(Boolean)
   let text = shell
