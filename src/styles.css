@@ -94,6 +94,7 @@ h1:focus { outline: none; }
 .door { position: relative; display: flex; align-items: end; aspect-ratio: 4 / 5; padding: 24px; border-radius: 24px; background: #17171a; color: #fff; text-decoration: none; overflow: hidden; isolation: isolate; }
 .door img, .door .clip { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--out), opacity 0.5s; }
 .door:hover img, .door:hover .clip { scale: 1.04; }
+.door:not(.is-plain)::before { content: ''; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(0 0 0 / 0.82)); }
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
 .band-title { display: flex; align-items: start; }
