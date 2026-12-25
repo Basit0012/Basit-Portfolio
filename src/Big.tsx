@@ -20,6 +20,13 @@ export function Big({ children, on = {}, turn }: { children: string; on?: Record
   const wide = letters.reduce((sum, l) => sum + l[0], 0) - start - letters[letters.length - 1][2]
   return (
     <h1 ref={title} className="big" tabIndex={-1} aria-label={children} style={{ '--wide': wide.toFixed(4), '--start': start } as CSSProperties}>
+      {[...children].map((letter, i) => (
+        <Fragment key={i}>
+          <span className="big-letter">
+            <span className="big-cut" aria-hidden="true"><i style={{ '--i': i } as CSSProperties}>{letter}</i></span>
+          </span>
+        </Fragment>
+      ))}
     </h1>
   )
 }
