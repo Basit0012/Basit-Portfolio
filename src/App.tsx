@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Clip } from './Clip'
 import { Contributions, Count } from './Contributions'
-import { games, hiddenRepos, links, more, projects, type Game, type Project } from './data'
+import { film, games, hiddenRepos, links, more, projects, type Game, type Project } from './data'
 import { Flow } from './Flow'
 import { useGithub, type Github } from './live'
 import { lockScroll, useSmoothScroll } from './hooks'
@@ -107,6 +107,19 @@ function Player({ watch, onClose }: { watch: Watch | null; onClose: () => void }
   )
 }
 
+/** My animated scene. YouTube itself loads only when someone presses play. */
+function Film({ onWatch }: { onWatch: (w: Watch) => void }) {
+  return (
+    <div className="film">
+      <button type="button" className="film-main" onClick={() => onWatch({ name: film.name, youtube: film.id })} aria-label={`Watch ${film.name}`}>
+        <img src={film.poster} alt="" width="1280" height="720" loading="lazy" />
+        <span className="film-play"><PlayIcon /></span>
+        <span className="film-name"><b>{film.name}</b>{film.what}</span>
+      </button>
+    </div>
+  )
+}
+
 export function App() {
   useSmoothScroll()
   const github = useGithub()
@@ -158,6 +171,11 @@ export function App() {
           <h2>Games</h2>
           <ul className="cards">{games.map((g) => <GameCard key={g.name} game={g} onWatch={setWatching} />)}</ul>
           <Inside />
+        </section>
+
+        <section id="blender">
+          <h2>Blender</h2>
+          <Film onWatch={setWatching} />
         </section>
 
       </main>

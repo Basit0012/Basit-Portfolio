@@ -213,6 +213,13 @@ export const games: Game[] = [
   },
 ]
 
+export const film = {
+  id: '4lvplNIqsPE',
+  name: 'Night street',
+  what: 'My animation. Someone alone on a bench, a street lamp, and headlights that come on.',
+  poster: '/media/film.webp',
+}
+
 /** Repos that are already on the page under another name, or don't belong on it. Any other public repo with a description shows up by itself. */
 export const hiddenRepos = ['Basit0012', 'basit0012.github.io', 'Portfolio', 'Basit-Portfolio', 'Capstone', 'The-Endless-Hallway', 'BACKROOMS-GAME', 'blender-3d-models']
 
