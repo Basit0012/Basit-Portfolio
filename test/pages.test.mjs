@@ -121,3 +121,9 @@ test('the home page tells search engines who I am, with my real accounts', () =>
   assert.equal(said['@type'], 'ProfilePage')
   assert.deepEqual(said.mainEntity.sameAs, [links.github, links.linkedin, links.x, links.youtube])
 })
+
+test('a case study tells search engines which page it belongs under', () => {
+  const said = facts(pageAt('/projects/delvo'), site)
+  assert.deepEqual(said.itemListElement.map((i) => i.item), [`${site}/projects`, `${site}/projects/delvo`])
+  assert.deepEqual(said.itemListElement.map((i) => i.position), [1, 2])
+})
