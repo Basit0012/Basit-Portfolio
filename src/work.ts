@@ -82,7 +82,9 @@ export const stories: Record<string, Story> = {
     ],
     hard: {
       title: 'Sources that can’t be made up',
-      text: [],
+      text: [
+        'A language model will happily write “[4]” when there were only three sources. So the model doesn’t get the last word. Each page or passage it finds gets a number for that answer, and the same page found twice keeps one number.',
+      ],
     },
     choices: [],
     shots: [],
