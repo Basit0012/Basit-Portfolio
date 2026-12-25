@@ -180,3 +180,9 @@ test('someone who has arrived stays put', () => {
   step(who, { x: 2.01, z: 2 }, 1)
   assert.deepEqual(who, { x: 2, z: 2, facing: 1 })
 })
+
+test('turning takes the short way round', () => {
+  const who = { x: 0, z: 0, facing: Math.PI - 0.1 }
+  step(who, { x: -1, z: -10 }, 0.1) // just across the line where the angle jumps
+  assert.ok(who.facing > Math.PI - 0.1 && who.facing < Math.PI + 0.1)
+})
