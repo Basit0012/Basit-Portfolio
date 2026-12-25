@@ -5,3 +5,16 @@ One page, built with React, TypeScript, Vite and Three.js.
     npm install
     npm run dev      # opens on http://localhost:5199
     npm run build    # the finished site goes in dist/
+
+## Where things are
+
+- Projects, games, 3D models, links and certificates: `src/data.ts`. The project list and its previews are made from the same file.
+- The project diagrams: `src/Flow.tsx` draws them, the steps are in `src/data.ts`
+- The list you can point at: `src/ProjectList.tsx`. Sounds: `src/sound.ts`
+- The project cards that slide sideways as you scroll: `src/Ride.tsx`
+- The floating menu: `src/Island.tsx`. The photo that follows the mouse: `src/Photo.tsx`
+- The 3D section: `src/Stage.tsx` and `src/stage3d.ts`, files in `public/media/3d/`. The table's light and shadow were worked out in Blender and saved as pictures (`baked` in `src/data.ts`)
+- The tab icon frames: `src/favicon/`
+- The clips under the introduction: `src/Reel.tsx`
+- "How they work", the game systems running in the browser: `src/Inside.tsx` and `src/demos/`. `relic.ts` holds the rules moved from the C# code
+- To add a résumé, put the PDF in `public/` and set `links.resume` in `src/data.ts`
