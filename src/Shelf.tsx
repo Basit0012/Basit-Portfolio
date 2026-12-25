@@ -30,6 +30,7 @@ export function Shelf() {
       </div>
       <button type="button" className="shelf-film" onClick={() => watch({ name: film.name, youtube: film.id })} aria-label={`Watch ${film.name}`}>
         <span className="shelf-shot"><img src={film.poster} alt="" width="1280" height="720" loading="lazy" decoding="async" /><span className="film-play"><PlayIcon /></span></span>
+        <span className="shelf-words"><b>{film.name}</b>{film.what}</span>
       </button>
     </div>
   )
