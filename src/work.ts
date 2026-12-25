@@ -206,6 +206,7 @@ export const stories: Record<string, Story> = {
     problem: ['A driving game where the road is the problem. Seven gates through a volcanic valley, in a tall 4×4 that would love to roll over, past lava that would love to help.'],
     built: [
       ['The driving', 'Four driven wheels, a handbrake, and a way back to the last gate when it goes wrong.'],
+      ['The lava', 'Touch it and the vehicle loses health, with a warning on the screen.'],
     ],
     hard: {
       title: 'Keeping a tall 4×4 on its wheels',
