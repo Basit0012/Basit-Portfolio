@@ -176,8 +176,9 @@ h1:focus { outline: none; }
 .shelf { display: grid; grid-template-columns: minmax(0, 2.02fr) minmax(0, 1fr); gap: 24px; }
 .stage.shelf-stage { display: flex; flex-direction: column; border-radius: 28px; }
 .shelf-picture { display: grid; flex: 1; place-items: center; min-height: 0; }
-.shelf-picture img { width: 100%; height: auto; animation: pop 0.45s var(--out); }
-@keyframes pop { from { transform: translateY(18px) scale(0.95); opacity: 0; } }
+.shelf-picture { overflow: hidden; border-radius: 28px 28px 0 0; }
+.shelf-picture > div { grid-area: 1 / 1; width: 100%; }
+.shelf-picture img { width: 100%; height: auto; }
 .shelf-film { display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 28px; background: var(--card); color: inherit; text-align: left; overflow: hidden; }
 :root:not([data-theme='dark']) .shelf-film { background: var(--shade); }
 .shelf-shot { position: relative; flex: 1; min-height: 300px; overflow: hidden; }
@@ -610,7 +611,10 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .stage-picks button:hover { color: #fff; }
 .stage-picks button[aria-checked='true'] { color: var(--black); }
 .stage-picks a { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; color: #c9c9d0; font-size: 15px; font-weight: 500; text-decoration: none; transition: color 0.2s, background-color 0.2s; }
-.stage-picks a.is-chosen { background: #fff; color: var(--black); }
+.stage-picks a { position: relative; }
+.stage-picks a > span:last-child { position: relative; }
+.stage-picks a.is-chosen { color: var(--black); }
+.shelf-marker { position: absolute; inset: 0; border-radius: 22px; background: #fff; }
 .stage-picks :is(a, button):focus-visible { outline-color: var(--yellow); outline-offset: -3px; border-radius: 22px; }
 .stage-marker { position: absolute; top: 0; left: 0; border-radius: 22px; background: #fff; transition: translate 0.4s var(--out), width 0.4s var(--out); }
 .stage + .card-links, .film + .card-links { margin-top: 12px; }
