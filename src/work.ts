@@ -90,6 +90,7 @@ export const stories: Record<string, Story> = {
       shot('hostel-match', 'Three possible roommates with match scores of 95, 76 and 39 percent', 'Possible roommates, best match first'),
       shot('hostel-room', 'A student’s page showing room 101, bed A, with gate passes and room repairs', 'After allotment: gate passes and repairs'),
     ],
+    result: ['It’s live, with demonstration data for all 14 hostels. The 201 tests check the matching, the bed locks and who is allowed to see what.'],
     missing: ['All its hostel, room and fee records are demonstration data.', 'The bed lock needs PostgreSQL. On the simple SQLite setup for trying it out, only the second guard protects the beds.'],
   },
 
