@@ -65,6 +65,7 @@ export function startRouter() {
     const link = (e.target as Element).closest('a')
     if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     if (link.target || link.hasAttribute('download') || link.origin !== location.origin) return
+    if (/\.\w+$/.test(link.pathname)) return // a file, such as a certificate
     e.preventDefault()
     navigate(link.href, link.closest<HTMLElement>('[data-sheet]') ?? undefined)
   })
