@@ -163,3 +163,18 @@ export const projects: Project[] = [
     tech: ['Next.js', 'TypeScript', 'LangGraph'],
   },
 ]
+
+export const games: Game[] = [
+  {
+    name: 'The Endless Hallway',
+    what: 'You walk the same hotel corridor eight times. If something changed, turn back. If not, keep going.',
+    image: '/media/hall-exterior.webp',
+    alt: 'Rainy night outside a building with a lit sign reading Marrow Point Residences',
+    tech: ['Unity 6', 'C#'],
+    clip: '/media/hall-clip.mp4',
+    video: '/media/endless-hallway.mp4',
+    how: 'The Observer has six states and really checks if you can see it. A director tracks how tense the game feels, and picks the next scare to fit.',
+    fact: ['147', 'automated tests'],
+    code: 'https://github.com/Basit0012/Game/tree/feat/production-vertical-slice',
+  },
+]

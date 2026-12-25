@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Clip } from './Clip'
 import { Contributions, Count } from './Contributions'
-import { links, projects, type Game, type Project } from './data'
+import { games, links, projects, type Game, type Project } from './data'
 import { Flow } from './Flow'
 import { useGithub } from './live'
 import { lockScroll, useSmoothScroll } from './hooks'
@@ -138,6 +138,12 @@ export function App() {
           <h2><Out href={links.github}><Count to={github.total} /> contributions</Out> on GitHub in the last year</h2>
           <Contributions days={github.days} total={github.total} />
         </section>
+
+        <section id="games">
+          <h2>Games</h2>
+          <ul className="cards">{games.map((g) => <GameCard key={g.name} game={g} onWatch={setWatching} />)}</ul>
+        </section>
+
       </main>
       <Player watch={watching} onClose={() => setWatching(null)} />
     </>
