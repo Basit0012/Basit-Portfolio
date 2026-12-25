@@ -61,5 +61,14 @@ export async function readFree(kind: Kind): Promise<Free> {
     const day = dayOf(new Date(start))
     free.set(day, [...(free.get(day) ?? []), start])
   }
+  if (practice) {
+    await new Promise((r) => setTimeout(r, 500))
+    for (let d = 1; d < AHEAD; d++) {
+      const at = new Date()
+      at.setDate(at.getDate() + d)
+      if (at.getDay() % 6) for (let half = 0; half < 7; half++) if ((d * 7 + half * 5) % 4) add(new Date(at.setHours(17, half * 30, 0, 0)).toISOString()), at.setHours(12)
+    }
+    return free
+  }
 }
 
