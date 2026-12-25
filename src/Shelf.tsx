@@ -13,6 +13,14 @@ export function Shelf() {
         <a className="shelf-picture" href={`/blender#${model.id}`} aria-label={`${model.name}: turn it in 3D`}>
           <img key={model.id} src={model.poster} alt={model.alt} width="1040" height="541" loading="lazy" decoding="async" />
         </a>
+        <ul className="stage-picks">
+          {models.map((m) => (
+            <li key={m.id}>
+                {m.name}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
       <button type="button" className="shelf-film" onClick={() => watch({ name: film.name, youtube: film.id })} aria-label={`Watch ${film.name}`}>
         <span className="shelf-shot"><img src={film.poster} alt="" width="1280" height="720" loading="lazy" decoding="async" /><span className="film-play"><PlayIcon /></span></span>
