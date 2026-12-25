@@ -50,3 +50,10 @@ test('headings go down one step at a time', () => {
     }
   })
 })
+
+test('no id is used twice on a page', () => {
+  each((text, path) => {
+    const ids = [...text.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id)
+    assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], path)
+  })
+})
