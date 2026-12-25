@@ -499,6 +499,7 @@ article + footer { padding-top: 72px; }
   .doors { grid-template-columns: 1fr; }
   .door { aspect-ratio: 16 / 11; }
   .door.is-plain { aspect-ratio: auto; gap: 40px; }
+  .games { gap: 48px; }
   .project-cards, .film { grid-template-columns: 1fr; }
   .reel, .island3d { --wide: 100%; }
   .island3d-info { grid-template-columns: 1fr; }
