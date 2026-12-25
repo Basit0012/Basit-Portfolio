@@ -1,0 +1,24 @@
+import { hiddenRepos, games, more, projects, type Project } from '../data'
+import type { Github } from '../live'
+import { Band, useWatch } from '../parts'
+
+const repoName = (href?: string) => href?.split('/')[4] // https://github.com/me/NAME/…
+
+/** Public repos that aren't on the page yet, newest first. */
+function newRepos({ repos }: Github) {
+  const shown = new Set([...hiddenRepos, ...[...projects.map((p) => p.code), ...games.map((g) => g.code), ...more.map((m) => m.code)].map(repoName)])
+  return repos.filter((r) => r.about && r.language && !shown.has(r.name)).sort((a, b) => b.created.localeCompare(a.created)).slice(0, 4)
+}
+
+export function Projects({ github }: { github: Github }) {
+  const fresh = newRepos(github)
+  return (
+    <>
+      <Band title="Projects" count={projects.length + games.length + more.length + fresh.length} colour="orange">
+        Four have their own story: what they do, the part that was hard, and what’s still missing. The rest are in the list below.
+      </Band>
+      <div className="wrap">
+      </div>
+    </>
+  )
+}
