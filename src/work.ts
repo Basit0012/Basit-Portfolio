@@ -190,7 +190,9 @@ export const stories: Record<string, Story> = {
     ],
     hard: {
       title: 'Handing the game over halfway through a ride',
-      text: [],
+      text: [
+        'You start as a passenger. The taxi drives itself to the village and stops when it touches a trigger on the road. At that moment the ride has to let go, and you step out and take control.',
+      ],
     },
     choices: [],
     shots: [],
