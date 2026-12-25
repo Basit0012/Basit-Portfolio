@@ -18,7 +18,7 @@ A short home page, and a page of its own for each section, project and game. Bui
 - The floating menu: `src/Island.tsx`. The photo that follows the mouse: `src/Photo.tsx`
 - The 3D section: `src/Stage.tsx` and `src/stage3d.ts`, files in `public/media/3d/`. The table's light and shadow were worked out in Blender and saved as pictures (`baked` in `src/data.ts`)
 - The tab icon frames: `src/favicon/`
-- "How they work", the game systems running in the browser: `src/Inside.tsx` and `src/demos/`. `relic.ts` holds the rules moved from the C# code
+- "Try it here", the game systems running in the browser: `src/Inside.tsx` and `src/demos/`. `relic.ts` holds the rules moved from the C# code
 - To add a résumé, put the PDF in `public/` and set `links.resume` in `src/data.ts`
 
 ## What updates by itself
