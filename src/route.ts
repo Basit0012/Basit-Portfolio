@@ -74,4 +74,9 @@ export function startRouter() {
     const path = tidy(location.pathname)
     if (path !== current) show(path, 'back', e.state?.y ?? 0, location.hash.slice(1))
   })
+  let timer = 0
+  addEventListener('scroll', () => {
+    clearTimeout(timer)
+    timer = window.setTimeout(keepPlace, 200)
+  }, { passive: true })
 }
