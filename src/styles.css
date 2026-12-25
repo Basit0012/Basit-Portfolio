@@ -133,7 +133,6 @@ h1:focus { outline: none; }
 .head h2 { margin: 0; }
 .head a { flex: none; padding: 8px 0; font-weight: 600; }
 
-.door-count b { display: block; font: 400 clamp(72px, 8.4vw, 124px)/1.2 var(--display); }
 .door-name { padding: 16px 10px 10px; font-size: 16px; line-height: 1.4; }
 .door-name b { display: block; margin-bottom: 4px; font: 400 clamp(36px, 4vw, 56px)/1.1 var(--display); text-transform: uppercase; }
 /* Coloured cards, one across the page or two side by side */
