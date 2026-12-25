@@ -350,8 +350,8 @@ section.github { padding-top: 96px; }
 .tech { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; padding-top: 8px; color: var(--soft); font-size: 13px; }
 .tech li { display: inline-flex; align-items: center; gap: 5px; }
 .card-links { display: flex; gap: 18px; }
-.card-links a { padding: 4px 0; }
 .card-links { color: var(--ink); font-size: 15px; font-weight: 600; }
+.card-links a { padding: 8px 0; }
 
 .rows li { display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .rows li:last-child { border-bottom: 0; }
