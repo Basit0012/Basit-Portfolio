@@ -11,6 +11,8 @@ export type Story = {
   choices: [what: string, why: string][]
   /** The first one is the big picture at the top. */
   shots: Shot[]
+  /** Where it stands today. */
+  result: string[]
   missing: string[]
 }
 
