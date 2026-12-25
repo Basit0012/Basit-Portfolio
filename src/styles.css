@@ -554,7 +554,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .graph rect:hover { stroke: currentColor; stroke-width: 1.5; }
 .graph-key { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 14px; font-size: 15px; font-weight: 550; }
 .graph-key i { width: 14px; height: 14px; border-radius: 3.5px; background: var(--day); }
-.graph-key span:first-child { margin-right: 5px; }
+.graph-key span:first-child { margin-right: 5px; } .graph-key span:last-child { margin-left: 5px; }
 
 .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--shade); }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
