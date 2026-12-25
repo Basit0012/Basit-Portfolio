@@ -13,4 +13,5 @@ const accounts = [
   { name: 'GitHub', icon: <GithubIcon />, href: links.github },
   { name: 'LinkedIn', icon: <LinkedinIcon />, href: links.linkedin },
   { name: '@basitxek', says: '@basitxek on X', icon: <XIcon />, href: links.x },
+  { name: 'YouTube', icon: <YoutubeIcon />, href: links.youtube },
 ]
