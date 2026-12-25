@@ -1,3 +1,4 @@
+import { Clip } from '../Clip'
 import { film, links, repo } from '../data'
 import { PlayIcon } from '../icons'
 import { Band, Out, useWatch } from '../parts'
@@ -13,6 +14,10 @@ function Film() {
         <span className="film-play"><PlayIcon /></span>
         <span className="film-name"><b>{film.name}</b>{film.what}</span>
       </button>
+      <figure className="film-loop">
+        <div className="shot"><img src={film.loop.poster} alt={film.loop.alt} width="960" height="540" loading="lazy" decoding="async" /><Clip src={film.loop.clip} /></div>
+        <figcaption>{film.loop.what}</figcaption>
+      </figure>
     </div>
   )
 }
