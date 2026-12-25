@@ -708,7 +708,7 @@ footer .facts .links a:hover { text-decoration: underline; text-underline-offset
 .end-name span { flex: none; height: 1em; margin-top: -0.062em; color: var(--bg); -webkit-text-stroke: 1.5px var(--soft); transform-origin: 50% 0.92em; transition: color 0.9s ease-out, -webkit-text-stroke-color 0.9s ease-out; cursor: default; }
 .end-king { position: absolute; right: -0.012em; bottom: calc(100% - 0.012em); width: 0.575em; font-size: 1em; pointer-events: none; transform-origin: 60% 100%; }
 .end-king img { width: 100%; height: auto; rotate: -3deg; transform-origin: 100% 100%; }
-.end-name .is-lit { color: var(--lit); }
+.end-name .is-lit { color: var(--lit); -webkit-text-stroke-color: var(--lit); }
 article + footer { padding-top: 72px; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
