@@ -20,6 +20,7 @@ const Card = ({ project: p }: { project: Project }) => (
     <Flow chart={p.chart} />
     <p className="fact"><b>{p.fact[0]}</b> {p.fact[1]}</p>
     <TechList of={p.tech} />
+    <p className="card-links" aria-hidden="true"><span>Read the full story</span></p>
   </li>
 )
 
