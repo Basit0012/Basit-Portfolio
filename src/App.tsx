@@ -116,6 +116,10 @@ function Film({ onWatch }: { onWatch: (w: Watch) => void }) {
         <span className="film-play"><PlayIcon /></span>
         <span className="film-name"><b>{film.name}</b>{film.what}</span>
       </button>
+      <figure className="film-loop">
+        <div className="shot"><img src={film.loop.poster} alt={film.loop.alt} width="960" height="540" loading="lazy" /><Clip src={film.loop.clip} /></div>
+        <figcaption>{film.loop.what}</figcaption>
+      </figure>
     </div>
   )
 }

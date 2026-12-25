@@ -218,6 +218,12 @@ export const film = {
   name: 'Night street',
   what: 'My animation. Someone alone on a bench, a street lamp, and headlights that come on.',
   poster: '/media/film.webp',
+  loop: {
+    what: 'Another version of the same street',
+    alt: 'A street at night from above: a car’s headlights on the road and a figure on a bench under a lamp',
+    poster: '/media/street.webp',
+    clip: '/media/street.mp4',
+  },
 }
 
 /** Repos that are already on the page under another name, or don't belong on it. Any other public repo with a description shows up by itself. */
