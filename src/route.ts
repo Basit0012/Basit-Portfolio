@@ -56,3 +56,16 @@ export function navigate(to: string, card?: HTMLElement) {
   history.pushState({ y: 0 }, '', url)
   show(path, card ? 'open' : 'go', 0, hash, card)
 }
+
+let started = false
+export function startRouter() {
+  if (started) return
+  started = true
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest('a')
+    if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    if (link.target || link.hasAttribute('download') || link.origin !== location.origin) return
+    e.preventDefault()
+    navigate(link.href, link.closest<HTMLElement>('[data-sheet]') ?? undefined)
+  })
+}
