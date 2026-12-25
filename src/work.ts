@@ -192,6 +192,7 @@ export const stories: Record<string, Story> = {
       title: 'Handing the game over halfway through a ride',
       text: [
         'You start as a passenger. The taxi drives itself to the village and stops when it touches a trigger on the road. At that moment the ride has to let go, and you step out and take control.',
+        'From there it’s your torch and the dark. The village gate stays locked until you find its key.',
       ],
     },
     choices: [],
