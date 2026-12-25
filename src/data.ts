@@ -224,6 +224,12 @@ export const film = {
     poster: '/media/street.webp',
     clip: '/media/street.mp4',
   },
+  burnt: {
+    what: 'The same street after a car fire',
+    alt: 'The street at night: a burnt-out car with smoke rising from it, and an empty bench under a lamp',
+    poster: '/media/burnt.webp',
+    clip: '/media/burnt.mp4',
+  },
 }
 
 /** Repos that are already on the page under another name, or don't belong on it. Any other public repo with a description shows up by itself. */

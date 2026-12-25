@@ -120,6 +120,10 @@ function Film({ onWatch }: { onWatch: (w: Watch) => void }) {
         <div className="shot"><img src={film.loop.poster} alt={film.loop.alt} width="960" height="540" loading="lazy" /><Clip src={film.loop.clip} /></div>
         <figcaption>{film.loop.what}</figcaption>
       </figure>
+      <figure className="film-loop film-wide">
+        <div className="shot"><img src={film.burnt.poster} alt={film.burnt.alt} width="1280" height="600" loading="lazy" /><Clip src={film.burnt.clip} /></div>
+        <figcaption>{film.burnt.what}</figcaption>
+      </figure>
     </div>
   )
 }

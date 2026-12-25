@@ -219,6 +219,8 @@ section.github { padding-top: 96px; }
 .film-loop { position: relative; min-height: 220px; margin: 0; border-radius: 18px; overflow: hidden; }
 .film-loop .shot { position: absolute; inset: 0; aspect-ratio: auto; border: 0; }
 .film-loop .shot > * { object-position: 62% 50%; }
+.film-wide { grid-column: 1 / -1; min-height: 0; aspect-ratio: 1280 / 600; }
+.film-wide .shot > * { object-position: 34% 50%; }
 .film-loop figcaption { position: absolute; inset: auto 0 0; padding: 48px 20px 20px; background: linear-gradient(transparent, rgb(0 0 0 / 0.8)); color: #fff; font-size: 15px; line-height: 1.5; }
 
 /* Gameplay under the introduction */
