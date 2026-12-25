@@ -190,3 +190,7 @@ test('a project’s number on its card is also in its case study', () => {
 test('every link to code goes to my own GitHub', () => {
   for (const { code, name } of [...cases, ...games, ...more]) if (code) assert.ok(code.startsWith(`${links.github}/`), name)
 })
+
+test('every link to a live site is secure', () => {
+  for (const { live, name } of cases) if (live) assert.match(live, /^https:\/\//, name)
+})
