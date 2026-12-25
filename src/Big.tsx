@@ -108,6 +108,14 @@ function useLean<T extends HTMLElement>() {
       el.style.setProperty('--y', y.toFixed(4))
       frame = there ? 0 : requestAnimationFrame(step)
     }
+    const move = (e: PointerEvent) => {
+      if (scrollY > innerHeight || e.pointerType !== 'mouse') return
+      ;[toX, toY] = [(e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1]
+      if (frame) return
+      last = performance.now()
+      frame = requestAnimationFrame(step)
+    }
+    addEventListener('pointermove', move, { passive: true })
   }, [])
   return box
 }
