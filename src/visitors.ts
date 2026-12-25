@@ -26,5 +26,6 @@ function myId() {
     localStorage.setItem('visitor', id)
     return id
   } catch {
+    return crypto.randomUUID() // private browsing: a new visitor each time
   }
 }
