@@ -4,7 +4,7 @@ import { lockScroll, useSmoothScroll } from './hooks'
 import { Island } from './Island'
 import { useGithub } from './live'
 import { pageAt } from './pages'
-import { Contacts, WatchContext, type Watch } from './parts'
+import { CallContext, WatchContext, type Watch } from './parts'
 import { startRouter, usePath } from './route'
 const Call = lazy(() => import('./Call'))
 
@@ -36,12 +36,15 @@ export function App() {
   const github = useGithub()
   const page = pageAt(usePath())
   const [watching, setWatching] = useState<Watch | null>(null)
+  const [calling, setCalling] = useState(false)
+  const call = useCallback(() => setCalling(true), [])
   useEffect(() => {
     document.title = page.title
     setWatching(null)
   }, [page])
 
   return (
+    <CallContext value={call}>
     <WatchContext value={setWatching}>
       <a className="skip" href="#main">Skip to the page</a>
       <Island />
@@ -55,5 +58,6 @@ export function App() {
       </footer>
       <Player watch={watching} onClose={() => setWatching(null)} />
     </WatchContext>
+    </CallContext>
   )
 }
