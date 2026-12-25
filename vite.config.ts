@@ -25,7 +25,6 @@ function api(): Plugin {
   }
 }
 
-export default defineConfig({ plugins: [react(), api()], server: { port: 5199, strictPort: true } })
 /** The visitor counter on this computer. It keeps its own small file, so test visits never mix with real ones. */
 function visitors(): Plugin {
   const file = 'node_modules/.cache/visitors.json'
@@ -58,3 +57,4 @@ function visitors(): Plugin {
   }
 }
 
+export default defineConfig({ plugins: [react(), api(), visitors()], server: { port: 5199, strictPort: true } })
