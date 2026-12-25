@@ -95,7 +95,7 @@ export function Island() {
             </a>
           ))}
         </div>
-        <a className="island-cta" href={`mailto:${links.email}`} onClick={() => setOpen(false)}>Email me</a>
+        <Reach done={() => setOpen(false)} />
       </nav>
       <button type="button" className="island-round" data-sound="none" aria-pressed={sound.on} aria-label="Sound" title={sound.on ? 'Turn sound off' : 'Turn sound on'} onClick={sound.toggle}>
         {sound.on ? <SoundOnIcon /> : <SoundOffIcon />}
