@@ -302,7 +302,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .canvas-frame { position: absolute; inset: 0; outline: 1.5px solid var(--blue); }
 .canvas-frame i { position: absolute; width: 9px; height: 9px; border: 1.5px solid var(--blue); background: #fff; translate: -50% -50%; }
 .canvas-frame i:nth-of-type(1) { top: 0; left: 0; } .canvas-frame i:nth-of-type(2) { top: 0; left: 100%; } .canvas-frame i:nth-of-type(3) { top: 100%; left: 0; } .canvas-frame i:nth-of-type(4) { top: 100%; left: 100%; }
-.canvas-size { position: absolute; top: calc(100% + 9px); left: 50%; padding: 2px 7px; border-radius: 4px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; counter-reset: wide var(--drawn-wide) high var(--drawn-high); }
+.canvas-size { position: absolute; top: calc(100% + 9px); left: 50%; padding: 2px 7px; border-radius: 4px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; translate: -50%; counter-reset: wide var(--drawn-wide) high var(--drawn-high); }
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
 .prose > * + * { margin-top: 16px; }
