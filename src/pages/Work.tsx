@@ -15,6 +15,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
   const project = game ? undefined : (w as Project)
   const all: (Project | Game)[] = game ? games : projects
   const place = all.indexOf(w)
+  const next = all[(place + 1) % all.length]
   const home = game ? '/games' : '/projects'
   const { role, numbers, hard, choices, shots: [first, ...shots], missing } = stories[w.slug]
   const updated = github.repos.find((r) => w.code?.split('/')[4] === r.name)?.pushed
@@ -87,6 +88,10 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
           <TechList of={w.tech} />
         </section>
       </div>
+
+      <a className={`next is-${next.colour}`} href={`${home}/${next.slug}`} data-sheet>
+        <span className="wrap"><span>Next {game ? 'game' : 'project'}</span><b>{next.name}</b></span>
+      </a>
     </article>
   )
 }
