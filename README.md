@@ -18,3 +18,11 @@ One page, built with React, TypeScript, Vite and Three.js.
 - The clips under the introduction: `src/Reel.tsx`
 - "How they work", the game systems running in the browser: `src/Inside.tsx` and `src/demos/`. `relic.ts` holds the rules moved from the C# code
 - To add a résumé, put the PDF in `public/` and set `links.resume` in `src/data.ts`
+
+## What updates by itself
+
+`api/github.mjs` asks GitHub for the contribution graph, the "Updated" dates and new public repos. A new repo joins the project list once it has a description and a main language. Texts, pictures and diagrams are changed by hand in `src/data.ts`.
+
+## Search engines
+
+The build writes the whole page into `dist/index.html`, with a description, a share picture (`public/share.jpg`), structured data and `robots.txt`. The canonical link and `sitemap.xml` need the site's address: Vercel gives it, anywhere else set `SITE_URL` when building.
