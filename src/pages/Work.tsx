@@ -1,3 +1,4 @@
+import { Clip } from '../Clip'
 import { games, projects, type Game, type Project } from '../data'
 import { PlayIcon, TechList } from '../icons'
 import type { Github } from '../live'
@@ -44,6 +45,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
       <div className="wrap">
         <figure className={`lead-shot${game ? ' is-game' : ''}`}>
           <img src={first.src} alt={first.alt} width="1440" height="900" fetchPriority="high" />
+          {game?.clip && <Clip src={game.clip} />}
         </figure>
 
       </div>
