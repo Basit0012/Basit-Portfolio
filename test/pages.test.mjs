@@ -94,3 +94,9 @@ test('every link that opens a new tab keeps this page to itself', () => {
 test('every link out of the site is secure', () => {
   each((text, path) => assert.doesNotMatch(text, /href="http:\/\//, path))
 })
+
+test('every button has a name', () => {
+  each((text, path) => {
+    for (const [whole, inside] of text.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)) assert.ok(plain(inside) || of(whole, 'aria-label'), `${path}: ${whole.slice(0, 160)}`)
+  })
+})
