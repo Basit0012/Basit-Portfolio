@@ -227,6 +227,7 @@ h2 { margin-bottom: 20px; font-size: 22px; font-weight: 650; }
 .project:hover { translate: 0 -4px; }
 /* The whole card opens its page */
 .project, .game { position: relative; }
+.project h3 a, .game h2 a { text-decoration: none; }
 .project.is-orange { background: var(--orange); }
 .project.is-yellow { background: var(--yellow); }
 .project.is-violet { background: var(--violet); }
