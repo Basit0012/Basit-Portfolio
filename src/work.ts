@@ -261,6 +261,7 @@ export const stories: Record<string, Story> = {
       shot('hollow-wheel', 'Looking over the taxi’s steering wheel at a road through tall pines', 'The road in'),
       shot('hollow-yard', 'Rows of pale gravestones under a heavy grey sky', 'The graveyard'),
     ],
+    result: ['It was done in the seven days, and it plays from the flight to the ending.'],
     missing: ['The story is only in Hinglish so far. English subtitles are planned.', 'It’s heavy: the textures still need compressing.', 'There’s no enemy, pause menu or saving yet.', 'The forest, the taxi and the village models are by other people. The scripts are the project’s own.'],
   },
 
