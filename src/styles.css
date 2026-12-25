@@ -558,8 +558,8 @@ article + footer { padding-top: 72px; }
   .stage-picks button { flex: 1 0 auto; padding: 0 12px; font-size: 14px; }
   .island3d-view { aspect-ratio: 1 / 1.02; }
   .island3d-info { padding: 20px 16px; }
-  .demo-view { margin-inline: -16px; aspect-ratio: 1; }
   .demo { padding: 0; }
+  .demo-view { aspect-ratio: 1; }
   .rows li { flex-direction: column; gap: 2px; }
   .rows span { max-width: none; text-align: left; }
 }
