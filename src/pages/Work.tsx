@@ -1,5 +1,6 @@
 import { Clip } from '../Clip'
 import { games, projects, type Game, type Project } from '../data'
+import { Flow } from '../Flow'
 import { PlayIcon, TechList } from '../icons'
 import type { Github } from '../live'
 import { Out, Title, useWatch } from '../parts'
@@ -48,6 +49,12 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
           {game?.clip && <Clip src={game.clip} />}
         </figure>
 
+        {project && (
+          <section className="split">
+            <h2>How it works</h2>
+            <div className={`panel is-${w.colour}`}><Flow chart={project.chart} /></div>
+          </section>
+        )}
       </div>
     </article>
   )
