@@ -45,6 +45,10 @@ function visitors(): Plugin {
         // Not a visit
       }
       res.statusCode = visit ? 200 : 400
+      res.setHeader('Content-Type', 'application/json')
+      res.end(JSON.stringify(visit ? countHere(visit, book) : { error: 'Not a visit' }))
+      mkdirSync('node_modules/.cache', { recursive: true })
+      writeFileSync(file, JSON.stringify(book))
     })
   }
 }
