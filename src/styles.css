@@ -439,7 +439,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--soft); font-size: 15px; text-decoration: none; }
 .links a:hover { color: var(--ink); }
 
-main section { padding-top: clamp(72px, 10vw, 128px); }
+main section { padding-top: clamp(80px, 10vw, 136px); }
 h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
 
 .project-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
