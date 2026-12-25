@@ -178,6 +178,6 @@ export const stories: Record<string, Story> = {
       shot('magma-glow', 'The 4x4 beside a lava pool with a red damage warning on the screen', 'Too close to the lava'),
       shot('magma-jump', 'The 4x4 in the air after a ramp, with the whole valley ahead', 'Off the ramp'),
     ],
-    missing: [],
+    missing: ['There’s no lap timer or finish screen, and nothing happens yet when your health reaches zero.'],
   },
 }
