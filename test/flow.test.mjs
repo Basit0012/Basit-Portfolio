@@ -11,3 +11,10 @@ const each = (check) => charts.forEach(([name, chart]) => check(chart, name))
 test('no two boxes in a diagram share an id', () => {
   each(({ steps }, name) => assert.equal(new Set(steps.map((s) => s.id)).size, steps.length, name))
 })
+
+test('every arrow starts and ends at a box', () => {
+  each(({ steps, links }, name) => {
+    const ids = steps.map((s) => s.id)
+    for (const [from, to] of links) assert.ok(ids.includes(from) && ids.includes(to), `${name}: ${from} to ${to}`)
+  })
+})
