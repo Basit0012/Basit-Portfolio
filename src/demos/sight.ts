@@ -184,7 +184,7 @@ export const sight: MakeSketch = (pen, say) => {
           pen.textAlign = 'center'
           const label = ['Observer', Math.min(w - 36, Math.max(36, X(it.x))), Y(it.y) - r - 9] as const
           // A pale edge keeps the word readable in front of a wall
-          pen.strokeStyle = '#c9b8ff'
+          pen.strokeStyle = '#ffd3d7'
           pen.lineWidth = 5
           pen.lineJoin = 'round'
           pen.strokeText(...label)
