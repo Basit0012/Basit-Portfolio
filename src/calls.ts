@@ -88,5 +88,6 @@ export async function book(kind: Kind, start: string, { name, email, about }: Gu
     eventTypeSlug: kind.slug,
     username: links.call,
     attendee: { name, email, timeZone: zone(), language: 'en' },
+    ...(about && { bookingFieldsResponses: { notes: about } }),
   })
 }
