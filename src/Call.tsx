@@ -121,6 +121,15 @@ export default function Call({ onClose }: { onClose: () => void }) {
             <h3>Pick a day</h3>
             <div className="call-days">
               {days.slice(0, 7).map((d) => <span key={d.getDay()} aria-hidden="true">{say(d, { weekday: 'short' })}</span>)}
+              {days.map((d, i) => {
+                const id = dayOf(d)
+                const open = !!free?.has(id)
+                return (
+                  <button key={id} type="button" disabled={!open} aria-pressed={id === day} aria-label={longDay(d)} className={id === today ? 'is-today' : undefined} onClick={() => setDay(id)}>
+                    {(d.getDate() === 1 || !i) && <small>{say(d, { month: 'short' })}</small>}{d.getDate()}
+                  </button>
+                )
+              })}
             </div>
           </div>
         )}
