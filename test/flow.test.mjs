@@ -68,3 +68,7 @@ test('the dot reaches a box only after the ones before it', () => {
     for (const [from, to] of chart.links) assert.ok(turn.get(to) > turn.get(from), `${name}: ${from} to ${to}`)
   })
 })
+
+test('the walk starts at the first box', () => {
+  each((chart, name) => assert.equal(Math.min(...turns(chart).values()), 0, name))
+})
