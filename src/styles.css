@@ -358,6 +358,17 @@ footer a { display: inline-block; padding: 4px 0; font-weight: 600; }
   .preview { position: static; width: auto; margin: 12px 0 20px; }
   .preview.is-game, .preview .flow { margin-inline: auto; }
 }
+@media (max-width: 860px) {
+  .project-cards, .cards, .film, .stage, .skills, .list, .list-head { --wide: 100%; }
+  .project-cards, .film { grid-template-columns: 1fr; }
+  .reel, .island3d { --wide: 100%; }
+  .island3d-info { grid-template-columns: 1fr; }
+  .tree { width: 100%; }
+  .skills { grid-template-columns: 1fr; gap: 20px; }
+  .skills li { display: grid; grid-template-columns: 96px 1fr; gap: 0 16px; align-content: center; }
+  .figure { grid-row: span 2; padding: 4px; }
+  .skills h4 { align-self: end; margin: 0; }
+}
 @media (max-width: 700px) {
   .island { width: min(100% - 32px, 340px); gap: 0; }
   .island-me { flex: 1; padding-right: 4px; }
