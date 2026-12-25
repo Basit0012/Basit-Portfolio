@@ -108,6 +108,7 @@ export function End() {
             <ul className="links">{['metriverify', 'hostel-allocation', 'the-endless-hallway'].map(shown).map((t) => <li key={t.name}><a href={t.href}>{t.name}</a></li>)}</ul>
           </Fact>
           <Fact name="Email"><a href={`mailto:${links.email}`}>{links.email}</a></Fact>
+          <Fact name="Elsewhere"><Accounts /></Fact>
         </Facts>
       </div>
     </footer>
