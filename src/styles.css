@@ -718,6 +718,9 @@ footer .facts .links a:hover { text-decoration: underline; text-underline-offset
   .end-top { grid-template-columns: minmax(0, 1fr); }
   .footer-ask { max-width: none; font-size: clamp(64px, 9.4vw, 134px); }
 }
+@media (min-width: 1001px) and (max-width: 1240px) {
+  footer .facts > div, footer .facts .links a { font-size: 16px; }
+}
 article + footer { padding-top: 72px; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
