@@ -170,6 +170,7 @@ export const stories: Record<string, Story> = {
     problem: ['A corridor you’ve walked seven times should feel safe. So the game asks the same question every time: did anything change? Get it wrong and you’re back at the start.'],
     built: [
       ['The building', 'Eight loops of one corridor. Each may change one thing, and you have to notice.'],
+      ['The Observer', 'Six states, from dormant to chase, and it always knows whether you’re looking.'],
     ],
     hard: {
       title: 'Knowing whether you can see it',
