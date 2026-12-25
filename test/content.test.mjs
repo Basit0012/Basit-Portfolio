@@ -210,3 +210,8 @@ test('the CV files are real PDFs', () => {
 test('every certificate that has a link has its file', () => {
   for (const c of certificates) if (c.href) there(c.href)
 })
+
+test('no certificate file is online without being listed', () => {
+  const listed = certificates.map((c) => c.href)
+  for (const f of readdirSync(file('/certificates/'))) assert.ok(listed.includes(`/certificates/${f}`), f)
+})
