@@ -125,6 +125,7 @@ h1:focus { outline: none; }
 .door.is-plain { flex-direction: column; align-items: start; justify-content: space-between; background: var(--blue); color: #17171a; }
 .door-count { font-size: 17px; font-weight: 550; line-height: 1.35; }
 .door-count b { font: 400 clamp(72px, 8.4vw, 124px)/1 var(--display); }
+.doors { padding-top: clamp(72px, 9vw, 112px); }
 .doors h2 { margin-bottom: 24px; }
 .doors > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .door { display: flex; flex-direction: column; }
