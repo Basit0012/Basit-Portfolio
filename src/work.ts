@@ -328,5 +328,6 @@ export const stories: Record<string, Story> = {
       shot('rental-delete', 'The program refusing twice to delete vehicle V001: once because it is rented, once because rental history exists for it', 'Both refusals, from a real run'),
     ],
     result: ['It does the full round: register, rent, get a receipt, return, and find it all still there next time. The pictures here are its real output.'],
+    missing: ['Passwords are saved as plain text. A real one would hash them.', 'A rental is a number of days, with no dates and no late fee.', 'The admin’s name and password are written in the code.', 'There are no automated tests.'],
   },
 }
