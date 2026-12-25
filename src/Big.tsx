@@ -102,6 +102,11 @@ function useLean<T extends HTMLElement>() {
       last = now
       x += (toX - x) * part
       y += (toY - y) * part
+      const there = Math.abs(toX - x) + Math.abs(toY - y) < 0.002
+      if (there) [x, y] = [toX, toY]
+      el.style.setProperty('--x', x.toFixed(4))
+      el.style.setProperty('--y', y.toFixed(4))
+      frame = there ? 0 : requestAnimationFrame(step)
     }
   }, [])
   return box
