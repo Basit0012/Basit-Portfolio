@@ -13,6 +13,7 @@ A short home page, and a page of its own for each section, project and game. Bui
 - The case study of each project and game (the problem, what I built, the hard part, choices, pictures, the result, what's missing): `src/work.ts`, pictures in `public/media/work/`
 - Projects, games, 3D models, links and certificates: `src/data.ts`. The project list and its previews are made from the same file.
 - The giant page titles and the Blender models standing on them: `src/Big.tsx`, pictures in `public/media/props/`. The site's colours, from my Rubik's cube, are at the top of `src/styles.css`
+- The rows of facts, the clock and the visitor counter: `src/Facts.tsx`
 - The project diagrams: `src/Flow.tsx` draws them, the steps are in `src/data.ts`
 - The list you can point at: `src/ProjectList.tsx`. Sounds: `src/sound.ts`
 - The project cards that slide sideways as you scroll: `src/Ride.tsx`
