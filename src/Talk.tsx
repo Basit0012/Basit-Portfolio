@@ -57,6 +57,7 @@ export function Talk() {
       className={`talk${open ? ' is-open' : ''}`}
       onPointerEnter={point(true)}
       onPointerLeave={point(false)}
+      onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && !pointed.current && setOpen(false)}
     >
       <button ref={button} type="button" className="open" aria-expanded={open} aria-controls="talk" onClick={() => setOpen(pointed.current || !open)}>
         <span>Open to internships</span>
