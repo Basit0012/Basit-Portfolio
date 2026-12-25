@@ -1,6 +1,7 @@
 import { Clip } from '../Clip'
 import { games, type Game } from '../data'
 import { Band, useWatch } from '../parts'
+import { stories } from '../work'
 
 function Card({ game: g }: { game: Game }) {
   return (
@@ -12,6 +13,9 @@ function Card({ game: g }: { game: Game }) {
       <div className="game-text">
         <h2><a href={`/games/${g.slug}`}>{g.name}</a></h2>
         <p>{g.what}</p>
+        <p className="game-foot">
+          <span><b>{stories[g.slug].numbers[0][0]}</b> {stories[g.slug].numbers[0][1]}</span>
+        </p>
       </div>
     </li>
   )
