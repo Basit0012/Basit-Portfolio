@@ -26,3 +26,7 @@ One page, built with React, TypeScript, Vite and Three.js.
 ## Search engines
 
 The build writes the whole page into `dist/index.html`, with a description, a share picture (`public/share.jpg`), structured data and `robots.txt`. The canonical link and `sitemap.xml` need the site's address: Vercel gives it, anywhere else set `SITE_URL` when building.
+
+## Credits
+
+The skill drawings use [hairline](https://github.com/lucasmarkes/hairline) (MIT). The menu is based on [this component](https://21st.dev/@themeocean/components/floating-glassmorphic-navbar-with-morphing-pill-indicator) from 21st.dev.
