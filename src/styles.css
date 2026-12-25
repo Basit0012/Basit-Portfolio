@@ -561,7 +561,7 @@ article + footer { padding-top: 72px; }
   .hero-text { margin-top: 8px; }
   .hero .button { padding-inline: 20px; }
   .hero-say { font-size: 25px; }
-  .hero-do { position: relative; }
+  .hero-do { position: relative; column-gap: 12px; }
   .talk { position: static; }
   .talk-where i { display: none; }
   .talk-card { left: 0; right: 0; width: auto; max-width: 420px; }
