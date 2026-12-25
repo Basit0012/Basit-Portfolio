@@ -27,7 +27,7 @@ A short home page, and a page of its own for each section, project and game. Bui
 
 ## Search engines
 
-The build writes the whole page into `dist/index.html`, with a description, a share picture (`public/share.jpg`), structured data and `robots.txt`. The canonical link and `sitemap.xml` need the site's address: Vercel gives it, anywhere else set `SITE_URL` when building.
+The build writes every page into its own HTML file, with a title, a description, a share picture (`public/share.jpg`), structured data and `robots.txt`. The canonical link and `sitemap.xml` need the site's address: Vercel gives it, anywhere else set `SITE_URL` when building.
 
 ## Credits
 
