@@ -167,6 +167,7 @@ export const stories: Record<string, Story> = {
       ['8', 'loops of the same corridor'],
       ['2', 'endings'],
     ],
+    problem: ['A corridor you’ve walked seven times should feel safe. So the game asks the same question every time: did anything change? Get it wrong and you’re back at the start.'],
     hard: {
       title: 'Knowing whether you can see it',
       text: [
