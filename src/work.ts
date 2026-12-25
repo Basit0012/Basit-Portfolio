@@ -139,7 +139,9 @@ export const stories: Record<string, Story> = {
         'It first checks if the Observer is inside the camera’s view, then casts rays to it, so one behind a wall doesn’t count as seen. It comes back only where you aren’t looking.',
       ],
     },
-    choices: [],
+    choices: [
+      ['A director picks the scares', 'It keeps track of how tense things are and chooses the next scare to fit. Story moments and lift rides are left alone.'],
+    ],
     shots: [],
     missing: [],
   },
