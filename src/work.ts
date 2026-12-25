@@ -64,6 +64,7 @@ export const stories: Record<string, Story> = {
       ['14', 'hostels, mapped down to each bed'],
       ['7', 'habits in every match score'],
     ],
+    problem: ['A hostel allotment has to get two things right: the bed, and the person in the next one. A list that only counts beds settles the first and leaves the second to luck.'],
     hard: {
       title: 'Two people, one bed, the same second',
       text: [
