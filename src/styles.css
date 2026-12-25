@@ -349,6 +349,9 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
   68% { inset: 0 100% 100% 0; opacity: 1; --drawn-wide: 0; --drawn-high: 0; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
   90%, 100% { inset: 0; opacity: 1; --drawn-wide: 440; --drawn-high: 480; }
 }
+@keyframes drag-picture {
+  0%, 68% { clip-path: inset(0 100% 100% 0); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+}
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
 .prose > * + * { margin-top: 16px; }
