@@ -13,3 +13,11 @@ const sheets: Record<string, Sheet> = {
 const picture = (path: string) => `/media/${sheets[path].model}.webp`
 export const hasCurtain = (path: string) => path in sheets
 
+let warm = false
+/** Fetches the small pictures when someone reaches for the menu, so none of them arrives late. */
+export function warmCurtain() {
+  if (warm) return
+  warm = true
+  for (const path in sheets) new Image().src = picture(path)
+}
+
