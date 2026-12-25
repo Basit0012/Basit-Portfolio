@@ -199,4 +199,14 @@ export const games: Game[] = [
     tech: ['Unity 6', 'C#'],
     code: repo('HollowLoop'),
   },
+  {
+    name: 'Relic Dash',
+    what: 'Collect three relics on an island before its guardian catches you.',
+    image: '/media/relic-chase.webp',
+    alt: 'The player running for a glowing blue relic at night, with the eyepatched guardian close behind',
+    tech: ['Unity 6', 'C#'],
+    how: 'The guardian runs on a behaviour tree, and finds its way on a map that is built when the game starts. The water and the relics have their own shaders.',
+    fact: ['2', 'HLSL shaders'],
+    code: repo('Game-Navmesh'),
+  },
 ]
