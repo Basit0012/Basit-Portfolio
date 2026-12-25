@@ -355,7 +355,7 @@ section[id] .ride-head h2 { margin: 0; }
 .rows li { display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .rows li:last-child { border-bottom: 0; }
 .rows a, .rows b { font-size: 15px; font-weight: 600; }
-.rows a { display: inline-block; padding: 2px 0; }
+.rows a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .rows p, .rows span { color: var(--soft); font-size: 14px; }
 .rows span { flex: none; max-width: 40%; padding-top: 3px; text-align: right; }
 
