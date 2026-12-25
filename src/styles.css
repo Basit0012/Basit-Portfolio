@@ -214,6 +214,14 @@ section.github { padding-top: 96px; }
 .player div { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 10px 18px; }
 .player button { min-height: 40px; padding: 0 16px; border: 1px solid #55555c; border-radius: 8px; background: none; }
 
+/* Pictures settle into place as they scroll in */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .is-still > img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% exit 40%; }
+    @keyframes settle { from { scale: 1.16; } }
+  }
+}
+
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 @media (max-width: 700px) {
