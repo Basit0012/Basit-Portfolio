@@ -46,4 +46,10 @@ export default function Call({ onClose }: { onClose: () => void }) {
       setLost(true)
     }
   }
+  useEffect(() => {
+    if (!dialog.current!.open) dialog.current!.showModal()
+    lockScroll(true)
+    void read()
+    return () => lockScroll(false)
+  }, [])
 }
