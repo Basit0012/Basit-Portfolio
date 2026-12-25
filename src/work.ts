@@ -162,7 +162,9 @@ export const stories: Record<string, Story> = {
     ],
     hard: {
       title: 'Keeping a tall 4×4 on its wheels',
-      text: [],
+      text: [
+        'Every wheel drives, and each has its own spring and damper. On a slope, that’s enough to tip a tall vehicle over. So its weight sits 45 cm lower than normal, which makes it harder to roll.',
+      ],
     },
     choices: [],
     shots: [],
