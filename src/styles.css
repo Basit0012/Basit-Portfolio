@@ -1,0 +1,18 @@
+:root {
+  --bg: #fafafa; --card: #fff; --ink: #18181b; --soft: #5c5d66; --line: #e4e4e8; --shade: #f0f0f2; --avatar: #ffd36b; --pen: #dc2626; --focus: #b45309;
+  --orange: #ff9d5c; --yellow: #ffd24d; --violet: #b9a5ff; --green: #7ed9ae; --blue: #8cc4ff;
+  --display: 'Anton', Impact, sans-serif; --out: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, video, svg { display: block; }
+#root { overflow-x: clip; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 420 16.5px/1.6 'Host Grotesk Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
