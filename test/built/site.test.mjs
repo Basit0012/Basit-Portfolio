@@ -16,3 +16,11 @@ test('every page is a file of its own', () => {
   assert.equal(known.length, 14)
   for (const { text, path } of pages) assert.match(text, /<h1\b/, path)
 })
+
+test('every page tells the browser which scripts it may run', () => {
+  for (const p of pages) assert.ok(rules(p)['script-src'].includes("'self'"), p.path)
+})
+
+test('no page lets a planted script run', () => {
+  for (const p of pages) for (const way of ["'unsafe-inline'", "'unsafe-eval'", '*', 'https:', 'data:']) assert.ok(!rules(p)['script-src'].includes(way), `${p.path}: ${way}`)
+})
