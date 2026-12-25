@@ -27,7 +27,7 @@ export const pages: Page[] = [
   },
   {
     path: '/projects', title: 'Projects by Basit',
-    description: 'Web apps, AI agents, games and tools by Basit. Four of them with the full story: how they work, the hard part, and what is still missing.',
+    description: 'Web apps, AI agents, games and tools by Basit. Nine come with a case study: the problem, what was built, the hard part, and what is still missing.',
     draw: (github) => <Projects github={github} />,
   },
   ...cases.map((p) => ({ path: `/projects/${p.slug}`, title: `${p.name}, a case study by Basit`, description: p.what, draw: (github: Github) => <Work key={p.slug} of={p} github={github} /> })),
