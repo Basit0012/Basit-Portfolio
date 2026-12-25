@@ -53,7 +53,7 @@ h1:focus { outline: none; }
 .field :focus-visible, .sheet :focus-visible { outline-color: currentColor; }
 
 /* A title as wide as the page. Without the space Anton keeps around capitals, the letters themselves touch the edges. */
-.big { --size: min(100cqw / var(--wide), (100svh - var(--rest, 380px)) / 0.86); position: relative; width: max-content; height: 0.86em; isolation: isolate; }
+.big { --size: min(100cqw / var(--wide), (100svh - var(--rest, 380px)) / 0.86); position: relative; display: flex; width: max-content; height: 0.86em; isolation: isolate; }
 .button { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 26px; background: #17171a; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; transition: scale 0.2s, background-color 0.2s; }
 .button:hover { background: #333338; }
 .button:active { scale: 0.97; }
