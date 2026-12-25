@@ -152,3 +152,8 @@ test('every picture in a case study is there', () => {
 test('every picture in a case study is described and has a caption', () => {
   for (const { shots } of Object.values(stories)) for (const s of shots) assert.ok(s.alt.length > 15 && s.says.length > 5, s.src)
 })
+
+test('no picture made for a case study lies around unused', () => {
+  const used = new Set(Object.values(stories).flatMap((s) => s.shots.map((one) => one.src)))
+  for (const f of readdirSync(file('/media/work/'))) assert.ok(used.has(`/media/work/${f}`), f)
+})
