@@ -39,6 +39,9 @@ export default function Call({ onClose }: { onClose: () => void }) {
     try {
       const k = known ?? (await readKind())
       setKind(k)
+      const f = await readFree(k)
+      setFree(f)
+      setDay((now) => (f.has(now) ? now : [...f.keys()].sort()[0] ?? ''))
     } catch {
       setLost(true)
     }
