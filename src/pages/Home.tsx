@@ -1,9 +1,10 @@
 import { Clip } from '../Clip'
 import { Count } from '../Contributions'
-import { games, links, projects, type Colour } from '../data'
+import { games, projects, type Colour } from '../data'
 import type { Github } from '../live'
 import { Circled, Contacts, Title } from '../parts'
 import { Photo } from '../Photo'
+import { Talk } from '../Talk'
 import { stories } from '../work'
 
 /** The three things to see first. */
@@ -26,7 +27,7 @@ export const Home = ({ github }: { github: Github }) => (
         <p className="hero-say">I build <Circled>web systems</Circled> that hold up when someone pushes on them, and games in Unity.</p>
         <div className="hero-do">
           <a className="button" href="/projects">See my work</a>
-          <a className="open" href={`mailto:${links.email}?subject=Internship`}>Open to internships</a>
+          <Talk />
         </div>
         <Contacts />
       </div>
