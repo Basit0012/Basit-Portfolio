@@ -217,7 +217,9 @@ export const stories: Record<string, Story> = {
     ],
     hard: {
       title: 'Finding a way across an island that didn’t exist a second ago',
-      text: [],
+      text: [
+        'The island is made from noise when the game starts, so the map the guardian walks on can’t be prepared earlier. The game builds the land first, then works out where it can walk, and only then lets it go.',
+      ],
     },
     choices: [],
     shots: [],
