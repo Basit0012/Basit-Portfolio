@@ -174,3 +174,9 @@ test('a step never goes past the place it is going to', () => {
   step(who, { x: 1, z: 0 }, 50)
   assert.ok(Math.abs(who.x - 1) < 1e-9 && Math.abs(who.z) < 1e-9)
 })
+
+test('someone who has arrived stays put', () => {
+  const who = { x: 2, z: 2, facing: 1 }
+  step(who, { x: 2.01, z: 2 }, 1)
+  assert.deepEqual(who, { x: 2, z: 2, facing: 1 })
+})
