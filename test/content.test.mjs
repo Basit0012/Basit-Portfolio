@@ -104,3 +104,7 @@ test('no clip on the wall is left without its scene', () => {
   const known = new Set(scenes.map((s) => s.file))
   for (const f of readdirSync(file('/media/sims/'))) assert.ok(known.has(f.replace(/\.\w+$/, '')), f)
 })
+
+test('the film has its pictures and both short loops', () => {
+  for (const path of [film.poster, film.loop.poster, film.loop.clip, film.burnt.poster, film.burnt.clip]) there(path)
+})
