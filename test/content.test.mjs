@@ -233,3 +233,7 @@ test('repos already on the page don’t show up again as new ones', () => {
   once(hiddenRepos)
   for (const name of ['Basit0012', 'Basit-Portfolio', 'basit0012.github.io']) assert.ok(hiddenRepos.includes(name), name)
 })
+
+test('no two lines in the project list have the same name', () => {
+  once([...projects, ...games, ...extra, ...more].map((p) => p.name))
+})
