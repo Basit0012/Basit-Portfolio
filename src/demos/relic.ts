@@ -72,3 +72,80 @@ export function terrain(seed: number, layers: readonly boolean[]) {
   }
   return heights
 }
+
+export type Branch = 'catch' | 'chase' | 'patrol'
+
+/** EnemyBTController's tree: a selector that tries to catch, then to chase, then falls back to its patrol. */
+export class Guardian {
+  x = waypoints[0].x
+  z = waypoints[0].z
+  facing = 0
+  moving = false
+  branch: Branch = 'patrol'
+  private goal = 1
+  private waited = 0
+  private waiting = false
+
+  tick(you: Spot, dt: number): Branch {
+    const away = Math.hypot(you.x - this.x, you.z - this.z)
+    this.moving = false
+    if (away <= rules.caught) this.branch = 'catch'
+    else if (away <= rules.detect) {
+      this.branch = 'chase'
+      this.walk(you, rules.chase, dt)
+    } else {
+      this.branch = 'patrol'
+      this.patrol(dt)
+    }
+    return this.branch
+  }
+
+  private patrol(dt: number) {
+    if (this.waiting) {
+      this.waited += dt
+      if (this.waited < rules.wait) return
+      this.waiting = false
+      this.waited = 0
+      this.goal = (this.goal + 1) % waypoints.length
+    }
+    const to = waypoints[this.goal]
+    if (Math.hypot(to.x - this.x, to.z - this.z) <= 0.5) this.waiting = true
+    else this.walk(to, rules.patrol, dt)
+  }
+
+  private walk(to: Spot, speed: number, dt: number) {
+    this.moving = true
+    step(this, to, speed * dt)
+  }
+
+  reset() {
+    Object.assign(this, waypoints[2], { goal: 3, waiting: false, waited: 0, branch: 'patrol' })
+  }
+}
+
+type Walker = Spot & { facing: number }
+
+/** Moves toward a point, turning smoothly, and goes around the pond and the trees. */
+export function step(who: Walker, to: Spot, far: number) {
+  const dx = to.x - who.x
+  const dz = to.z - who.z
+  const away = Math.hypot(dx, dz)
+  if (away < 0.05) return
+  const go = Math.min(far, away)
+  who.x += (dx / away) * go
+  who.z += (dz / away) * go
+  const turn = Math.atan2(dx, dz) - who.facing
+  who.facing += Math.atan2(Math.sin(turn), Math.cos(turn)) * 0.16
+  around(who, pond, pond.radius + 0.9, go)
+  for (const t of trees) around(who, t, 1, go)
+}
+
+function around(who: Spot, thing: Spot, room: number, go: number) {
+  const dx = who.x - thing.x
+  const dz = who.z - thing.z
+  const away = Math.hypot(dx, dz) || 0.01
+  if (away >= room) return
+  // Out to the edge, and a little along it, so nobody gets stuck walking straight at something
+  who.x = thing.x + (dx / away) * room - (dz / away) * go * 0.7
+  who.z = thing.z + (dz / away) * room + (dx / away) * go * 0.7
+}
