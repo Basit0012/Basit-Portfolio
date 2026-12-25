@@ -237,7 +237,7 @@ h1:focus { outline: none; }
 .shelf-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; transition: scale 0.8s var(--out); }
 .shelf-film:hover img { scale: 1.04; }
 .shelf-film:hover .film-play { scale: 1.1; }
-.shelf-words { padding: 24px 28px 30px; }
+.shelf-words { padding: 24px 28px 30px; color: var(--soft); }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
