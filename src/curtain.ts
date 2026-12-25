@@ -29,4 +29,10 @@ export async function drawCurtain(path: string, change: () => void) {
   const { word, colour } = sheets[path]
   const root = document.documentElement
   const old = up
+  const sheet = document.createElement('div')
+  sheet.className = `curtain is-${colour}`
+  sheet.setAttribute('aria-hidden', 'true')
+  sheet.innerHTML = `<p>${word}<img src="${picture(path)}" alt=""></p>`
+  document.body.append(sheet)
+  up = sheet
 }
