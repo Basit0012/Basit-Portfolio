@@ -34,4 +34,10 @@ function myId() {
 export function countMe() {
   if (!window.isSecureContext) return () => {} // no random ids there
   const id = myId()
+  let timer = 0
+  let off = false
+  const say = async () => {
+    clearTimeout(timer)
+    if (off || document.hidden) return
+  }
 }
