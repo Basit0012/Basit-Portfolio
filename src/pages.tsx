@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { games, projects } from './data'
 import type { Github } from './live'
+import { Band } from './parts'
 import { About } from './pages/About'
 import { Blender } from './pages/Blender'
 import { Games } from './pages/Games'
@@ -47,3 +48,8 @@ export const pages: Page[] = [
     draw: (github) => <About github={github} />,
   },
 ]
+
+export const missing: Page = {
+  path: '/404', title: 'Page not found', description: 'This page does not exist.',
+  draw: () => <Band title="Lost" colour="yellow">There’s no page at this address. It may have moved. <a href="/">Go to the home page</a> or <a href="/projects">see my projects</a>.</Band>,
+}
