@@ -21,3 +21,8 @@ afterEach(() => {
 test('a random id is let in', () => {
   assert.deepEqual(readVisit({ id: one }), visit(one))
 })
+
+test('an empty visit is turned away', () => {
+  assert.equal(readVisit(null), null)
+  assert.equal(readVisit({}), null)
+})
