@@ -189,6 +189,8 @@ async function lit(root: Object3D, { light, shadow }: NonNullable<Model['baked']
       o.material = new MeshBasicMaterial({ map: dark, transparent: true, depthWrite: false })
       o.name = 'shadow'
     } else if (easy) o.material = new MeshBasicMaterial({ map: glow })
+    // Cutlery and gold lines: mostly what they mirror, and a little of the saved light so they sit in the scene
+    else if (/^(steel|gold)/.test(o.material.name)) o.material = new MeshStandardMaterial({ color: o.material.name.startsWith('gold') ? 0xe0a040 : 0xc4c6c8, metalness: 1, emissive: 0xffffff, emissiveMap: glow, emissiveIntensity: 0.3, envMapIntensity: 1.5, roughness: o.material.roughness })
     else o.material = new MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: glow, roughness: o.material.roughness })
   })
 }
