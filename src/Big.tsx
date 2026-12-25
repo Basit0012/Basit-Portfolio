@@ -85,3 +85,6 @@ export function Cube(place: Place) {
   )
 }
 
+/** How fast things catch up with the pointer. Higher is quicker. */
+const QUICK = 9
+
