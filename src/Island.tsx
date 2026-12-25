@@ -103,7 +103,7 @@ export function Island() {
       <button type="button" className="island-round theme" onClick={(e) => toggle(e.currentTarget)} aria-label="Light or dark" title="Light or dark">
         <SunIcon /><MoonIcon />
       </button>
-      <a className="island-cta" href={`mailto:${links.email}`}>Email me</a>
+      <Reach />
     </header>
   )
 }
