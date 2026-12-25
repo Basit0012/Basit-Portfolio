@@ -54,7 +54,8 @@ write(missing, 'dist/404.html')
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}`)
 if (site) {
   const today = new Date().toISOString().slice(0, 10)
-  writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site}/</loc><lastmod>${today}</lastmod></url></urlset>\n`)
+  const list = pages.map((p) => `<url><loc>${site}${p.path}</loc><lastmod>${today}</lastmod></url>`).join('')
+  writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${list}</urlset>\n`)
 }
 rmSync(out, { recursive: true, force: true })
 console.log(`${pages.length} pages written into HTML (largest ${Math.round(Math.max(...sizes) / 1024)} KB)${site ? ` for ${site}` : ', no site address yet: canonical links and sitemap skipped'}`)
