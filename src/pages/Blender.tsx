@@ -38,6 +38,7 @@ export const Blender = () => (
       <section>
         <h2>One street, three nights</h2>
         <Film />
+        <p className="card-links"><Out href={links.youtube}>My YouTube channel</Out></p>
       </section>
     </div>
   </>
