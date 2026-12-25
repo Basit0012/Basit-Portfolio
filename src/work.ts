@@ -195,7 +195,9 @@ export const stories: Record<string, Story> = {
         'From there it’s your torch and the dark. The village gate stays locked until you find its key.',
       ],
     },
-    choices: [],
+    choices: [
+      ['Messages that set themselves up', 'The script that shows text builds its own screen if a scene doesn’t have one, so it works in every scene.'],
+    ],
     shots: [],
     missing: [],
   },
