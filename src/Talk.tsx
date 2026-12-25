@@ -26,7 +26,9 @@ export function Talk() {
     <div className={`talk${open ? ' is-open' : ''}`} {...around}>
       <button {...button} className="open" aria-controls="talk"><span>Open to internships</span></button>
       <div className="talk-card" id="talk" role="group" aria-label="Ways to reach me">
-        <b>Go on, say hi</b>
+        <div className="talk-top">
+          <b>Go on, say hi</b>
+        </div>
         <p>I finish my degree in May 2027. Smart teams won’t wait that long.</p>
         <ul>
           {ways.map((w) => (
