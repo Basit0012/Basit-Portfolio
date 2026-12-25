@@ -234,7 +234,6 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .project.is-yellow { background: var(--yellow); }
 .project.is-violet { background: var(--violet); }
 .project.is-green { background: var(--green); }
-section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-spacing: 0; text-transform: uppercase; }
 .project h3 { font: 400 36px/1.08 var(--display); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
 .project > p { font-size: 15px; line-height: 1.5; }
 .project h3 + p { margin-top: 10px; font-weight: 550; }
@@ -511,7 +510,6 @@ article + footer { padding-top: 72px; }
 }
 @media (max-width: 600px) {
   .project { padding: 20px 16px; }
-  section[id] h2 { font-size: 54px; }
   .project h3 { font-size: 28px; }
   .list li > button { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 10px 0; }
   .list li > button span:last-child { display: none; }
