@@ -33,7 +33,7 @@ const me = (site: string) => ({
     name: 'Basit',
     jobTitle: 'Software developer',
     email: `mailto:${links.email}`,
-    ...(site && { url: `${site}/`, image: `${site}/media/me.webp` }),
+    ...(site && { url: `${site}/` }),
     homeLocation: { '@type': 'Place', name: 'Hyderabad, India' },
     affiliation: { '@type': 'CollegeOrUniversity', name: 'Lovely Professional University' },
     sameAs: [links.github, links.linkedin, links.x, links.youtube],
