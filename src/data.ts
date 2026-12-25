@@ -306,8 +306,10 @@ export type Small = Pick<Project, 'name' | 'kind' | 'what' | 'colour' | 'chart'>
 /** The two-row path most diagrams follow: right along the top, down, and back along the bottom. */
 const round: FlowChart['links'] = [['1', '2', 'r', 'l'], ['2', '3', 'r', 'l'], ['3', '4', 'b', 't'], ['4', '5', 'l', 'r'], ['5', '6', 'l', 'r']]
 
-export const more: Small[] = [
+/** Smaller projects that have a case study too, but no card at the top of the projects page. */
+export const extra: Project[] = [
   {
+    slug: 'vehicle-renting-system',
     name: 'Vehicle Renting System',
     kind: 'Console app',
     what: 'Rent a car, bike or truck by the day and get a receipt. An admin side keeps the vehicle list.',
@@ -328,6 +330,9 @@ export const more: Small[] = [
     },
     code: repo('Rental-Vehicle-System'),
   },
+]
+
+export const more: Small[] = [
   {
     name: 'Alumni Platform',
     kind: 'Web app',
