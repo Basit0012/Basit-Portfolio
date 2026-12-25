@@ -35,3 +35,7 @@ test('every baked model has both its light and its shadow', () => {
 test('every saved simulation has its file and its picture', () => {
   for (const { motion } of models) for (const path of [motion?.file, motion?.picture]) if (path) there(path)
 })
+
+test('no two models share an id, or their buttons and links would mix up', () => {
+  once(models.map((m) => m.id))
+})
