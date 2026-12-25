@@ -43,6 +43,12 @@ function show(path: string, way: Way, y: number, hash = '', card?: HTMLElement) 
     // Screen readers and the Tab key carry on from the new page's title
     if (!hash) document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true })
   }
+  if (way === 'go' && !hash && hasCurtain(path) && !wantsLess()) {
+    return void drawCurtain(path, () => {
+      draw()
+      arrive()
+    })
+  }
   if (!document.startViewTransition || wantsLess() || noGraphicsCard()) {
     draw()
     return arrive()
