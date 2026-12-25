@@ -20,10 +20,10 @@ const picks = ['metriverify', 'hostel-allocation', 'the-endless-hallway'].map(pi
 export const Home = ({ github }: { github: Github }) => (
   <>
     <header className="hero field is-yellow">
-      <Photo />
       <div className="wrap">
         <div className="hero-grid">
           <Title>Basit</Title>
+          <div className="hero-tile"><Photo /></div>
           <div className="hero-text">
             <p className="hero-who">Software developer, from Hyderabad</p>
             <p className="hero-say">I build <Circled>web systems</Circled> that hold up when someone pushes on them, and games in Unity.</p>
