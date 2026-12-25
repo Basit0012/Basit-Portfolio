@@ -39,6 +39,9 @@ function Pushable() {
         else moving = true
         l.el.style.transform = still ? '' : `translateY(${(-l.up).toFixed(4)}em) rotate(${l.lean.toFixed(2)}deg)`
       }
+      // The king lies across the last two letters, so it goes wherever they push it
+      const [i, t] = all.slice(-2)
+      king.style.transform = i.up || t.up || i.lean || t.lean ? `translateY(${(-Math.max(i.up, t.up, 0) * 1.25 - Math.abs(i.lean + t.lean) * 0.0016).toFixed(4)}em) rotate(${((i.up - t.up) * 60 + (i.lean + t.lean) * 0.35).toFixed(2)}deg)` : ''
     }
   }, [])
 
