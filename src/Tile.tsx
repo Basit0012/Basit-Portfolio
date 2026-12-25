@@ -38,3 +38,4 @@ export function Tile({ of: t, shape, watch, heading: H = 'h3' }: { of: Shown; sh
   )
 }
 
+export const Tiles = ({ children }: { children: ReactNode }) => <ul className="tiles">{children}</ul>
