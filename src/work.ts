@@ -72,4 +72,16 @@ export const stories: Record<string, Story> = {
     ],
     missing: ['All its hostel, room and fee records are demonstration data.', 'The bed lock needs PostgreSQL. On the simple SQLite setup for trying it out, only the second guard protects the beds.'],
   },
+
+  delvo: {
+    role: 'Built alone',
+    numbers: [],
+    hard: {
+      title: 'Sources that can’t be made up',
+      text: [],
+    },
+    choices: [],
+    shots: [],
+    missing: [],
+  },
 }
