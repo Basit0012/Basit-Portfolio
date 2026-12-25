@@ -9,3 +9,5 @@ export type Kind = { slug: string; minutes: number; where: string }
 /** The free times by day. Both are written for the visitor's own clock. */
 export type Free = Map<string, string[]>
 export type Guest = { name: string; email: string; about: string }
+export type Booked = { start: string; end: string; link: string; waits: boolean }
+
