@@ -76,6 +76,8 @@ function Pushable() {
         <span
           key={letter}
           style={{ '--lit': `var(--${colour})` } as React.CSSProperties}
+          onPointerEnter={over(i)}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && e.currentTarget.classList.remove('is-lit')}
         >
           {letter}
         </span>
