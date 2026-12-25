@@ -247,6 +247,8 @@ export type Model = {
   motion?: { file?: string; picture?: string; pictureOn?: string; stand?: number; again?: string; floats?: Floats }
   /** Light and floor shadow worked out in Blender beforehand and saved as pictures: looks like a render and costs less to draw. */
   baked?: { light: string; shadow: string }
+  /** Where smoke rises from, such as the top of a chimney. */
+  smoke?: [number, number, number]
   /** The room to frame, as two corners, when it is more than the model fills at the start. */
   space?: [[number, number, number], [number, number, number]]
   colour: Colour

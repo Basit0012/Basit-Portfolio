@@ -1,6 +1,6 @@
 import {
-  AmbientLight, AnimationMixer, Box3, BufferAttribute, BufferGeometry, Color, DirectionalLight, Group, HemisphereLight, ImageBitmapLoader, LoopOnce, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera,
-  PlaneGeometry, Quaternion, Scene, ShadowMaterial, Sphere, SRGBColorSpace, Texture, TextureLoader, Vector3, WebGLRenderer, type AnimationClip, type Object3D,
+  AmbientLight, AnimationMixer, Box3, BufferAttribute, BufferGeometry, CanvasTexture, Color, DirectionalLight, DoubleSide, Group, HemisphereLight, ImageBitmapLoader, LoopOnce, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera,
+  PlaneGeometry, Quaternion, Scene, ShadowMaterial, Sphere, Sprite, SpriteMaterial, SRGBColorSpace, Texture, TextureLoader, Vector3, WebGLRenderer, type AnimationClip, type Object3D,
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
@@ -189,11 +189,47 @@ async function lit(root: Object3D, { light, shadow }: NonNullable<Model['baked']
     if (o.material.name === 'shadow') {
       o.material = new MeshBasicMaterial({ map: dark, transparent: true, depthWrite: false })
       o.name = 'shadow'
-    } else if (easy) o.material = new MeshBasicMaterial({ map: glow })
+    }
+    // Grass and pine needles are too small for the picture, so each point keeps its own colour
+    else if (o.material.name === 'leaf') o.material = new MeshBasicMaterial({ vertexColors: true, side: DoubleSide })
+    else if (o.material.name === 'glass') o.material = new MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: easy ? 0.12 : 0.2, depthWrite: false, roughness: 0.04, envMapIntensity: 1.6 })
+    // Rough all over, so there is nothing to mirror
+    else if (easy || o.material.name === 'flat') o.material = new MeshBasicMaterial({ map: glow })
     // Cutlery and gold lines: mostly what they mirror, and a little of the saved light so they sit in the scene
     else if (/^(steel|gold)/.test(o.material.name)) o.material = new MeshStandardMaterial({ color: o.material.name.startsWith('gold') ? 0xe0a040 : 0xc4c6c8, metalness: 1, emissive: 0xffffff, emissiveMap: glow, emissiveIntensity: 0.3, envMapIntensity: 1.5, roughness: o.material.roughness })
     else o.material = new MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: glow, roughness: o.material.roughness })
   })
+}
+
+/** Smoke that keeps rising: soft puffs that drift up, grow and fade, each a little behind the one before. */
+function smoke([x, y, z]: [number, number, number]) {
+  const soft = document.createElement('canvas')
+  soft.width = soft.height = 64
+  const ink = soft.getContext('2d')!
+  const fade = ink.createRadialGradient(32, 32, 0, 32, 32, 32)
+  for (const [at, how] of [[0, 1], [0.35, 0.6], [0.7, 0.16], [1, 0]]) fade.addColorStop(at, `rgb(255 255 255 / ${how})`)
+  ink.fillStyle = fade
+  ink.fillRect(0, 0, 64, 64)
+  const map = new CanvasTexture(soft)
+  const puffs = Array.from({ length: 22 }, () => new Sprite(new SpriteMaterial({ map, color: 0xd9d6ea, transparent: true, depthWrite: false })))
+  const cloud = new Group()
+  cloud.name = 'smoke'
+  cloud.position.set(x, y, z)
+  cloud.add(...puffs)
+  let time = 0
+  const step = (seconds: number) => {
+    time += seconds
+    puffs.forEach((puff, i) => {
+      const age = (time / 6 + i / puffs.length) % 1
+      const sway = Math.sin(i * 2.4 + time * 0.5) * 0.12 * age
+      puff.position.set(0.75 * age ** 1.6 + sway, 2.5 * age, sway * 0.6)
+      puff.scale.setScalar(0.2 + 0.75 * age)
+      puff.material.opacity = 0.34 * Math.min(1, age * 9) * (1 - age) ** 1.3
+    })
+    return true
+  }
+  step(0)
+  return { cloud, step }
 }
 
 /** Every picture a model wears. */
@@ -272,6 +308,7 @@ export function openStage(box: HTMLElement, { still, onReady }: { still: boolean
           motion.mesh.rotation.x = model.motion?.stand ?? 0
           root.add(motion.mesh)
         }
+        const rising = model.smoke && smoke(model.smoke)
         const own = solid?.animations[0]
         const plays = motion ?? (own && played(solid.scene, own))
         const size = new Box3()
@@ -279,8 +316,9 @@ export function openStage(box: HTMLElement, { still, onReady }: { still: boolean
         root.updateMatrixWorld(true)
         root.traverse((o) => void (o instanceof Mesh && o.name !== 'shadow' && size.expandByObject(o)))
         if (model.space) size.set(new Vector3(...model.space[0]), new Vector3(...model.space[1]))
+        if (rising) root.add(rising.cloud)
         const ball = size.getBoundingSphere(new Sphere())
-        return { root, model, radius: ball.radius, centre: ball.center, step: plays?.step, restart: plays?.restart }
+        return { root, model, radius: ball.radius, centre: ball.center, step: plays?.step ?? rising?.step, restart: plays?.restart }
       })()
       ready.set(model.id, shown)
       shown.catch(() => ready.delete(model.id))
