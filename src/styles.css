@@ -215,7 +215,7 @@ h1:focus { outline: none; }
   .is-wide .tile-number { display: block; }
   .is-wide .tile-number b { display: block; margin: 0; font-size: clamp(72px, 7.4vw, 104px); }
   .is-wide.is-flipped { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); }
-  .is-flipped .tile-shot { order: 0; }
+  .is-flipped .tile-shot { order: 0; border-radius: 0 18px 0 0; }
 }
 
 /* The top of a section's page */
