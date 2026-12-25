@@ -129,6 +129,7 @@ export const stories: Record<string, Story> = {
     role: 'Made alone, with AI coding help',
     numbers: [
       ['147', 'automated tests, all passing'],
+      ['8', 'loops of the same corridor'],
     ],
     hard: {
       title: 'Knowing whether you can see it',
