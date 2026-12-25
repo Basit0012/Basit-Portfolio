@@ -229,6 +229,6 @@ export const stories: Record<string, Story> = {
     shots: [
       { src: '/media/relic-chase.webp', alt: 'The player running for a glowing blue relic at night, with the eyepatched guardian close behind', says: 'The guardian, a few steps behind' },
     ],
-    missing: ['You can walk through trees and rocks. The guardian goes around them.'],
+    missing: ['You can walk through trees and rocks. The guardian goes around them.', 'The characters, trees, ruins and sounds are by other people.'],
   },
 }
