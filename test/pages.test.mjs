@@ -72,3 +72,15 @@ test('every picture on a page is a file that exists', () => {
     }
   })
 })
+
+test('every link inside the site leads to a page or a file', () => {
+  const known = new Set(pages.map((p) => p.path))
+  each((text, path) => {
+    for (const a of tags(text, 'a')) {
+      const to = of(a, 'href')
+      if (!to?.startsWith('/')) continue
+      const place = to.split('#')[0]
+      assert.ok(known.has(place) || existsSync(new URL(`../public${place}`, import.meta.url)), `${path}: ${to}`)
+    }
+  })
+})
