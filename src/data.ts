@@ -212,3 +212,32 @@ export const games: Game[] = [
     code: repo('Game-Navmesh'),
   },
 ]
+
+export type Small = Pick<Project, 'name' | 'kind' | 'what' | 'colour' | 'chart'> & { made: string; code: string }
+
+/** The two-row path most diagrams follow: right along the top, down, and back along the bottom. */
+const round: FlowChart['links'] = [['1', '2', 'r', 'l'], ['2', '3', 'r', 'l'], ['3', '4', 'b', 't'], ['4', '5', 'l', 'r'], ['5', '6', 'l', 'r']]
+
+export const more: Small[] = [
+  {
+    name: 'Vehicle Renting System',
+    kind: 'Console app',
+    what: 'Rent a car, bike or truck by the day and get a receipt. An admin side keeps the vehicle list.',
+    made: 'C++17',
+    colour: 'blue',
+    chart: {
+      height: 126,
+      says: 'A customer signs in, searches by ID or type, picks a vehicle, pays for a number of days, gets a receipt, and the record is saved to a text file.',
+      steps: [
+        { id: '1', x: 0, y: 0, name: 'Customer', note: 'signs in' },
+        { id: '2', x: 120, y: 0, name: 'Search', note: 'by ID or type', look: 'paper' },
+        { id: '3', x: 240, y: 0, name: 'Vehicle', note: 'car, bike, truck' },
+        { id: '4', x: 240, y: 82, name: 'Cost', note: 'days × rate', look: 'solid' },
+        { id: '5', x: 120, y: 82, name: 'Receipt', note: 'on screen', look: 'paper' },
+        { id: '6', x: 0, y: 82, name: 'Text file', note: 'saved', look: 'end' },
+      ],
+      links: round,
+    },
+    code: repo('Rental-Vehicle-System'),
+  },
+]
