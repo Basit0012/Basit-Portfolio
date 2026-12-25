@@ -296,7 +296,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 /* A design canvas: dotted grid, and my cursor dragging the picture out from corner to corner */
 @property --drawn-wide { syntax: '<integer>'; inherits: true; initial-value: 440; }
 @property --drawn-high { syntax: '<integer>'; inherits: true; initial-value: 480; }
-.canvas { position: relative; }
+.canvas { position: relative; display: grid; place-items: center; }
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
 .prose > * + * { margin-top: 16px; }
