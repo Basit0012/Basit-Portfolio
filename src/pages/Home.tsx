@@ -1,3 +1,4 @@
+import { Clip } from '../Clip'
 import { games, links, projects, type Colour } from '../data'
 import type { Github } from '../live'
 import { Circled, Contacts, Title } from '../parts'
@@ -44,6 +45,7 @@ export const Home = ({ github }: { github: Github }) => (
               </span>
               <span className="pick-shot">
                 <img src={p.shot.src} alt="" width="1440" height="900" loading="lazy" decoding="async" />
+                {p.clip && <Clip src={p.clip} />}
               </span>
             </a>
           </li>
