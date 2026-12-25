@@ -57,6 +57,7 @@ export function App() {
         </div>
       </footer>
       <Player watch={watching} onClose={() => setWatching(null)} />
+      {calling && <Suspense><Call onClose={() => setCalling(false)} /></Suspense>}
     </WatchContext>
     </CallContext>
   )
