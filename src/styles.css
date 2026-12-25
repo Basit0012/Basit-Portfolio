@@ -7,7 +7,7 @@
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --bg: #0b0b0d; --card: #17171a; --ink: #fff; --soft: #a9abb5; --line: #2f2f36; --shade: #232327; --pen: #ff4d4d; --focus: #f0a050; --avatar: #e9b949;
+  --bg: #0b0b0d; --card: #17171a; --ink: #fff; --soft: #a9abb5; --line: #2f2f36; --shade: #232328; --pen: #ff4d4d; --focus: #f0a050; --avatar: #e9b949;
   color-scheme: dark;
 }
 
