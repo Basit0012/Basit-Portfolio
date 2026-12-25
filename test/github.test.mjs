@@ -70,3 +70,21 @@ test('empty repos are left out', async () => {
   answer([repo(), repo({ name: 'two', size: 0 })])
   assert.deepEqual((await readGithub()).repos.map((r) => r.name), ['one'])
 })
+
+test('a repo without a description, language or site gets empty words, not null', async () => {
+  answer([repo({ description: null, language: null, homepage: null })])
+  assert.deepEqual((await readGithub()).repos[0], { name: 'one', about: '', language: '', created: 'a', pushed: 'b', site: '' })
+})
+
+test('the graph still shows when only the repo list is busy', async () => {
+  answer(null)
+  const now = await readGithub()
+  assert.equal(now.repos, null)
+  assert.equal(now.days.length, 365)
+})
+
+test('no token means no Authorization header', async () => {
+  const asked = answer([])
+  await readGithub()
+  for (const call of asked.mock.calls) assert.ok(!call.arguments[1].headers.Authorization)
+})
