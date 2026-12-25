@@ -100,6 +100,9 @@ export function End() {
             {canBook && <button type="button" className="button is-quiet" onClick={call}>Book a call</button>}
           </div>
         </div>
+        <Facts>
+          <Fact name="Status"><span className="live">Open to internships</span></Fact>
+        </Facts>
       </div>
     </footer>
   )
