@@ -208,7 +208,6 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 
 /* The top of a section's page */
 .band { padding: 116px 0 clamp(36px, 4.4vw, 60px); }
-.band-title { display: flex; align-items: start; }
 .band > .wrap { container-type: inline-size; }
 .band-foot { display: flex; align-items: start; justify-content: space-between; gap: 24px 56px; margin-top: 30px; }
 .band-foot > p:first-child { max-width: 44ch; font-size: clamp(19px, 2vw, 28px); font-weight: 550; line-height: 1.36; letter-spacing: -0.012em; text-wrap: pretty; }
