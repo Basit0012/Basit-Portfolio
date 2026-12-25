@@ -12,6 +12,7 @@ import { Photo } from './Photo'
 import { ProjectList } from './ProjectList'
 import { Reel } from './Reel'
 import { Ride } from './Ride'
+import { Skills } from './Skills'
 import { Stage } from './Stage'
 
 const Out = ({ href, children, label }: { href: string; children: ReactNode; label?: string }) => (
@@ -202,6 +203,8 @@ export function App() {
           <ul className="rows">
             <li><div><b>Lovely Professional University</b><p>B.Tech in Computer Science</p></div><span>Finishing May 2027</span></li>
           </ul>
+          <h3 className="sub">Skills</h3>
+          <Skills />
         </section>
       </main>
       <Player watch={watching} onClose={() => setWatching(null)} />

@@ -1,4 +1,5 @@
 import type { FlowChart } from './Flow'
+import type { FigureName } from './figures'
 import type { Tech } from './icons'
 
 export const links = {
@@ -366,4 +367,12 @@ export const more: Small[] = [
     },
     code: repo('CodeHelp-DSA'),
   },
+]
+
+export const skills: [name: string, list: string, figure: FigureName][] = [
+  ['Languages', 'C++, Python, TypeScript, JavaScript, C#, HLSL, SQL', 'terminal'],
+  ['Web', 'React, Node.js, Express, Django, Socket.IO', 'app'],
+  ['Data', 'PostgreSQL, MongoDB, Supabase', 'rack'],
+  ['Games and 3D', 'Unity 6, URP shaders, NavMesh AI, Blender', 'blocks'],
+  ['Testing and tools', 'pytest, Vitest, Playwright, Docker, Git, GitHub Actions', 'commits'],
 ]
