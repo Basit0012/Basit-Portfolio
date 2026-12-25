@@ -43,4 +43,16 @@ export const stories: Record<string, Story> = {
     ],
     missing: ['The API runs on a free server that sleeps after about 15 minutes without visitors, so the first request can take around 50 seconds.'],
   },
+
+  'hostel-allocation': {
+    role: 'Built with one teammate. I wrote most of the code',
+    numbers: [],
+    hard: {
+      title: 'Two people, one bed, the same second',
+      text: [],
+    },
+    choices: [],
+    shots: [],
+    missing: [],
+  },
 }
