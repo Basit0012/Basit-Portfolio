@@ -67,22 +67,13 @@ export const Home = ({ github }: { github: Github }) => (
       </section>
     </div>
 
-    <nav className="doors wrap" aria-labelledby="doors">
-      <h2 id="doors">More to see</h2>
-      <div>
-        <a className="door is-violet" href="/games">
-          <span className="door-top"><img src="/media/magma-reel.webp" alt="" width="854" height="480" loading="lazy" decoding="async" /><Clip src="/media/magma-reel.mp4" /></span>
-          <span className="door-name"><b>Games</b>{games.length} made in Unity, with parts you can try here</span>
-        </a>
-        <a className="door is-green" href="/blender">
-          <span className="door-top"><img src="/media/3d/table.webp" alt="" width="1040" height="560" loading="lazy" decoding="async" /></span>
-          <span className="door-name"><b>Blender</b>A short film, and models you can turn</span>
-        </a>
-        <a className="door is-blue" href="/about">
-          <span className="door-top"><span className="door-count"><Count to={github.total} /> contributions on GitHub in the last year</span></span>
-          <span className="door-name"><b>About</b>What I like, what I know, and where I study</span>
-        </a>
+    <section className="year is-blue" aria-label="GitHub and about me">
+      <div className="wrap">
+        <div className="year-top">
+          <p className="year-count"><Count to={github.total} />contributions on GitHub in the last year</p>
+          </div>
+        </div>
       </div>
-    </nav>
+    </section>
   </>
 )
