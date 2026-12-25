@@ -179,3 +179,10 @@ test('every case study opens with numbers, and each says what it counts', () => 
     for (const [value, meaning] of s.numbers) assert.ok(/\d/.test(value) && meaning.length > 4, `${slug}: ${value}`)
   }
 })
+
+test('a project’s number on its card is also in its case study', () => {
+  for (const p of [...cases, ...games]) {
+    const all = JSON.stringify(stories[p.slug])
+    if (p.fact) assert.ok(all.includes(p.fact[0]), `${p.slug}: ${p.fact[0]}`)
+  }
+})
