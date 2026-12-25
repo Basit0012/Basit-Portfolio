@@ -137,6 +137,7 @@ export const stories: Record<string, Story> = {
     problem: ['Ask one AI about a company and you get one confident answer. You never hear the case against it, or how sure it really is.'],
     built: [
       ['Research first', 'A live web search collects the facts about the company you name.'],
+      ['Then an argument', 'One side says why to invest. The other says why not.'],
     ],
     hard: {
       title: 'Keeping the two sides from swaying each other',
