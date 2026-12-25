@@ -207,4 +207,16 @@ export const stories: Record<string, Story> = {
     ],
     missing: ['The story is only in Hinglish so far. English subtitles are planned.', 'It’s heavy: the textures still need compressing.', 'There’s no enemy, pause menu or saving yet.', 'The forest, the taxi and the village models are by other people. The scripts are the project’s own.'],
   },
+
+  'relic-dash': {
+    role: 'University project, with AI coding help',
+    numbers: [],
+    hard: {
+      title: 'Finding a way across an island that didn’t exist a second ago',
+      text: [],
+    },
+    choices: [],
+    shots: [],
+    missing: [],
+  },
 }
