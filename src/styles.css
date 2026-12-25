@@ -233,6 +233,10 @@ section.github { padding-top: 96px; }
 .layers button[aria-pressed='true'] { border: 1.5px solid #7ed9ae; background: #7ed9ae; color: #10231b; }
 .layers .layers-new { border: 1.5px solid #fff; background: #fff; color: #17171a; }
 .layers .layers-new:hover { background: #dfe6ec; }
+.tree { display: grid; gap: 6px; width: 264px; margin: 0; padding: 0; list-style: none; }
+.tree li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 14px; border: 1.5px solid #3b4d5e; border-radius: 9px; color: #c3cfd9; font-size: 15px; line-height: 1.5; transition: background-color 0.15s, color 0.15s; }
+.tree li.is-on { border-color: #ffd24d; background: #ffd24d; color: #17171a; }
+.tree li.is-on:first-child, .tree li.is-on:nth-child(2) { border-color: #ff7a5c; background: #ff7a5c; }
 .demo { padding-top: 0; overflow: hidden; }
 .demo:hover { translate: none; }
 .demo-view { position: relative; margin: 0 -24px 20px; aspect-ratio: 512 / 440; background: rgb(255 255 255 / 0.2); }

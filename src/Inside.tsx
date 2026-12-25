@@ -18,6 +18,11 @@ const views: { id: View; name: string; what: string; file: string; href: string 
   { id: 'relics', name: 'Relics', what: 'An HLSL shader. The glow breathes on a sine wave, and the rim lights up where the surface turns away from you.', file: 'RelicPulsingShader.shader', href: `${relicDash}/Shaders/RelicPulsingShader.shader` },
 ]
 const layerNames = ['Hills', 'Ridges', 'Crags']
+const tree = [
+  { id: 'catch', name: 'Catch', when: 'within 1.4 m' },
+  { id: 'chase', name: 'Chase', when: 'within 8 m' },
+  { id: 'patrol', name: 'Patrol', when: 'otherwise' },
+] as const
 
 /** The island of Relic Dash, rebuilt in the browser. Its picture stands in until the 3D is ready, or for good if a device can't draw it. */
 function Island() {
@@ -95,6 +100,11 @@ function Island() {
               rebuild(layers)
             }}>New island</button>
           </div>
+        )}
+        {view.id === 'guardian' && (
+          <ol className="tree" aria-label="Behaviour tree">
+            {tree.map((b) => <li key={b.id} className={news.branch === b.id ? 'is-on' : undefined}><b>{b.name}</b><span>{b.when}</span></li>)}
+          </ol>
         )}
       </div>
     </div>
