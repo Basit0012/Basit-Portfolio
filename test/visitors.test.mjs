@@ -109,3 +109,9 @@ test('closing the page counts someone out at once', () => {
   countHere(visit(one, { left: true }), book, 1)
   assert.equal(countHere(visit(two), book, 2).here, 1)
 })
+
+test('leaving never hands out a number', () => {
+  const book = empty()
+  countHere(visit(one, { left: true }), book)
+  assert.equal(book.people, 0)
+})
