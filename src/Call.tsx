@@ -8,3 +8,8 @@ const clock = (time: string) => new Date(time).toLocaleTimeString([], { hour: 'n
 const zoneName = () => new Intl.DateTimeFormat('en-GB', { timeZoneName: 'long' }).formatToParts().find((p) => p.type === 'timeZoneName')?.value
 const longDay = (time: Date | string) => say(time, { weekday: 'long', day: 'numeric', month: 'long' })
 
+/** Four weeks, from the Monday of this one. */
+function weeks() {
+  const first = new Date()
+  first.setHours(12, 0, 0, 0)
+  first.setDate(first.getDate() - ((first.getDay() + 6) % 7))
