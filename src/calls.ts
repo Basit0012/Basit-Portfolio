@@ -11,3 +11,5 @@ export type Free = Map<string, string[]>
 export type Guest = { name: string; email: string; about: string }
 export type Booked = { start: string; end: string; link: string; waits: boolean }
 
+/** On my own computer, before an account is connected, the calendar runs on made-up times and sends nothing. */
+export const practice = import.meta.env.DEV && !links.call
