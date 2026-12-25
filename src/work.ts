@@ -192,6 +192,7 @@ export const stories: Record<string, Story> = {
       shot('hall-observer', 'The Observer, a jointed figure in black and white, right in front of you in the dark corridor', 'The Observer'),
       shot('hall-lift', 'An old lift door in the lobby, next to a board covered in notes', 'Nothing changed? Take the lift'),
     ],
+    result: ['The whole story can be played in Unity, from the opening to both endings. The last full test run, on 22 December 2026, passed 147 out of 147.'],
     missing: ['There’s no download yet. You need Unity to play it.', 'Some models, animations and sounds are by other people. They’re listed in the repo.'],
   },
 
