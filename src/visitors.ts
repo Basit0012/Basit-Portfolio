@@ -52,5 +52,7 @@ export function countMe() {
     } catch {
       opened = first // Offline for a moment. The next one may get through.
     }
+    clearTimeout(timer)
+    if (!off) timer = window.setTimeout(say, EVERY)
   }
 }
