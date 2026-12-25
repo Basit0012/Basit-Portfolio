@@ -1,5 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
+import '@fontsource-variable/host-grotesk/wght.css'
+import '@fontsource/anton/latin-400.css'
+import '@fontsource/commit-mono/latin-700.css'
 import { App } from './App'
 
 const root = document.getElementById('root')!
