@@ -3,6 +3,7 @@ import { cases, games, type Game, type Project } from '../data'
 import { Flow } from '../Flow'
 import { PlayIcon, TechList } from '../icons'
 import { HallwayDemo, IslandDemo, MagmaDemo } from '../Inside'
+import { Lit } from '../Lit'
 import type { Github } from '../live'
 import { Out, Title, useWatch } from '../parts'
 import { stories } from '../work'
@@ -55,7 +56,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
 
         <section className="split">
           <h2>{game ? 'The idea' : 'The problem'}</h2>
-          <div className="prose is-lead">{problem.map((t) => <p key={t}>{t}</p>)}</div>
+          <div className="prose is-lead">{problem.map((t) => <Lit key={t}>{t}</Lit>)}</div>
         </section>
         <section className="split">
           <h2>What I built</h2>

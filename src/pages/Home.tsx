@@ -4,6 +4,7 @@ import { Contributions, Count } from '../Contributions'
 import { games } from '../data'
 import { Clock, Fact, Facts, Icons, Visitors } from '../Facts'
 import type { Github } from '../live'
+import { Lit } from '../Lit'
 import { Circled } from '../parts'
 import { Shelf } from '../Shelf'
 import { Talk } from '../Talk'
@@ -72,7 +73,7 @@ export const Home = ({ github }: { github: Github }) => (
         <div className="year-top">
           <p className="year-count"><Count to={github.total} />contributions on GitHub in the last year</p>
           <div>
-            <p className="year-say">I like the part where things go wrong: two people pressing the button at once, a certificate someone edited, an enemy that loses sight of you.</p>
+            <Lit className="year-say">I like the part where things go wrong: two people pressing the button at once, a certificate someone edited, an enemy that loses sight of you.</Lit>
             <a href="/about">More about me</a>
           </div>
         </div>
