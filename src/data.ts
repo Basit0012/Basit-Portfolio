@@ -263,7 +263,10 @@ export type Model = {
 }
 
 export const models: Model[] = [
-  { id: 'chess', name: 'Chess set', alt: 'A chess set in its starting position', file: '/media/3d/chess.glb', poster: '/media/3d/chess.webp', colour: 'red', from: 0.7, height: 0.5, room: 0.86 },
+  {
+    id: 'chess', name: 'Chess set', alt: 'Ebony and boxwood chess pieces in their starting position on a walnut board with a brass line', file: '/media/3d/chess.glb', poster: '/media/3d/chess.webp',
+    baked: { light: '/media/3d/chess-light.webp', shadow: '/media/3d/chess-shadow.webp' }, colour: 'red', from: 0.7, height: 0.5, room: 0.86,
+  },
   {
     id: 'waves', name: 'Waves', alt: 'A red lifebuoy riding on moving blue waves', file: '/media/3d/sea.glb', poster: '/media/3d/waves.webp', colour: 'yellow',
     motion: { file: '/media/3d/sea.bin', floats: { centre: [-0.18, -1.03, -0.08], reach: 7.5, lift: 0.75 } }, space: [[-18, -5.8, -18], [18, 3, 18]], from: 0.5, height: 0.5, room: 0.84, cruise: 0.1,
