@@ -10,3 +10,8 @@ export type Story = {
   shots: Shot[]
   missing: string[]
 }
+
+const shot = (name: string, alt: string, says: string): Shot => ({ src: `/media/work/${name}.webp`, alt, says })
+
+export const stories: Record<string, Story> = {
+}
