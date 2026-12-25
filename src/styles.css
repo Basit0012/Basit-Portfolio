@@ -330,9 +330,6 @@ section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-sp
 .clip.is-playing { opacity: 1; }
 .watch { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px 0 12px; border: 0; border-radius: 22px; background: #fff; color: #18181b; font-size: 15px; font-weight: 600; }
 .watch:hover { background: #ececef; }
-.card-body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 20px 24px; }
-.card h3 { font: 400 28px/1.15 var(--display); letter-spacing: 0; text-transform: uppercase; }
-.card p { color: var(--soft); font-size: 15px; line-height: 1.55; }
 .tech { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; padding-top: 8px; color: var(--soft); font-size: 13px; }
 .tech li { display: inline-flex; align-items: center; gap: 5px; }
 .card-links { display: flex; gap: 18px; }
