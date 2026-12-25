@@ -1,5 +1,6 @@
 import { hiddenRepos, games, more, projects, type Project } from '../data'
 import { Flow } from '../Flow'
+import { TechList } from '../icons'
 import type { Github } from '../live'
 import { Band, useWatch } from '../parts'
 import { Ride } from '../Ride'
@@ -18,6 +19,7 @@ const Card = ({ project: p }: { project: Project }) => (
     <p>{p.what}</p>
     <Flow chart={p.chart} />
     <p className="fact"><b>{p.fact[0]}</b> {p.fact[1]}</p>
+    <TechList of={p.tech} />
   </li>
 )
 
