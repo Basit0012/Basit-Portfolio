@@ -12,6 +12,10 @@ import { shown, Tile, Tiles } from '../Tile'
 const first = ['metriverify', 'hostel-allocation', 'the-endless-hallway'].map(shown)
 const others = games.filter((g) => !first.some((f) => f.name === g.name))
 
+const things = {
+  1: <Prop name="props/knight" size={[255, 480]} tall={0.349} x={0.15} late={0.1} deep={1.2} />,
+  3: <Ring tall={0.277} x={-0.153} y={0.15} deep={0.7} />,
+  4: <Cube tall={0.317} x={0.17} y={-0.02} deep={1.8} />,
 }
 
 export const Home = ({ github }: { github: Github }) => (
