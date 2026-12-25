@@ -102,6 +102,12 @@ section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-sp
 .is-check .flow-box { stroke-dasharray: 4 3; }
 .is-solid .flow-box, .is-end .flow-box { fill: var(--on); }
 .is-solid text, .is-end text { fill: #fff; }
+/* The first time a chart is seen, it builds itself in order */
+.flow.arrived .flow-step { transition: scale 0.5s cubic-bezier(.2, 1.3, .4, 1) calc(var(--at) * 0.12s), opacity 0.25s calc(var(--at) * 0.12s); }
+.flow.arrived .flow-link { transition: opacity 0.3s calc(var(--at) * 0.12s + 0.05s); }
+.flow.waiting .flow-step { scale: 0.7; opacity: 0; }
+.flow.waiting .flow-link { opacity: 0; }
+
 section.github { padding-top: 96px; }
 .github h2 { margin-bottom: 16px; font-size: 20px; font-weight: 550; }
 .github h2 a { text-decoration: none; }
