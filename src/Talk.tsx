@@ -16,6 +16,9 @@ export function Talk() {
       <button ref={button} type="button" className="open" aria-expanded={open} aria-controls="talk" onClick={() => setOpen(pointed.current || !open)}>
         <span>Open to internships</span>
       </button>
+      <div className="talk-card" id="talk" role="group" aria-label="Ways to reach me">
+        <b>Go on, say hi</b>
+      </div>
     </div>
   )
 }
