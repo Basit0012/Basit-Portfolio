@@ -227,6 +227,7 @@ export const stories: Record<string, Story> = {
       shot('magma-glow', 'The 4x4 beside a lava pool with a red damage warning on the screen', 'Too close to the lava'),
       shot('magma-jump', 'The 4x4 in the air after a ramp, with the whole valley ahead', 'Off the ramp'),
     ],
+    result: ['You can drive a full lap. The gameplay video shows one, driven by a script that presses the same keys you would.'],
     missing: ['There’s no lap timer or finish screen, and nothing happens yet when your health reaches zero.', 'You can skip a gate, because any later one counts.', 'The vehicle, trees, effects and some props come from the Unity Asset Store.'],
   },
 
