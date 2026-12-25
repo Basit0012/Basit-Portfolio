@@ -86,6 +86,10 @@ main, footer { width: min(100% - 40px, 680px); margin-inline: auto; }
 .links a:hover { color: var(--ink); }
 
 section.github { padding-top: 96px; }
+.github h2 { margin-bottom: 16px; font-size: 20px; font-weight: 550; }
+.github h2 a { text-decoration: none; }
+.github h2 a:hover { text-decoration: underline; }
+.github h2 b { margin-right: 4px; font: 400 48px/1 var(--display); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .graph svg { clip-path: inset(-4px); }
 @media (min-width: 701px) { .graph svg { max-width: 100%; height: auto; } }
 .graph.arrived svg { transition: clip-path 1.5s cubic-bezier(.4, 0, .2, 1); }

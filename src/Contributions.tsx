@@ -6,6 +6,25 @@ const STEP = 13
 const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 const month = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' })
 
+/** A number that counts up the first time it is scrolled to. */
+export function Count({ to }: { to: number }) {
+  const say = (n: number) => n.toLocaleString('en-IN')
+  const ref = useArrival<HTMLElement>((el) => {
+    const start = performance.now()
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 1300)
+      el.textContent = say(Math.round(to * (1 - (1 - t) ** 4)))
+      if (t < 1) requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+  })
+  // The live number can arrive after the count has run
+  useEffect(() => {
+    if (ref.current) ref.current.textContent = say(to)
+  }, [to, ref])
+  return <b ref={ref} suppressHydrationWarning>{say(to)}</b>
+}
+
 /** The GitHub contribution graph: one square a day, one column a week. */
 export function Contributions({ days, total }: Pick<Github, 'days' | 'total'>) {
   const box = useArrival<HTMLDivElement>()

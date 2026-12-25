@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { Contributions } from './Contributions'
+import { Contributions, Count } from './Contributions'
 import { links } from './data'
 import { useGithub } from './live'
 import { useSmoothScroll } from './hooks'
@@ -54,6 +54,7 @@ export function App() {
         </section>
 
         <section className="github">
+          <h2><Out href={links.github}><Count to={github.total} /> contributions</Out> on GitHub in the last year</h2>
           <Contributions days={github.days} total={github.total} />
         </section>
       </main>
