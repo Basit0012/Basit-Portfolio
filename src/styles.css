@@ -85,7 +85,9 @@ h1:focus { outline: none; }
 @media (min-width: 861px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   .picks li { position: sticky; top: calc(100px + var(--step, 0px)); }
   .picks li:nth-child(2) { --step: 14px; } .picks li:nth-child(3) { --step: 28px; }
+  .pick { box-shadow: 0 -10px 30px -12px rgb(0 0 0 / 0.35); }
 }
+
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
 .band-title { display: flex; align-items: start; }
