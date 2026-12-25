@@ -22,7 +22,7 @@ export function Stage() {
       if (!canvas.current) return
       stage.current = openStage(canvas.current, { still: wantsLess(), onReady: () => setLive(true) })
       await stage.current.show(wanted.current)
-      if (!noGraphicsCard()) for (const m of models) if (!m.motion) stage.current?.warm(m)
+      if (!noGraphicsCard()) for (const m of models) if (!m.motion?.file) stage.current?.warm(m)
     } catch {
       setLive(false) // no 3D on this device: the pictures stay
     }
