@@ -643,7 +643,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .list .is-open .list-no { color: var(--ink); }
 .list .is-open > button { padding-left: 20px; background-color: var(--card); background-size: 100% 100%; color: var(--on); }
 .list .is-open > button b { color: inherit; }
-.preview { --on: #17171a; position: absolute; top: var(--top, 0); right: 0; width: 416px; border-radius: 18px; background: var(--tint); color: var(--on); overflow: hidden; animation: open 0.35s var(--out); }
+.preview { position: absolute; top: var(--top, 0); right: 0; width: 416px; border-radius: 18px; background: var(--tint); color: var(--on); overflow: hidden; animation: open 0.35s var(--out); }
 @keyframes open { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 .preview-body { padding: 24px; }
 .preview .flow { margin: 0 auto 20px; }
