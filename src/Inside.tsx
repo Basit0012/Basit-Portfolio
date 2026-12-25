@@ -25,7 +25,7 @@ const tree = [
 ] as const
 
 /** The island of Relic Dash, rebuilt in the browser. Its picture stands in until the 3D is ready, or for good if a device can't draw it. */
-function Island() {
+export function IslandDemo() {
   const [view, setView] = useState(views[0])
   const [layers, setLayers] = useState([true, true, true])
   const [news, setNews] = useState<News>({ branch: 'patrol', found: 0 })
@@ -148,25 +148,20 @@ function Demo({ name, colour, load, label, children, focus }: { name: string; co
 const loadRoute = () => import('./demos/route').then((m) => m.route)
 const loadSight = () => import('./demos/sight').then((m) => m.sight)
 
-/** How the games work, shown by running their rules here. */
-export function Inside() {
-  return (
-    <div className="inside" id="inside">
-      <h3>How they work</h3>
-      <p className="prose">You need Unity to play the games, so I rebuilt these parts for the browser. They follow the rules and main numbers in the game code.</p>
-      <Island />
-      <ul className="project-cards">
-        <Demo name="Magma Ridge" colour="orange" load={loadRoute} label="The seven gates of Magma Ridge from above, joined by a smooth curve with a 4x4 driving along it, and the 4x4 from the side on its springs">
-          <p>A Catmull-Rom spline turns a few points into a smooth road. The game has one for its opening drive. Here it joins the seven gates.</p>
-          <p className="how">Below it, the 4×4 rides on its real setup: 1,450 kg, four driven wheels, and a spring and damper on each. Its weight sits 45 cm lower than normal, so it’s harder to roll.</p>
-          <p className="card-links"><Source href={`${magma}/SplineRoute.cs`}>SplineRoute.cs</Source><Source href={`${magma}/OffRoadVehicleController.cs`}>OffRoadVehicleController.cs</Source></p>
-        </Demo>
-        <Demo name="The Endless Hallway" colour="violet" focus load={loadSight} label="A room from above. You turn your torch, and the Observer vanishes when you look straight at it">
-          <p>The Observer walks only while you can’t see it, and vanishes when you look straight at it. Point where you want to look.</p>
-          <p className="how">The game first checks if it’s inside the camera’s view, then casts rays to it, so one behind a wall doesn’t count as seen. It comes back only where you aren’t looking.</p>
-          <p className="card-links"><Source href={`${hallway}/Observer/ObserverVisionDetector.cs`}>ObserverVisionDetector.cs</Source><Source href={`${hallway}/Observer/ObserverTeleportValidator.cs`}>ObserverTeleportValidator.cs</Source></p>
-        </Demo>
-      </ul>
-    </div>
-  )
-}
+// You need Unity to play the games, so these parts are rebuilt for the browser. They follow the rules and main numbers in the game code.
+
+export const MagmaDemo = () => (
+  <Demo name="The road and the springs" colour="orange" load={loadRoute} label="The seven gates of Magma Ridge from above, joined by a smooth curve with a 4x4 driving along it, and the 4x4 from the side on its springs">
+    <p>Above, the game’s own curve joins its seven gates into one smooth road.</p>
+    <p>Below, the 4×4 rides on its real setup: 1,450 kg, four driven wheels, and a spring and damper on each.</p>
+    <p className="card-links"><Source href={`${magma}/SplineRoute.cs`}>SplineRoute.cs</Source><Source href={`${magma}/OffRoadVehicleController.cs`}>OffRoadVehicleController.cs</Source></p>
+  </Demo>
+)
+
+export const HallwayDemo = () => (
+  <Demo name="Try to catch it moving" colour="violet" focus load={loadSight} label="A room from above. You turn your torch, and the Observer vanishes when you look straight at it">
+    <p>This is a room from above, and the light is your torch. Point where you want to look.</p>
+    <p>Look away and the Observer walks. Look straight at it and it’s gone.</p>
+    <p className="card-links"><Source href={`${hallway}/Observer/ObserverVisionDetector.cs`}>ObserverVisionDetector.cs</Source><Source href={`${hallway}/Observer/ObserverTeleportValidator.cs`}>ObserverTeleportValidator.cs</Source></p>
+  </Demo>
+)
