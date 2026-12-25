@@ -91,3 +91,9 @@ test('someone who goes quiet stops being here', () => {
   countHere(visit(one), book, 0)
   assert.equal(countHere(visit(two), book, AWAY + 1).here, 1)
 })
+
+test('someone heard from just in time is still here', () => {
+  const book = empty()
+  countHere(visit(one), book, 0)
+  assert.equal(countHere(visit(two), book, AWAY).here, 2)
+})
