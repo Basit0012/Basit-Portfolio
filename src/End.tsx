@@ -62,5 +62,13 @@ function Pushable() {
     // A finger has no hover, so a tapped letter goes out by itself
     if (touch) el.dataset.off = String(setTimeout(() => el.classList.remove('is-lit'), 700))
   }
+  const over = (i: number) => (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return
+    light(e.currentTarget, false)
+    const { left, width } = e.currentTarget.getBoundingClientRect()
+    // Which side the push comes from, and harder when the mouse is faster
+    push.current(i, (e.clientX < left + width / 2 ? 1 : -1) * (130 + Math.min(100, Math.abs(e.movementX) * 3)), 0)
+  }
+
 }
 
