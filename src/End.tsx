@@ -103,6 +103,7 @@ export function End() {
         <Facts>
           <Fact name="Status"><span className="live">Open to internships</span></Fact>
           <Fact name="Based in"><Clock says /></Fact>
+          <Fact name="I build">Web systems, AI agents, Unity games, Blender scenes</Fact>
         </Facts>
       </div>
     </footer>
