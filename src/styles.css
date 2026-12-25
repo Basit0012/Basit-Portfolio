@@ -188,6 +188,7 @@ h1:focus { outline: none; }
 .door-name b { display: block; margin-bottom: 4px; font: 400 clamp(36px, 4vw, 56px)/1.1 var(--display); text-transform: uppercase; }
 /* Coloured cards, one across the page or two side by side */
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.first { padding-top: clamp(48px, 6vw, 88px); }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
