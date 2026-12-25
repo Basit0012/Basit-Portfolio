@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { games, projects } from './data'
+import { cases, games } from './data'
 import type { Github } from './live'
 import { Band } from './parts'
 import { About } from './pages/About'
@@ -30,7 +30,7 @@ export const pages: Page[] = [
     description: 'Web apps, AI agents, games and tools by Basit. Four of them with the full story: how they work, the hard part, and what is still missing.',
     draw: (github) => <Projects github={github} />,
   },
-  ...projects.map((p) => ({ path: `/projects/${p.slug}`, title: `${p.name}, a project by Basit`, description: p.what, draw: (github: Github) => <Work key={p.slug} of={p} github={github} /> })),
+  ...cases.map((p) => ({ path: `/projects/${p.slug}`, title: `${p.name}, a case study by Basit`, description: p.what, draw: (github: Github) => <Work key={p.slug} of={p} github={github} /> })),
   {
     path: '/games', title: 'Unity games by Basit',
     description: 'Four Unity 6 games by Basit, with gameplay videos and parts you can try in the browser.',
