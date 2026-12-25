@@ -823,7 +823,6 @@ h2 + p + .call-zone { margin-top: auto; }
   .preview.is-game, .preview .flow { margin-inline: auto; }
 }
 @media (max-width: 860px) {
-  .pick, .sheet-lead, .split, .games { grid-template-columns: 1fr; }
   .pick { min-height: 0; }
   .pick-number { margin-top: 0; }
   .pick-shot { aspect-ratio: 16 / 10; margin: 0 0 0 24px; }
