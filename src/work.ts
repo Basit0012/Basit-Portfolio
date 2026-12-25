@@ -296,4 +296,8 @@ export const stories: Record<string, Story> = {
     result: ['It plays from start to finish: the three relics, the gate and the ending, or the guardian and a game over.'],
     missing: ['You can walk through trees and rocks. The guardian goes around them.', 'The characters, trees, ruins and sounds are by other people.', 'There’s no download yet.'],
   },
+
+  'vehicle-renting-system': {
+    role: 'A C++ learning project',
+  },
 }
