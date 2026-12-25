@@ -134,6 +134,7 @@ export const stories: Record<string, Story> = {
       ['4', 'AI steps: research, for, against, judge'],
       ['2', 'extra tries when an answer comes back in the wrong shape'],
     ],
+    problem: ['Ask one AI about a company and you get one confident answer. You never hear the case against it, or how sure it really is.'],
     hard: {
       title: 'Keeping the two sides from swaying each other',
       text: [
