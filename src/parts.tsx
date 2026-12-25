@@ -40,5 +40,6 @@ export function Title({ children, className }: { children: string; className?: s
 export const Contacts = () => (
   <ul className="links">
     <li><Out href={links.github}><GithubIcon />GitHub</Out></li>
+    <li><Out href={links.linkedin}><LinkedinIcon />LinkedIn</Out></li>
   </ul>
 )
