@@ -160,3 +160,11 @@ test('the patrol goes all the way round the island', () => {
   live(g, far, 70, () => void sides.add(`${g.x > 10 ? 'east' : g.x < -10 ? 'west' : ''} ${g.z > 10 ? 'north' : g.z < -8 ? 'south' : ''}`))
   for (const corner of ['east north', 'east south', 'west south', 'west north']) assert.ok(sides.has(corner), corner)
 })
+
+test('a new round starts the guardian far from its last place, on patrol', () => {
+  const g = new Guardian()
+  g.tick({ x: g.x + 1, z: g.z }, 1 / 60)
+  g.reset()
+  assert.equal(g.branch, 'patrol')
+  assert.deepEqual({ x: g.x, z: g.z }, { x: 20, z: -12 })
+})
