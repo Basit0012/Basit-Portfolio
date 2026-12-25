@@ -95,6 +95,15 @@ export default function Call({ onClose }: { onClose: () => void }) {
             <p>{practice ? 'On the live site, the invitation goes out by email now.' : booked.waits ? 'I’ll confirm it, and then the invitation lands in your inbox.' : 'The invitation is on its way to your inbox, with links to move or cancel it.'}</p>
             {booked.link && <a className="button" href={booked.link} target="_blank" rel="noreferrer">Open the call link</a>}
           </div>
+        ) : lost ? (
+          <div className="call-done" role="alert">
+            <h3>The calendar isn’t answering</h3>
+            <p>Try once more, or just send me an email.</p>
+            <div className="call-do">
+              <button type="button" className="button" onClick={() => void read()}>Try again</button>
+              <a className="button is-quiet" href={`mailto:${links.email}?subject=A%20call`}>Email me</a>
+            </div>
+          </div>
       </div>
     </dialog>
   )
