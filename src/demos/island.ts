@@ -1,4 +1,4 @@
-import { CanvasTexture, Color, ShaderMaterial, SRGBColorSpace, Vector3 } from 'three'
+import { BoxGeometry, CanvasTexture, Color, Group, Mesh, MeshLambertMaterial, ShaderMaterial, SRGBColorSpace, Vector3 } from 'three'
 import { relics, type Branch } from './relic'
 
 export type View = 'ground' | 'guardian' | 'water' | 'relics'
@@ -108,4 +108,31 @@ function glowPicture() {
   x.fillStyle = g
   x.fillRect(0, 0, 64, 64)
   return new CanvasTexture(c)
+}
+
+const paint = (colour: number) => new MeshLambertMaterial({ color: colour })
+
+/** The blocky people of the game: a box for each part, with legs and arms that swing. */
+function person({ skin, shirt, legs, hair, tall }: { skin: number; shirt: number; legs: number; hair: number; tall: number }) {
+  const root = new Group()
+  const part = (w: number, h: number, d: number, x: number, y: number, colour: number, hang = false) => {
+    const box = new BoxGeometry(w, h, d)
+    if (hang) box.translate(0, -h / 2, 0)
+    const m = new Mesh(box, paint(colour))
+    m.position.set(x, y, 0)
+    m.castShadow = true
+    root.add(m)
+    return m
+  }
+  part(0.95, 0.85, 0.5, 0, 1.2, shirt)
+  part(0.72, 0.6, 0.66, 0, 1.94, skin)
+  part(0.8, 0.26, 0.76, 0, 2.26, hair)
+  const limbs = [part(0.4, 0.8, 0.44, -0.25, 0.8, legs, true), part(0.4, 0.8, 0.44, 0.25, 0.8, legs, true), part(0.27, 0.8, 0.36, 0.62, 1.58, skin, true), part(0.27, 0.8, 0.36, -0.62, 1.58, skin, true)]
+  root.scale.setScalar(tall)
+  return {
+    root,
+    walk(time: number, moving: boolean) {
+      limbs.forEach((l, i) => (l.rotation.x = moving ? Math.sin(time * 9 + (i % 2) * Math.PI) * 0.7 : l.rotation.x * 0.8))
+    },
+  }
 }
