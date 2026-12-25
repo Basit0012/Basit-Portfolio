@@ -172,6 +172,7 @@ export const stories: Record<string, Story> = {
       ['The building', 'Eight loops of one corridor. Each may change one thing, and you have to notice.'],
       ['The Observer', 'Six states, from dormant to chase, and it always knows whether you’re looking.'],
       ['The story', 'An opening scene of about 110 seconds, chapter cards, a case notebook and two endings.'],
+      ['In Blender', 'The hotel’s outside, the corridor, the doors, the lift and the props.'],
     ],
     hard: {
       title: 'Knowing whether you can see it',
