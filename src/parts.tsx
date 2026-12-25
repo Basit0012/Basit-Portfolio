@@ -42,8 +42,8 @@ export function Title({ children, className }: { children: string; className?: s
   )
 }
 
-/** The top of a section's page: its own colour, its name, and one sentence. */
-export const Band = ({ title, count, colour, children }: { title: string; count?: number; colour: Colour; children: ReactNode }) => (
+/** The top of a section's page: a full field of its own colour, its name as wide as the page, and one sentence. */
+export const Band = ({ title, count, colour, on, children }: { title: string; count?: [number, string]; colour: Colour; on?: Record<number, ReactNode>; children: ReactNode }) => (
   <header className={`band field is-${colour}`}>
     <div className="wrap">
       <div className="band-title">
