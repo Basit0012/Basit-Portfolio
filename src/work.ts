@@ -89,6 +89,7 @@ export const stories: Record<string, Story> = {
     },
     choices: [
       ['Files stay in their own chat', 'The file search is tied to one chat when it’s created. The model has no way to ask for another chat’s files.'],
+      ['You see it working', 'Answers arrive over a WebSocket as they’re written, with a line that says when it’s searching.'],
     ],
     shots: [],
     missing: [],
