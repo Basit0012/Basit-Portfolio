@@ -1,4 +1,5 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
+import { Big } from './Big'
 import { links, type Colour } from './data'
 import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon } from './icons'
 
