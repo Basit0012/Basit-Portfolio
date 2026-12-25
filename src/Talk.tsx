@@ -40,6 +40,7 @@ export function Talk() {
     }
     const key = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
+      if (box.current!.contains(document.activeElement)) button.current!.focus()
       setOpen(false)
     }
     addEventListener('pointerdown', press)
