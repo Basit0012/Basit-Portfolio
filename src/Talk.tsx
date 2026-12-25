@@ -1,8 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { links } from './data'
 import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon, YoutubeIcon } from './icons'
+
+/** An address without its https. Small phones show only my name at the end of it. */
+const short = (href: string) => {
+  const [, site, me] = /^https:\/\/(?:www\.)?(.*\/)([^/]+)\/?$/.exec(href)!
+  return <><i>{site}</i>{me}</>
+}
 const ways = [
   { name: 'Email', icon: <MailIcon />, href: `mailto:${links.email}?subject=Internship`, shown: links.email },
+  { name: 'GitHub', icon: <GithubIcon />, href: links.github, shown: short(links.github) },
 ]
 
 /** "Open to internships". Point at it, tap it or press Enter, and a card with every way to reach me opens above it. */
