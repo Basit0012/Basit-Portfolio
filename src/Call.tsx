@@ -69,6 +69,8 @@ export default function Call({ onClose }: { onClose: () => void }) {
     } catch (error) {
       setWrong(error instanceof Refused ? error.message : 'That didn’t go through. Check your connection and try again.')
       void read(kind)
+    } finally {
+      setBusy(false)
     }
   }
 
