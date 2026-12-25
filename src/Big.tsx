@@ -14,5 +14,9 @@ const shape: Record<string, [wide: number, left: number, right: number]> = {
  * Things can stand on, in front of and around the letters: `on` places them by letter.
  */
 export function Big({ children, on = {}, turn }: { children: string; on?: Record<number, ReactNode>; /** Phones start a new line after this many letters. */ turn?: number }) {
+  const title = useLean<HTMLHeadingElement>()
+  const letters = [...children.toUpperCase()].map((l) => shape[l])
+  const start = letters[0][1]
+  const wide = letters.reduce((sum, l) => sum + l[0], 0) - start - letters[letters.length - 1][2]
 }
 
