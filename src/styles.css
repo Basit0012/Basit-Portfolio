@@ -105,6 +105,9 @@ main, footer { width: min(100% - 40px, 680px); margin-inline: auto; }
   .island nav > div > a::after { position: static; width: 6px; height: 6px; }
   .island nav > .island-cta { display: grid; margin: 0; }
 }
+@media (max-width: 350px) {
+  .island-me b { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .flow-dot, .flow-ring { display: none; }
