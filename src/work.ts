@@ -34,7 +34,9 @@ export const stories: Record<string, Story> = {
       ['Status worked out at the scan', 'Valid, expired or revoked comes from today’s date and the live record, so old paper can’t claim to be current.'],
       ['Two numbers to look one up', 'You need the certificate number and the serial number, so nobody can browse the register one number at a time.'],
     ],
-    shots: [],
+    shots: [
+      shot('mv-home', 'MetriVerify home page with a sample certificate, its QR code and a form to check one', 'Anyone can check a certificate, with no account'),
+    ],
     missing: [],
   },
 }
