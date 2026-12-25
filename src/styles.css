@@ -521,6 +521,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .flow-step text { fill: var(--on); font: 700 11.5px 'Commit Mono', ui-monospace, monospace; text-anchor: middle; }
 .flow-step .flow-note { font: 500 11.5px 'Host Grotesk Variable', system-ui, sans-serif; }
 .is-paper .flow-box { fill: #fff; }
+.is-paper text { fill: var(--black); }
 .is-check .flow-box { stroke-dasharray: 4 3; }
 .is-solid .flow-box, .is-end .flow-box { fill: var(--on); }
 .is-solid text, .is-end text { fill: #fff; }
