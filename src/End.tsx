@@ -93,6 +93,12 @@ export function End() {
   return (
     <footer>
       <div className="wrap end-top">
+        <div className="end-ask">
+          <p className="footer-ask">Convinced yet?</p>
+          <div className="footer-do">
+            <a className="button" href={`mailto:${links.email}`}>Email me</a>
+          </div>
+        </div>
       </div>
     </footer>
   )
