@@ -16,3 +16,12 @@ export function shown(slug: string): Shown {
   return { href: `/${p ? 'projects' : 'games'}/${slug}`, kind: p?.kind ?? 'Game', name, what, colour, number: numbers[0], image: p ? shots[0].src : g!.image!, alt: g?.alt ?? '', game: g }
 }
 
+/** A coloured card with a big picture that opens its page. */
+export function Tile({ of: t, shape, watch, heading: H = 'h3' }: { of: Shown; shape: 'wide' | 'wide is-flipped' | 'half'; watch?: boolean; heading?: 'h2' | 'h3' }) {
+  const play = useWatch()
+  return (
+    <li className={`tile is-${t.colour} is-${shape}`} data-sheet>
+    </li>
+  )
+}
+
