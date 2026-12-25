@@ -1,0 +1,21 @@
+// Relic Dash's rules, moved from C#: the ground, the guardian, and getting around things.
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { load } from './load.mjs'
+
+const { GRID, Guardian, SPAN, perlin, pond, relics, rules, step, terrain, toWorld, trees } = await load('/src/sections/demos/relic.ts')
+const apart = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
+const far = { x: 500, z: 500 }
+const all = [true, true, true]
+const middle = GRID * ((GRID - 1) / 2) + (GRID - 1) / 2
+/** Lets the guardian live for some seconds, sixty steps in each. */
+const live = (g, you, seconds, each = () => {}) => {
+  for (let i = 0; i < seconds * 60; i++) each(g.tick(you, 1 / 60), i / 60)
+}
+
+test('the noise stays between 0 and 1', () => {
+  for (let i = 0; i < 4000; i++) {
+    const n = perlin(i * 0.173, i * 0.091)
+    assert.ok(n >= 0 && n <= 1, String(n))
+  }
+})
