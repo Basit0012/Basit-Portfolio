@@ -55,3 +55,11 @@ export async function readKind(): Promise<Kind> {
 /** The day a moment falls on, for the visitor: 2026-12-27. */
 export const dayOf = (time: Date) => `${time.getFullYear()}-${String(time.getMonth() + 1).padStart(2, '0')}-${String(time.getDate()).padStart(2, '0')}`
 
+export async function readFree(kind: Kind): Promise<Free> {
+  const free: Free = new Map()
+  const add = (start: string) => {
+    const day = dayOf(new Date(start))
+    free.set(day, [...(free.get(day) ?? []), start])
+  }
+}
+
