@@ -101,3 +101,9 @@ test('no tree grows in the pond', () => {
 test('the player can outrun the guardian, but not by much', () => {
   assert.ok(rules.move > rules.chase && rules.chase > rules.patrol)
 })
+
+test('with nobody near, the guardian walks its patrol', () => {
+  const g = new Guardian()
+  assert.equal(g.tick(far, 1 / 60), 'patrol')
+  assert.equal(g.moving, true)
+})
