@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import '@fontsource-variable/host-grotesk/wght.css'
 import '@fontsource/anton/latin-400.css'
 import '@fontsource/commit-mono/latin-700.css'
+import 'lenis/dist/lenis.css'
 import './styles.css'
 import { App } from './App'
 
