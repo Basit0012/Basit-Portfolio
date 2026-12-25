@@ -148,6 +148,7 @@ export const stories: Record<string, Story> = {
       { src: '/media/hall-exterior.webp', alt: 'Rainy night outside a building with a lit sign reading Marrow Point Residences', says: 'Marrow Point Residences' },
       shot('hall-lobby', 'The hotel lobby seen past a hand holding a torch', 'The lobby, seen in first person'),
       shot('hall-observer', 'The Observer, a jointed figure in black and white, right in front of you in the dark corridor', 'The Observer'),
+      shot('hall-lift', 'An old lift door in the lobby, next to a board covered in notes', 'Nothing changed? Take the lift'),
     ],
     missing: [],
   },
