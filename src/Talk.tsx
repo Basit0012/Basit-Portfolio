@@ -24,10 +24,21 @@ export function Talk() {
   const pointed = useRef(false)
   const timer = useRef(0)
 
+  const point = (inside: boolean) => (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return
+    pointed.current = inside
+    clearTimeout(timer.current)
+    // The short wait lets the pointer cross to the card, or only pass by
+    timer.current = window.setTimeout(() => setOpen(inside), inside ? 60 : 220)
+  }
+
+
   return (
     <div
       ref={box}
       className={`talk${open ? ' is-open' : ''}`}
+      onPointerEnter={point(true)}
+      onPointerLeave={point(false)}
     >
       <button ref={button} type="button" className="open" aria-expanded={open} aria-controls="talk" onClick={() => setOpen(pointed.current || !open)}>
         <span>Open to internships</span>
