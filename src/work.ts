@@ -28,7 +28,9 @@ export const stories: Record<string, Story> = {
         'The API also talks to the database as the person who is signed in. PostgreSQL itself decides which rows they can see, so a mistake in the API can’t show one shop’s records to another.',
       ],
     },
-    choices: [],
+    choices: [
+      ['A seal inside the QR code', 'It’s an HMAC-SHA256 signature over the certificate number, the scale’s serial number and the expiry date. Change any of the three and the scan fails.'],
+    ],
     shots: [],
     missing: [],
   },
