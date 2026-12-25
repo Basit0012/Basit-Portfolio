@@ -304,5 +304,6 @@ export const stories: Record<string, Story> = {
       ['1,500', 'lines of C++17, and no outside libraries'],
       ['3', 'text files that remember everything'],
     ],
+    problem: ['A rental desk has to know three things at any moment: what’s free, who has the rest, and what they owe. This program keeps track of all three, even after you close it.'],
   },
 }
