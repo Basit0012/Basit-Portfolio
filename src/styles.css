@@ -86,7 +86,8 @@ h1:focus { outline: none; }
 
 /* The first screen, on two columns: my name and my photo in a tile as tall as its letters, then the words under each.
    The numbers trim Anton's own space around capitals, so the letters themselves touch the edges. */
-.hero { padding: 120px 0 clamp(40px, 5vw, 64px); }
+/* The first screen. On short screens it gets narrower as a whole, so the name, the words and the facts always line up and fit. */
+.hero { padding: 112px 0 clamp(28px, 3.4vw, 44px); }
 .hero > .wrap { container-type: inline-size; }
 .hero-grid { --name: max(150px, min(34cqw, (100svh - 350px) / 0.86)); --cap: calc(var(--name) * 0.86); display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: clamp(24px, 3cqw, 36px) 24px; }
 .hero .title { margin: -0.122em 0 -0.138em -0.031em; font-size: var(--name); line-height: 1.12; }
