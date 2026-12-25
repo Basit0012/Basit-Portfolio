@@ -27,3 +27,7 @@ test('every model has its 3D file', () => {
 test('every model has a picture to show while it loads', () => {
   for (const m of models) there(m.poster)
 })
+
+test('every baked model has both its light and its shadow', () => {
+  for (const m of models) if (m.baked) for (const path of [m.baked.light, m.baked.shadow]) there(path)
+})
