@@ -265,7 +265,8 @@ export function openStage(box: HTMLElement, { still, onReady }: { still: boolean
         const floats = model.motion?.floats
         if (solid) root.add(motion && floats ? motion.carry(solid.scene, floats) : solid.scene)
         root.traverse((o: Object3D) => {
-          if (o instanceof Mesh) o.castShadow = o.receiveShadow = !model.baked
+          if (!(o instanceof Mesh)) return
+          o.castShadow = o.receiveShadow = !model.baked
         })
         if (motion) {
           motion.mesh.rotation.x = model.motion?.stand ?? 0
