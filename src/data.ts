@@ -28,3 +28,36 @@ export type Project = {
   live?: string
   code?: string
 }
+
+export const projects: Project[] = [
+  {
+    name: 'MetriVerify',
+    kind: 'Web app',
+    what: 'When a shop’s weighing scale passes inspection, it gets a certificate anyone can check by scanning a QR code. Change one detail and the scan says it was tampered with.',
+    how: 'The officer who inspects a scale can never approve it, and the database enforces that, not just the screen. This is my final-year team capstone.',
+    colour: 'orange',
+    chart: {
+      height: 126,
+      says: 'A merchant applies, an officer inspects, a different person approves, a signed certificate is issued with a QR code, and a customer scans it to see whether it is real.',
+      steps: [
+        { id: 'apply', x: 0, y: 0, name: 'Merchant', note: 'applies online' },
+        { id: 'inspect', x: 120, y: 0, name: 'Officer', note: 'inspects on site', look: 'paper' },
+        { id: 'approve', x: 240, y: 0, name: 'Approver', note: 'not the officer', look: 'check' },
+        { id: 'cert', x: 240, y: 82, name: 'Certificate', note: 'signed', look: 'solid' },
+        { id: 'qr', x: 120, y: 82, name: 'QR code', note: 'on the paper', look: 'paper' },
+        { id: 'scan', x: 0, y: 82, name: 'Customer', note: 'real or fake?', look: 'end' },
+      ],
+      links: [
+        ['apply', 'inspect', 'r', 'l'],
+        ['inspect', 'approve', 'r', 'l'],
+        ['approve', 'cert', 'b', 't'],
+        ['cert', 'qr', 'l', 'r'],
+        ['qr', 'scan', 'l', 'r'],
+      ],
+    },
+    fact: ['224', 'backend tests'],
+    tech: ['React', 'TypeScript', 'Express', 'Supabase'],
+    live: 'https://metriverify-fawn.vercel.app',
+    code: repo('Capstone-149'),
+  },
+]

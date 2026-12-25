@@ -1,12 +1,13 @@
 import { type ReactNode } from 'react'
 import { Contributions, Count } from './Contributions'
-import { links, type Project } from './data'
+import { links, projects, type Project } from './data'
 import { Flow } from './Flow'
 import { useGithub } from './live'
 import { useSmoothScroll } from './hooks'
 import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, TechList, XIcon } from './icons'
 import { Island } from './Island'
 import { Photo } from './Photo'
+import { Ride } from './Ride'
 
 const Out = ({ href, children, label }: { href: string; children: ReactNode; label?: string }) => (
   <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
@@ -74,6 +75,12 @@ export function App() {
             <li><a href={`mailto:${links.email}`}><MailIcon />{links.email}</a></li>
             {links.resume && <li><Out href={links.resume}><FileIcon />Résumé</Out></li>}
           </ul>
+        </section>
+
+        <section id="projects">
+          <Ride title="Projects" count={projects.length}>
+            {projects.map((p) => <ProjectCard key={p.name} project={p} updated={github.repos.find((r) => r.name === repoName(p.code))?.pushed} />)}
+          </Ride>
         </section>
 
         <section className="github">

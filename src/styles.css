@@ -109,6 +109,16 @@ section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-sp
 .project .tech { margin-top: 8px; padding-top: 0; color: inherit; }
 .project .card-links { margin-top: 12px; color: inherit; font-weight: 600; }
 
+.ride-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; --wide: min(100vw - 56px, 1040px); width: var(--wide); margin: 0 0 24px calc((100% - var(--wide)) / 2); }
+section[id] .ride-head h2 { margin: 0; }
+.ride-head a { padding: 8px 0; font-size: 15px; font-weight: 600; }
+.ride-line { display: none; }
+/* Phones: a row to swipe, with the next card peeking in */
+@media (max-width: 700px) {
+  .ride-head { --wide: 100%; }
+  .ride .project-cards { --wide: 100vw; display: flex; gap: 12px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .ride .project { flex: 0 0 min(100vw - 64px, 400px); scroll-snap-align: start; }
+}
 .flow { width: 100%; max-width: 448px; height: auto; margin: 26px auto 24px; overflow: visible; }
 .flow-line { fill: none; stroke: var(--on); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0.55; }
 .flow-dot { fill: var(--on); }
