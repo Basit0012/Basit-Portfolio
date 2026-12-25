@@ -799,7 +799,7 @@ h2 + p + .call-zone { margin-top: auto; }
 .curtain { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--own); color: var(--on); overflow: hidden; }
 .curtain p { position: relative; font: 400 min(19vw, 210px)/1 var(--display); text-transform: uppercase; }
 .curtain img { position: absolute; right: -0.24em; bottom: 0.03em; width: auto; max-width: none; height: 0.5em; animation: land 0.5s cubic-bezier(.3, .1, .3, 1) 0.24s backwards; }
-@keyframes land { 0% { transform: translateY(-190%) rotate(-16deg); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); } }
+@keyframes land { 0% { transform: translateY(-190%) rotate(-16deg); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 25% { opacity: 1; } }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 /* From page to page: the next one slides up like a sheet, or the card you chose grows into its page. The menu stays put. */
 [data-nav] .island { view-transition-name: menu; }
