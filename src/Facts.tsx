@@ -33,6 +33,11 @@ export const Icons = () => (
 /** What time it is where I am. The built page has none, so it fills in once the page is open. */
 export function Clock({ says }: { says?: boolean }) {
   const [now, setNow] = useState<Date | null>(null)
+  useEffect(() => {
+    setNow(new Date())
+    const timer = setInterval(() => setNow(new Date()), 20_000)
+    return () => clearInterval(timer)
+  }, [])
   if (!now) return <>Hyderabad</>
 }
 
