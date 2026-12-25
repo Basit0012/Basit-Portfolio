@@ -1,11 +1,12 @@
 import {
   AmbientLight, AnimationMixer, Box3, BufferAttribute, BufferGeometry, Color, DirectionalLight, Group, HemisphereLight, ImageBitmapLoader, LoopOnce, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera,
-  PlaneGeometry, PMREMGenerator, Quaternion, Scene, ShadowMaterial, Sphere, SRGBColorSpace, Texture, TextureLoader, Vector3, WebGLRenderer, type AnimationClip, type Object3D,
+  PlaneGeometry, Quaternion, Scene, ShadowMaterial, Sphere, SRGBColorSpace, Texture, TextureLoader, Vector3, WebGLRenderer, type AnimationClip, type Object3D,
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import type { Floats, Model } from '../content/data'
+import { reflections } from '../lib/reflections'
 import { noGraphicsCard, scrolling, settled } from '../lib/screen'
 
 type Shown = { root: Group; radius: number; centre: Vector3; model: Model; step?: (seconds: number) => boolean; restart?: (end?: boolean) => void }
@@ -221,13 +222,10 @@ export function openStage(box: HTMLElement, { still, onReady }: { still: boolean
   box.append(gl.domElement)
 
   const scene = new Scene()
-  if (easy) scene.add(new HemisphereLight(0xffffff, 0xb9b3a8, 1.5))
-  else {
-    const studio = new PMREMGenerator(gl)
-    scene.environment = studio.fromScene(new RoomEnvironment(), 0.04).texture
-    scene.environmentIntensity = 0.55
-    studio.dispose()
-  }
+  scene.environmentIntensity = 0.55
+  const lights = easy
+    ? void scene.add(new HemisphereLight(0xffffff, 0xb9b3a8, 1.5))
+    : reflections(gl, new RoomEnvironment(), 0.04).then((texture) => void (scene.environment = texture))
   scene.add(new AmbientLight(0xffffff, 0.35))
   const sun = new DirectionalLight(0xfff4e2, 2.6)
   sun.castShadow = true
@@ -409,6 +407,7 @@ export function openStage(box: HTMLElement, { still, onReady }: { still: boolean
       wanted = next
       if (now === next) return
       // Pictures go to the graphics card and materials are prepared one step at a time, before the model is shown
+      await lights
       await settled()
       await gl.compileAsync(next.root, camera, scene)
       for (const picture of pictures(next.root)) {
