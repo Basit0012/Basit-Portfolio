@@ -10,3 +10,15 @@ export const savesData = () => {
   const net = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection
   return !!net?.saveData || /2g|3g/.test(net?.effectiveType ?? '')
 }
+
+let drawnByProcessor: boolean | undefined
+/** True when the browser can't use a graphics card, so the processor draws all the 3D. The site then takes it easier. */
+export function noGraphicsCard() {
+  if (drawnByProcessor === undefined) {
+    const gl = document.createElement('canvas').getContext('webgl')
+    const names = gl?.getExtension('WEBGL_debug_renderer_info')
+    drawnByProcessor = !gl || /swiftshader|llvmpipe|basic render|software/i.test(String(gl.getParameter(names ? names.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))
+    gl?.getExtension('WEBGL_lose_context')?.loseContext()
+  }
+  return drawnByProcessor
+}
