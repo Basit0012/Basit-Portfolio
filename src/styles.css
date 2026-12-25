@@ -371,7 +371,6 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .project { background: var(--own); display: flex; flex-direction: column; padding: 24px; border-radius: 18px; color: var(--on); transition: translate 0.25s cubic-bezier(.2, .8, .2, 1); }
 .project:hover { translate: 0 -4px; }
 /* The whole card opens its page */
-.project, .game { position: relative; }
 .project h3 a, .game h2 a { text-decoration: none; }
 .project h3 a::after, .game h2 a::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
 .project h3 a:focus-visible, .game h2 a:focus-visible { outline: none; }
