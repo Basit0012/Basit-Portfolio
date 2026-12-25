@@ -41,3 +41,7 @@ test('the grid runs from one shore to the other', () => {
   assert.equal(toWorld(GRID - 1), SPAN / 2)
   assert.equal(toWorld((GRID - 1) / 2), 0)
 })
+
+test('one seed always makes the same island', () => {
+  assert.deepEqual(terrain(7, all), terrain(7, all))
+})
