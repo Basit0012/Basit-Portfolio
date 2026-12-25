@@ -16,3 +16,8 @@ const accounts = [
   { name: 'YouTube', icon: <YoutubeIcon />, href: links.youtube },
   ...(links.resume ? [{ name: 'Résumé', icon: <FileIcon />, href: links.resume }] : []),
 ]
+export const Accounts = () => (
+  <ul className="links">
+    {accounts.map((a) => <li key={a.name}><Out href={a.href} label={a.says}>{a.icon}{a.name}</Out></li>)}
+  </ul>
+)
