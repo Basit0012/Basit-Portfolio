@@ -28,3 +28,8 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -0.015em; }
 main, footer { width: min(100% - 40px, 680px); margin-inline: auto; }
 .skip { position: fixed; top: 8px; left: 8px; z-index: 20; padding: 10px 14px; border-radius: 6px; background: var(--ink); color: var(--bg); transform: translateY(-80px); }
 .skip:focus { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .flow-dot, .flow-ring { display: none; }
+}
