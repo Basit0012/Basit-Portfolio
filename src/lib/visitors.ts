@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { onlyFiles } from './live'
 
 type Traffic = { you: number; here: number; people: number; views: number }
 
@@ -32,7 +33,7 @@ function myId() {
 
 /** Says "I'm here" now and every half minute while the page is being looked at, and "I've left" on the way out. */
 export function countMe() {
-  if (!window.isSecureContext) return () => {} // no random ids there
+  if (onlyFiles || !window.isSecureContext) return () => {} // nothing to ask, or no random ids
   const id = myId()
   let timer = 0
   let off = false

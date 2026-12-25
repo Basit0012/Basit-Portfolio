@@ -3,6 +3,7 @@ import { cvs, links } from '../content/data'
 import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon, YoutubeIcon } from '../ui/icons'
 import { Out } from '../ui/parts'
 import { usePopup } from '../lib/popup'
+import { onlyFiles } from '../lib/live'
 import { useTraffic } from '../lib/visitors'
 
 /** Labelled lines with a thin rule above each. */
@@ -51,6 +52,7 @@ const say = (n: number) => n.toLocaleString('en-IN')
 export function Visitors() {
   const t = useTraffic()
   const { open, around, button } = usePopup()
+  if (onlyFiles) return null
   if (!t) return <div className="is-waiting" aria-hidden="true"><dt>Visitors</dt><dd>&nbsp;</dd></div>
   return (
     <div>
