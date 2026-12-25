@@ -14,6 +14,7 @@ function Canvas() {
   const [state, setState] = useState('') // '' is the finished picture: before the scripts run, and with reduced motion
   useEffect(() => {
     const watch = new IntersectionObserver(([seen]) => {
+      if (!seen.isIntersecting) setState(' is-waiting')
     }, { threshold: [0, 0.6] })
     watch.observe(box.current!)
     return () => watch.disconnect()
