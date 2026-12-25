@@ -91,6 +91,10 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
           </section>
         )}
         <section className="split">
+          <h2>The result</h2>
+          <div className="prose is-large">{result.map((t) => <p key={t}>{t}</p>)}</div>
+        </section>
+        <section className="split">
           <h2>What’s missing</h2>
           <ul className="missing">{missing.map((m) => <li key={m}>{m}</li>)}</ul>
         </section>
