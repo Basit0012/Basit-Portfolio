@@ -39,3 +39,7 @@ test('every saved simulation has its file and its picture', () => {
 test('no two models share an id, or their buttons and links would mix up', () => {
   once(models.map((m) => m.id))
 })
+
+test('a model’s id can stand in an address', () => {
+  for (const m of models) assert.match(m.id, /^[a-z]+$/)
+})
