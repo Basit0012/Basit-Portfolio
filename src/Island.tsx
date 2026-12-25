@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { links } from './data'
 import { useCurrentSection, useTheme } from './hooks'
 import { MoonIcon, SoundOffIcon, SoundOnIcon, SunIcon } from './icons'
@@ -38,12 +38,32 @@ export function Island() {
     return () => watch.disconnect()
   }, [lit])
 
+  useEffect(() => {
+    if (!open) return
+    const away = (e: PointerEvent) => !island.current?.contains(e.target as Node) && setOpen(false)
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      island.current?.querySelector<HTMLElement>('.island-menu')?.focus()
+    }
+    document.addEventListener('pointerdown', away)
+    document.addEventListener('keydown', key)
+    return () => {
+      document.removeEventListener('pointerdown', away)
+      document.removeEventListener('keydown', key)
+    }
+  }, [open])
+
+  const here = current ? title(current) : 'Menu'
   return (
     <header ref={island} className={open ? 'island is-open' : 'island'}>
       <a className="island-me" href="#top" aria-label="Basit, back to top" onClick={() => setOpen(false)}>
         <img className="island-face" src="/media/me-small.webp" alt="" width="136" height="136" />
         <b>Basit</b>
       </a>
+      <button type="button" className="island-menu" aria-expanded={open} aria-controls="menu" aria-label={current ? `Menu, now at ${here}` : 'Menu'} onClick={() => setOpen(!open)}>
+        <span className="island-here">{here}</span><span className="island-bars"><i /><i /></span>
+      </button>
       <nav id="menu" aria-label="Main">
         <div ref={list}>
           <span ref={marker} className="island-marker" />
@@ -57,6 +77,7 @@ export function Island() {
               onPointerLeave={() => setNear('')}
               onFocus={(e) => e.currentTarget.matches(':focus-visible') && setNear(id)}
               onBlur={() => setNear('')}
+              onClick={() => setOpen(false)}
             >
               {title(id)}
             </a>
