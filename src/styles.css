@@ -874,6 +874,7 @@ h2 + p + .call-zone { margin-top: auto; }
   .tiles, .minis, .shelf { gap: 16px; }
   .tile, .stage.shelf-stage, .stage, .shelf-film { border-radius: 22px; }
   .head { flex-wrap: wrap; gap: 4px 24px; }
+  footer .facts > div { grid-template-columns: 92px minmax(0, 1fr); }
   .hero .button { padding-inline: 20px; }
   .hero-say { font-size: 25px; }
   .hero-do { position: relative; column-gap: 12px; }
