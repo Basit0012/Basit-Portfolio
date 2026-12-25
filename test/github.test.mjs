@@ -26,3 +26,11 @@ test('a quiet day counts as zero', () => {
 test('a busy day keeps its count and its shade', () => {
   assert.deepEqual(readCalendar(calendar({ 3: ['12 contributions', 2] })).days[3], ['2026-01-04', 12, 2])
 })
+
+test('a day with one contribution counts, without its s', () => {
+  assert.equal(readCalendar(calendar({ 3: ['1 contribution', 1] })).days[3][1], 1)
+})
+
+test('a count over a thousand is read past its comma', () => {
+  assert.equal(readCalendar(calendar({ 8: ['1,987 contributions', 4] })).days[8][1], 1987)
+})
