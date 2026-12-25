@@ -53,15 +53,18 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
           {game?.clip && <Clip src={game.clip} />}
         </figure>
 
-        {project && (
-          <section className="split">
-            <h2>How it works</h2>
-            <div className={`panel is-${w.colour}`}><Flow chart={project.chart} /></div>
-          </section>
-        )}
         <section className="split">
           <h2>{game ? 'The idea' : 'The problem'}</h2>
           <div className="prose is-lead">{problem.map((t) => <p key={t}>{t}</p>)}</div>
+        </section>
+        <section className="split">
+          <h2>What I built</h2>
+          <div>
+            {project && <div className={`panel is-${w.colour}`}><Flow chart={project.chart} /></div>}
+            <dl className="choices">
+              {built.map(([part, does]) => <div key={part}><dt>{part}</dt><dd>{does}</dd></div>)}
+            </dl>
+          </div>
         </section>
         <section className="split">
           <h2>The hard part</h2>
