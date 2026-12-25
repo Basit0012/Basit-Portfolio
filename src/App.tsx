@@ -46,7 +46,11 @@ export function App() {
       <Island />
       <main id="main" key={page.path}>{page.draw(github)}</main>
       <footer>
-        <p>Want to work together? <a href={`mailto:${links.email}`}>Email me</a></p>
+        <div className="wrap">
+          <p className="footer-ask">Want to work together?</p>
+          <a className="button" href={`mailto:${links.email}`}>Email me</a>
+          <Contacts />
+        </div>
       </footer>
       <Player watch={watching} onClose={() => setWatching(null)} />
     </WatchContext>
