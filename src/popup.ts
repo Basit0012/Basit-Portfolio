@@ -5,4 +5,14 @@ export function usePopup() {
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const pointed = useRef(false)
+  const timer = useRef(0)
+
+  const point = (inside: boolean) => (e: Point) => {
+    if (e.pointerType !== 'mouse') return
+    pointed.current = inside
+    clearTimeout(timer.current)
+    // The short wait lets the pointer cross to the card, or only pass by
+    timer.current = window.setTimeout(() => setOpen(inside), inside ? 60 : 220)
+  }
+
 }
