@@ -28,6 +28,7 @@ const Line = ({ children }: { children: React.ReactNode }) => (
 export const LinkedinIcon = () => <Line><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0" /></Line>
 export const XIcon = () => <Line><path d="M4 4h4.300L20 20h-4.300ZM19.300 4l-6.600 7.300M4.700 20l6.700-7.400" /></Line>
 export const MailIcon = () => <Line><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Line>
+export const CallIcon = () => <Line><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4M9 15.500l2 2 4-4" /></Line>
 export const YoutubeIcon = () => <Line><rect x="3" y="5" width="18" height="14" rx="4" /><path d="m10.500 9.500 4 2.500-4 2.500Z" /></Line>
 export const FileIcon = () => <Line><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8ZM14 3v5h5M9 13h6M9 17h6" /></Line>
 export const MoonIcon = () => <Line><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z" /></Line>
