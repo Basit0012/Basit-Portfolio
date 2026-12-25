@@ -390,6 +390,35 @@ footer a { display: inline-block; padding: 4px 0; font-weight: 600; }
 @media (max-width: 350px) {
   .island-me b { display: none; }
 }
+@media (max-width: 600px) {
+  .project { padding: 20px 16px; }
+  section[id] h2 { font-size: 54px; }
+  .project h3 { font-size: 28px; }
+  .list li > button { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 10px 0; }
+  .list li > button span:last-child { display: none; }
+  .preview-body { padding: 20px 16px; }
+  .intro { padding-top: 88px; gap: 20px 12px; }
+  .intro h1 { font-size: 46px; }
+  .photo { width: 136px; }
+  .film-name { position: static; display: block; padding: 16px; background: #17171a; }
+  .film-name b { font-size: 28px; }
+  .film-wide { aspect-ratio: 1.25; }
+  .film-play { top: 24%; width: 60px; height: 60px; }
+  .stage-view { aspect-ratio: 1; }
+  .stage-picks { width: auto; margin: 0 12px 12px; }
+  .stage-picks button { flex: 1 0 auto; padding: 0 12px; font-size: 14px; }
+  .cards, .reel ul { grid-template-columns: 1fr; }
+  .reel { margin-top: 36px; }
+  .reel .film-name { position: absolute; display: flex; padding: 48px 16px 14px; background: linear-gradient(transparent, rgb(0 0 0 / 0.8)); }
+  .inside > h3 { font-size: 36px; }
+  .island3d-view { aspect-ratio: 1 / 1.02; }
+  .island3d-info { padding: 20px 16px; }
+  .demo { padding-top: 0; }
+  .demo-view { margin-inline: -16px; aspect-ratio: 1; }
+  .rows li { flex-direction: column; gap: 2px; }
+  .rows span { max-width: none; text-align: left; }
+  section[id] { padding-top: 96px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .flow-dot, .flow-ring { display: none; }
