@@ -10,8 +10,9 @@ import { hushTune, playTune, useSoundSwitch } from './sound'
 
 type Entry = { name: string; kind: string; what: string; made: string; colour: Colour; chart?: FlowChart; game?: Game; code?: string; live?: string; page?: string }
 
+const line = (p: Project): Entry => ({ ...p, made: p.tech.join(', '), page: `/projects/${p.slug}` })
 const entries: Entry[] = [
-  ...projects.map((p) => ({ ...p, made: p.tech.join(', '), page: `/projects/${p.slug}` })),
+  ...projects.map(line),
   ...games.map((g) => ({ name: g.name, kind: 'Game', what: g.what, made: g.tech.join(', '), colour: g.colour, game: g, code: g.code, page: `/games/${g.slug}` })),
   ...more,
 ]
