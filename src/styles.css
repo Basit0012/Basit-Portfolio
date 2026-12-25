@@ -869,6 +869,7 @@ h2 + p + .call-zone { margin-top: auto; }
   .icon-links a { width: 40px; height: 44px; }
   .talk-card.visit-card { right: auto; left: -56px; }
   .facts .talk { position: relative; }
+  .band-foot { flex-direction: column; }
   .hero .button { padding-inline: 20px; }
   .hero-say { font-size: 25px; }
   .hero-do { position: relative; column-gap: 12px; }
