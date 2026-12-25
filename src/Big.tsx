@@ -67,6 +67,13 @@ export function Cube(place: Place) {
   const box = useRef<HTMLButtonElement>(null)
   const press = () => {
     if (wantsLess()) return setSolved(!solved)
+    const faces = box.current!.firstElementChild!
+    if (faces.getAnimations().some((a) => a.id === 'solve')) return
+    faces.animate(
+      [{ transform: 'none' }, { transform: 'translateY(-46%) rotate(200deg) scale(0.86)', offset: 0.5 }, { transform: 'rotate(360deg)', offset: 0.88 }, { transform: 'translateY(-4%) rotate(360deg)', offset: 0.94 }, { transform: 'rotate(360deg)' }],
+      { duration: 900, easing: 'cubic-bezier(.4, 0, .3, 1)', id: 'solve' },
+    )
+    setTimeout(() => setSolved((now) => !now), 430)
   }
   return (
 }
