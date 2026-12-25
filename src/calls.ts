@@ -48,5 +48,7 @@ export async function readKind(): Promise<Kind> {
   const shown = all.filter((k) => !k.hidden)
   const kind = shown.find((k) => k.lengthInMinutes === 30) ?? shown[0]
   if (!kind) throw new Error('No kind of call is open for booking')
+  const place = kind.locations?.[0]
+  return { slug: kind.slug, minutes: kind.lengthInMinutes, where: place?.type === 'phone' ? 'the phone' : places[place?.integration ?? ''] ?? 'video' }
 }
 
