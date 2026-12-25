@@ -94,6 +94,7 @@ export const stories: Record<string, Story> = {
     ],
     shots: [
       shot('delvo-home', 'Delvo’s start page: Ask a hard question. Read the sources', 'The start page'),
+      shot('delvo-answer', 'A sample answer about the northern lights with three numbered sources beside it', 'Its sample answer. Each number is a page you can open'),
     ],
     missing: [],
   },
