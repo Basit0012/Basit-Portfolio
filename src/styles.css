@@ -734,7 +734,7 @@ footer .facts .links a:hover { text-decoration: underline; text-underline-offset
 article + footer { padding-top: 72px; }
 
 /* Book a call: the plan on the left, the calendar on the right */
-.call { grid-template-columns: 300px minmax(0, 1fr); width: min(100vw - 32px, 900px); max-width: none; max-height: min(100dvh - 32px, 760px); }
+.call { grid-template-columns: 300px minmax(0, 1fr); width: min(100vw - 32px, 900px); max-width: none; max-height: min(100dvh - 32px, 760px); padding: 0; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
 .player::backdrop { background: rgb(0 0 0 / 0.75); }
