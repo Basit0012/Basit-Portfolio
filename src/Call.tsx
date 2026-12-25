@@ -52,4 +52,9 @@ export default function Call({ onClose }: { onClose: () => void }) {
     void read()
     return () => lockScroll(false)
   }, [])
+  // A new step is read out from its heading
+  useEffect(() => {
+    if (time || booked) step.current?.focus()
+  }, [time, booked])
+
 }
