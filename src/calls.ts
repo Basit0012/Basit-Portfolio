@@ -52,3 +52,6 @@ export async function readKind(): Promise<Kind> {
   return { slug: kind.slug, minutes: kind.lengthInMinutes, where: place?.type === 'phone' ? 'the phone' : places[place?.integration ?? ''] ?? 'video' }
 }
 
+/** The day a moment falls on, for the visitor: 2026-12-27. */
+export const dayOf = (time: Date) => `${time.getFullYear()}-${String(time.getMonth() + 1).padStart(2, '0')}-${String(time.getDate()).padStart(2, '0')}`
+
