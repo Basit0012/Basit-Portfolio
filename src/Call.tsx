@@ -132,6 +132,12 @@ export default function Call({ onClose }: { onClose: () => void }) {
               })}
             </div>
             {!free ? <p className="call-wait" role="status">Looking for free times…</p> : day ? (
+              <>
+                <h3 aria-live="polite">{longDay(`${day}T12:00`)}</h3>
+                <div className="call-times">
+                  {times.map((t) => <button key={t} type="button" onClick={() => setTime(t)}>{clock(t)}</button>)}
+                </div>
+              </>
           </div>
         )}
       </div>
