@@ -85,6 +85,11 @@ main, footer { width: min(100% - 40px, 680px); margin-inline: auto; }
 .links a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; color: var(--soft); font-size: 15px; text-decoration: none; }
 .links a:hover { color: var(--ink); }
 
+section[id] { padding-top: 96px; scroll-margin-top: 0; }
+h2 { margin-bottom: 20px; font-size: 22px; font-weight: 650; }
+.sub { margin: 36px 0 4px; font-size: 16px; font-weight: 600; }
+
+section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-spacing: 0; text-transform: uppercase; }
 section.github { padding-top: 96px; }
 .github h2 { margin-bottom: 16px; font-size: 20px; font-weight: 550; }
 .github h2 a { text-decoration: none; }
