@@ -11,6 +11,7 @@ const ways = [
   { name: 'Email', icon: <MailIcon />, href: `mailto:${links.email}?subject=Internship`, shown: links.email },
   { name: 'GitHub', icon: <GithubIcon />, href: links.github, shown: short(links.github) },
   { name: 'LinkedIn', icon: <LinkedinIcon />, href: links.linkedin, shown: short(links.linkedin) },
+  { name: 'X', icon: <XIcon />, href: links.x, shown: short(links.x) },
 ]
 
 /** "Open to internships". Point at it, tap it or press Enter, and a card with every way to reach me opens above it. */
