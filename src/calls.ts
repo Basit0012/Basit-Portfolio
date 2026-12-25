@@ -31,6 +31,8 @@ async function ask<T>(path: string, version: string, body?: object): Promise<T> 
   })
   const answer = await res.json().catch(() => null)
   if (!res.ok) {
+    const why = String(answer?.error?.message ?? '')
+    if (/already|not available|no longer|booked|conflict/i.test(why)) throw new Refused('Someone just took that time. Pick another one.')
     throw new Error(why || `cal.com answered ${res.status}`)
   }
   return answer.data
