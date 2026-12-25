@@ -20,8 +20,8 @@ const ways = [
 
 /** "Open to internships". Point at it, tap it or press Enter, and a card with every way to reach me opens above it. */
 export function Talk() {
-
   const { open, close, around, button } = usePopup()
+  const call = useCall()
   return (
     <div className={`talk${open ? ' is-open' : ''}`} {...around}>
       <button {...button} className="open" aria-controls="talk"><span>Open to internships</span></button>
