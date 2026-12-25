@@ -36,3 +36,7 @@ test('an unknown address gets the page that says so', () => {
   assert.equal(pageAt('/nothing-here'), missing)
   assert.equal(pageAt('/about').path, '/about')
 })
+
+test('every page has exactly one main title', () => {
+  each((text, path) => assert.equal(tags(text, 'h1').length, 1, path))
+})
