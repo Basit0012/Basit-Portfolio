@@ -704,7 +704,7 @@ footer .facts .links a:hover { text-decoration: underline; text-underline-offset
 
 /* My name, rising out of the bottom edge of the page. The letters are outlines until someone touches them. */
 .end-stand { container-type: inline-size; margin-top: clamp(72px, 10vw, 136px); }
-.end-name { position: relative; display: flex; }
+.end-name { position: relative; display: flex; height: 0.705em; }
 article + footer { padding-top: 72px; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
