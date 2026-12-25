@@ -5,3 +5,5 @@ import { PlayIcon } from './icons'
 import { useWatch } from './parts'
 import { stories } from './work'
 
+type Shown = { href: string; kind: string; name: string; what: string; colour: Colour; number: [value: string, meaning: string]; image: string; alt?: string; game?: Game }
+
