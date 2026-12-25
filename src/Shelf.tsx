@@ -16,6 +16,12 @@ export function Shelf() {
         <ul className="stage-picks">
           {models.map((m) => (
             <li key={m.id}>
+              <a
+                href={`/blender#${m.id}`}
+                className={m === model ? 'is-chosen' : undefined}
+                onPointerEnter={(e) => e.pointerType === 'mouse' && setModel(m)}
+                onFocus={(e) => e.currentTarget.matches(':focus-visible') && setModel(m)}
+              >
                 {m.name}
               </a>
             </li>
