@@ -19,3 +19,7 @@ test('the noise stays between 0 and 1', () => {
     assert.ok(n >= 0 && n <= 1, String(n))
   }
 })
+
+test('the noise gives the same answer for the same place', () => {
+  assert.equal(perlin(3.7, 9.2), perlin(3.7, 9.2))
+})
