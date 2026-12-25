@@ -127,3 +127,7 @@ test('a case study tells search engines which page it belongs under', () => {
   assert.deepEqual(said.itemListElement.map((i) => i.item), [`${site}/projects`, `${site}/projects/delvo`])
   assert.deepEqual(said.itemListElement.map((i) => i.position), [1, 2])
 })
+
+test('without the site’s address, no half-made links are written for search engines', () => {
+  for (const p of pages) assert.doesNotMatch(JSON.stringify(facts(p, '')), /"(item|url)":"(\/|undefined)/, p.path)
+})
