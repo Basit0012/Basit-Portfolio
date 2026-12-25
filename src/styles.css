@@ -129,7 +129,6 @@ h1:focus { outline: none; }
 .visit-card dt { color: var(--soft); }
 .visit-card dd { font-weight: 650; font-variant-numeric: tabular-nums; }
 
-.pick:focus-visible { outline-width: 3px; border-radius: 24px; }
 @media (min-width: 861px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   .picks li { position: sticky; top: calc(100px + var(--step, 0px)); }
   .picks li:nth-child(2) { --step: 14px; } .picks li:nth-child(3) { --step: 28px; }
