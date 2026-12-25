@@ -3,6 +3,7 @@ import { Flow } from '../Flow'
 import { TechList } from '../icons'
 import type { Github } from '../live'
 import { Band, useWatch } from '../parts'
+import { ProjectList } from '../ProjectList'
 import { Ride } from '../Ride'
 
 const repoName = (href?: string) => href?.split('/')[4] // https://github.com/me/NAME/…
@@ -35,6 +36,7 @@ export function Projects({ github }: { github: Github }) {
         <Ride title="The main four" count={projects.length}>
           {projects.map((p) => <Card key={p.slug} project={p} />)}
         </Ride>
+        <ProjectList fresh={fresh} onWatch={useWatch()} />
       </div>
     </>
   )
