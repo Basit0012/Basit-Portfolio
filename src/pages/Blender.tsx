@@ -1,3 +1,4 @@
+import { Prop, Ring } from '../Big'
 import { Clip } from '../Clip'
 import { film, links, repo } from '../data'
 import { PlayIcon } from '../icons'
@@ -24,6 +25,11 @@ function Film() {
       </figure>
     </div>
   )
+}
+
+const things = {
+  1: <Prop name="props/ball" size={[220, 220]} tall={0.2} x={0.19} y={0.166} late={0.15} deep={1.4} />,
+  3: <Ring tall={0.36} x={-0.1} y={0.22} deep={0.7} />,
 }
 
 export const Blender = () => (
