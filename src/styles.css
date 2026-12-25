@@ -546,7 +546,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .year.is-plain { --day-1: var(--blue); --day-2: var(--green); --day-3: var(--orange); --day-4: var(--yellow); }
 [data-theme='dark'] .year.is-plain { --day-1: var(--yellow); --day-2: var(--orange); --day-3: var(--red); --day-4: var(--blue); }
 .shade-0 { --day: var(--day-0); } .shade-1 { --day: var(--day-1); } .shade-2 { --day: var(--day-2); } .shade-3 { --day: var(--day-3); } .shade-4 { --day: var(--day-4); }
-.graph { --none: #e9e9ed; --a: #a9e5c8; --b: #5cc795; --c: #2a9d68; --d: #14663f; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.graph { overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
 :root[data-theme='dark'] .graph { --none: #26262b; --a: #1d4d37; --b: #2a7a55; --c: #45b07e; --d: #8be8bb; }
 .graph text { fill: var(--soft); font-size: 12px; }
 .shade-0 { fill: var(--none); } .shade-1 { fill: var(--a); } .shade-2 { fill: var(--b); } .shade-3 { fill: var(--c); } .shade-4 { fill: var(--d); }
