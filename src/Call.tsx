@@ -86,6 +86,9 @@ export default function Call({ onClose }: { onClose: () => void }) {
         <p className="call-zone">Times are on your clock: {zoneName()}</p>
         {practice && <p className="call-zone">Practice mode: these times are made up and nothing is sent.</p>}
       </div>
+      <div className="call-main">
+        <button type="button" className="call-close" onClick={() => dialog.current?.close()}>Close</button>
+      </div>
     </dialog>
   )
 }
