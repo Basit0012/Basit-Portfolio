@@ -19,6 +19,7 @@ export const stories: Record<string, Story> = {
     numbers: [
       ['259', 'automated tests, 224 of them on the API'],
       ['5', 'roles, each with its own rights'],
+      ['3', 'reminders before a certificate runs out'],
     ],
     hard: {
       title: 'An officer must never approve their own inspection',
