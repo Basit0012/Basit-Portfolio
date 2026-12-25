@@ -2,6 +2,7 @@ import { type ReactNode } from 'react'
 import { links } from './data'
 import { useSmoothScroll } from './hooks'
 import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon } from './icons'
+import { Island } from './Island'
 import { Photo } from './Photo'
 
 const Out = ({ href, children, label }: { href: string; children: ReactNode; label?: string }) => (
@@ -26,6 +27,7 @@ export function App() {
   return (
     <>
       <a className="skip" href="#projects">Skip to projects</a>
+      <Island />
 
       <main id="top">
         <section className="intro">
