@@ -45,6 +45,7 @@ function show(path: string, way: Way, y: number, hash = '', card?: HTMLElement) 
   }
   if (way === 'go' && !hash && hasCurtain(path) && !wantsLess()) {
     return void drawCurtain(path, () => {
+      if (tidy(location.pathname) !== path) return // they went back before the sheet was up
       draw()
       arrive()
     })
