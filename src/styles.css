@@ -212,6 +212,19 @@ section.github { padding-top: 96px; }
 .reel .film-name { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 16px; }
 .reel-watch { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px 0 10px; border-radius: 18px; background: #fff; color: #17171a; font-size: 14px; font-weight: 600; }
 
+/* How the games work */
+.inside { padding-top: 88px; }
+.inside > h3 { margin-bottom: 12px; font: 400 44px/1.05 var(--display); letter-spacing: 0; text-transform: uppercase; }
+.inside h4 { margin: 0; font: 400 28px/1.15 var(--display); text-transform: uppercase; }
+.demo { padding-top: 0; overflow: hidden; }
+.demo:hover { translate: none; }
+.demo-view { position: relative; margin: 0 -24px 20px; aspect-ratio: 512 / 440; background: rgb(255 255 255 / 0.2); }
+.demo-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.demo-view canvas:focus-visible { outline-offset: -4px; }
+.demo-state { position: absolute; top: 14px; left: 16px; padding: 5px 12px; border-radius: 14px; background: #17171a; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.4; pointer-events: none; }
+.demo-state:empty { display: none; }
+.demo h4 + p { margin-top: 8px; font-weight: 550; }
+.demo .card-links { flex-wrap: wrap; margin-top: auto; padding-top: 14px; gap: 2px 18px; }
 .card .fact { margin-top: 4px; color: var(--ink); }
 .card .fact b { margin-right: 4px; font: 400 28px/1.2 var(--display); }
 

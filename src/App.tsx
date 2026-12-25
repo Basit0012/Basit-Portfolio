@@ -6,6 +6,7 @@ import { Flow } from './Flow'
 import { useGithub } from './live'
 import { lockScroll, useSmoothScroll } from './hooks'
 import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, PlayIcon, TechList, XIcon } from './icons'
+import { Inside } from './Inside'
 import { Island } from './Island'
 import { Photo } from './Photo'
 import { Reel } from './Reel'
@@ -145,6 +146,7 @@ export function App() {
         <section id="games">
           <h2>Games</h2>
           <ul className="cards">{games.map((g) => <GameCard key={g.name} game={g} onWatch={setWatching} />)}</ul>
+          <Inside />
         </section>
 
       </main>
