@@ -119,6 +119,9 @@ export default function Call({ onClose }: { onClose: () => void }) {
         ) : (
           <div className="call-pick" aria-busy={!free}>
             <h3>Pick a day</h3>
+            <div className="call-days">
+              {days.slice(0, 7).map((d) => <span key={d.getDay()} aria-hidden="true">{say(d, { weekday: 'short' })}</span>)}
+            </div>
           </div>
         )}
       </div>
