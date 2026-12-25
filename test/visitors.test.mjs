@@ -159,3 +159,18 @@ test('a message that is not JSON gets a clear no', async () => {
   connect()
   assert.equal((await send('not json')).status, 400)
 })
+
+test('a made-up id never reaches the database', async () => {
+  connect()
+  const asked = mock.method(globalThis, 'fetch', async () => Response.json({ result: [1, 1, 1, 1] }))
+  assert.equal((await send(JSON.stringify({ id: 'me' }))).status, 400)
+  assert.equal(asked.mock.callCount(), 0)
+})
+
+test('a counted visit is never kept by a cache', async () => {
+  connect()
+  mock.method(globalThis, 'fetch', async () => Response.json({ result: [1, 1, 1, 1] }))
+  const answer = await send(JSON.stringify({ id: one }))
+  assert.equal(answer.status, 200)
+  assert.equal(answer.headers.get('cache-control'), 'no-store')
+})
