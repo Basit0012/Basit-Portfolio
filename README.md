@@ -1,6 +1,6 @@
 # Basit's portfolio
 
-One page, built with React, TypeScript, Vite and Three.js.
+A short home page, and a page of its own for each section, project and game. Built with React, TypeScript, Vite and Three.js.
 
     npm install
     npm run dev      # opens on http://localhost:5199
