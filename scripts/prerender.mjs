@@ -1,5 +1,6 @@
 // Runs after each build. Writes every page into its own HTML file, so it shows at once and search engines can read it,
 // and adds the parts that need the site's own address. Vercel supplies the address; elsewhere set SITE_URL.
+import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { build } from 'vite'
@@ -12,7 +13,7 @@ await build({ logLevel: 'error', build: { ssr: 'src/prerender.tsx', outDir: out,
 const { pages, missing, html, facts } = await import(new URL(`../${out}/prerender.js`, import.meta.url))
 
 const fonts = readdirSync('dist/assets').filter((f) => /^(host-grotesk-latin-wght|anton-latin-400).*\.woff2$/.test(f))
-const shell = readFileSync('dist/index.html', 'utf8')
+const shell = readFileSync('dist/index.html', 'utf8').replaceAll('\r\n', '\n')
 const safe = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 
 /** Swaps one part of the shared page. Stops the build if that part has gone missing. */
@@ -20,6 +21,24 @@ const swap = (text, part, next) => {
   if (!part.test(text)) throw new Error(`index.html no longer has ${part}`)
   return text.replace(part, () => next)
 }
+
+/**
+ * What a page may load and run. The browser refuses everything else, so a script someone manages to slip in does nothing.
+ * The one script written into the page itself is known by its fingerprint. 'wasm-unsafe-eval' is for unpacking the 3D models.
+ */
+const own = [...shell.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, code]) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`)
+const rules = [
+  "default-src 'self'",
+  `script-src 'self' 'wasm-unsafe-eval' ${own.join(' ')}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "media-src 'self' data: blob:",
+  "connect-src 'self' data: blob: https://api.cal.com",
+  'frame-src https://www.youtube-nocookie.com',
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+].join('; ')
 
 function write(page, file) {
   const known = page !== missing
@@ -33,6 +52,7 @@ function write(page, file) {
     `<meta property="og:image" content="${site}/share.jpg" />`,
   ].filter(Boolean)
   let text = shell
+  text = swap(text, /<meta charset="UTF-8" \/>/, `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${rules}" />`)
   text = swap(text, /<title>.*?<\/title>/, `<title>${safe(page.title)}</title>`)
   text = swap(text, /<meta name="description" content=".*?" \/>/, `<meta name="description" content="${safe(page.description)}" />`)
   if (page.path !== '/') {
