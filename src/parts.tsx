@@ -1,7 +1,7 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
 import { Big } from './Big'
 import { links, type Colour } from './data'
-import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon } from './icons'
+import { GithubIcon, LinkedinIcon, MailIcon, XIcon } from './icons'
 
 export const Out = ({ href, children, label, className }: { href: string; children: ReactNode; label?: string; className?: string }) => (
   <a href={href} target="_blank" rel="noreferrer" aria-label={label} className={className}>
@@ -61,6 +61,5 @@ export const Contacts = () => (
     <li><Out href={links.linkedin}><LinkedinIcon />LinkedIn</Out></li>
     <li><Out href={links.x} label="@basitxek on X"><XIcon />@basitxek</Out></li>
     <li><a href={`mailto:${links.email}`}><MailIcon />{links.email}</a></li>
-    {links.resume && <li><Out href={links.resume}><FileIcon />Résumé</Out></li>}
   </ul>
 )

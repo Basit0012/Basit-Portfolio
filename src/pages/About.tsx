@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Prop } from '../Big'
 import { Contributions, Count } from '../Contributions'
-import { certificates, links } from '../data'
+import { certificates, cvs, links } from '../data'
 import type { Github } from '../live'
 import { Band, Contacts, Out } from '../parts'
 import { Skills } from '../Skills'
@@ -66,6 +66,12 @@ export const About = ({ github }: { github: Github }) => (
       <section>
         <h2>What I work with</h2>
         <Skills />
+      </section>
+      <section className="split">
+        <h2>CV</h2>
+        <ul className="rows">
+          {cvs.map((c) => <li key={c.name}><div><Out href={c.href}>{c.name}</Out><p>{c.what}</p></div><span>One page, PDF</span></li>)}
+        </ul>
       </section>
       <section className="split">
         <h2>Education</h2>

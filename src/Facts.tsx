@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { links } from './data'
+import { cvs, links } from './data'
 import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon, YoutubeIcon } from './icons'
 import { Out } from './parts'
 import { usePopup } from './popup'
@@ -14,14 +14,14 @@ const accounts = [
   { name: 'LinkedIn', icon: <LinkedinIcon />, href: links.linkedin },
   { name: '@basitxek', says: '@basitxek on X', icon: <XIcon />, href: links.x },
   { name: 'YouTube', icon: <YoutubeIcon />, href: links.youtube },
-  ...(links.resume ? [{ name: 'Résumé', icon: <FileIcon />, href: links.resume }] : []),
 ]
+/** Every account, and my CVs. */
 export const Accounts = () => (
   <ul className="links">
-    {accounts.map((a) => <li key={a.name}><Out href={a.href} label={a.says}>{a.icon}{a.name}</Out></li>)}
+    {[...accounts, ...cvs.map((c) => ({ ...c, icon: <FileIcon />, says: undefined }))].map((a) => <li key={a.name}><Out href={a.href} label={a.says}>{a.icon}{a.name}</Out></li>)}
   </ul>
 )
-/** The same, and email, as icons only. */
+/** The accounts and email, as icons only. */
 export const Icons = () => (
   <ul className="icon-links">
     {[{ name: 'Email me', icon: <MailIcon />, href: `mailto:${links.email}`, says: '' }, ...accounts].map((a) => (

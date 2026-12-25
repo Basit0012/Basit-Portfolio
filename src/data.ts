@@ -7,12 +7,16 @@ export const links = {
   github: 'https://github.com/Basit0012',
   linkedin: 'https://www.linkedin.com/in/md-abdul-basit18/',
   x: 'https://x.com/basitxek',
-  /** Put a PDF in public/ and write its path here, e.g. '/resume.pdf'. The link appears once this is set. */
-  resume: '',
   youtube: 'https://www.youtube.com/@CodexBasit',
   /** My name on cal.com, e.g. 'basitxek'. "Book a call" appears once this is set. */
   call: '',
 }
+
+/** One page each, made from cv/facts.mjs. */
+export const cvs = [
+  { name: 'Software CV', what: 'Web systems, AI agents and the tests behind them', href: '/cv/Md_Abdul_Basit_Software_Developer.pdf' },
+  { name: 'Games CV', what: 'Unity, C# and Blender', href: '/cv/Md_Abdul_Basit_Unity_Game_Developer.pdf' },
+]
 
 export const repo = (name: string) => `${links.github}/${name}`
 

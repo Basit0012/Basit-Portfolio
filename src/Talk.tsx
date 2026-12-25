@@ -1,5 +1,5 @@
 import { canBook } from './calls'
-import { links } from './data'
+import { cvs, links } from './data'
 import { CallIcon, FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon, YoutubeIcon } from './icons'
 import { useCall } from './parts'
 import { usePopup } from './popup'
@@ -15,7 +15,7 @@ const ways = [
   { name: 'LinkedIn', icon: <LinkedinIcon />, href: links.linkedin, shown: short(links.linkedin) },
   { name: 'X', icon: <XIcon />, href: links.x, shown: short(links.x) },
   { name: 'YouTube', icon: <YoutubeIcon />, href: links.youtube, shown: short(links.youtube) },
-  ...(links.resume ? [{ name: 'Résumé', icon: <FileIcon />, href: links.resume, shown: 'PDF' }] : []),
+  ...cvs.map((c) => ({ name: c.name, icon: <FileIcon />, href: c.href, shown: 'One page, PDF' })),
 ]
 
 /** "Open to internships". Point at it, tap it or press Enter, and a card with every way to reach me opens above it. */
