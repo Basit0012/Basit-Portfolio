@@ -46,3 +46,16 @@ test('only YouTube’s player without cookies may be shown inside the page', () 
 test('no page has a handler written into its HTML, which the rules would block', () => {
   for (const { text, path } of pages) assert.doesNotMatch(text, /<[^>]+\son(click|load|error|submit)=/i, path)
 })
+
+test('every script, style and font a page asks for is there', () => {
+  for (const { text, path } of pages) for (const [, src] of text.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) assert.ok(existsSync(new URL(`.${src}`, dist)), `${path}: ${src}`)
+})
+
+test('what search engines read is whole on every page', () => {
+  for (const { text, path } of known) assert.equal(JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(text)[1])['@context'], 'https://schema.org', path)
+})
+
+test('the page for a wrong address stays out of search results', () => {
+  assert.match(read('404.html'), /<meta name="robots" content="noindex"/)
+  for (const { text, path } of known) assert.doesNotMatch(text, /noindex/, path)
+})
