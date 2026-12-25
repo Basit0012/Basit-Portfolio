@@ -51,5 +51,9 @@ function visitors(): Plugin {
       writeFileSync(file, JSON.stringify(book))
     })
   }
+  return {
+    name: 'visitors-api',
+    configureServer: (s) => void s.middlewares.use('/api/visitors', answer),
+  }
 }
 
