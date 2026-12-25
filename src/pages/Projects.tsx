@@ -1,4 +1,4 @@
-import { hiddenRepos, games, more, projects, type Project } from '../data'
+import { cases, hiddenRepos, games, more, projects, type Project } from '../data'
 import { Flow } from '../Flow'
 import { TechList } from '../icons'
 import type { Github } from '../live'
@@ -10,7 +10,7 @@ const repoName = (href?: string) => href?.split('/')[4] // https://github.com/me
 
 /** Public repos that aren't on the page yet, newest first. */
 function newRepos({ repos }: Github) {
-  const shown = new Set([...hiddenRepos, ...[...projects.map((p) => p.code), ...games.map((g) => g.code), ...more.map((m) => m.code)].map(repoName)])
+  const shown = new Set([...hiddenRepos, ...[...cases.map((p) => p.code), ...games.map((g) => g.code), ...more.map((m) => m.code)].map(repoName)])
   return repos.filter((r) => r.about && r.language && !shown.has(r.name)).sort((a, b) => b.created.localeCompare(a.created)).slice(0, 4)
 }
 
