@@ -60,6 +60,11 @@ export function Visitors() {
           <button {...button} className="open" aria-controls="visitors"><span>You’re #{say(t.you)} · {say(t.here)} here now</span></button>
           <div className="talk-card visit-card" id="visitors" role="group" aria-label="Visitors">
             <p>{t.here === 1 ? 'Just you right now. Private viewing.' : `${say(t.here)} people here right now`}</p>
+            <dl>
+              <div><dt>You</dt><dd>#{say(t.you)}</dd></div>
+              <div><dt>Visitors</dt><dd>{say(t.people)}</dd></div>
+              <div><dt>Page opens</dt><dd>{say(t.views)}</dd></div>
+            </dl>
           </div>
         </div>
       </dd>
