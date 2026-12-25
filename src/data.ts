@@ -243,8 +243,8 @@ export type Model = {
   file?: string
   /** Shown while the 3D loads, and on devices that can't draw it. */
   poster: string
-  /** A simulation saved from Blender. `stand` tips it up (radians), `again` is the button that replays it. */
-  motion?: { file: string; picture?: string; pictureOn?: string; stand?: number; again?: string; floats?: Floats }
+  /** A simulation saved from Blender, or without `file` the movement inside the model itself. `stand` tips it up (radians), `again` is the button that replays it. */
+  motion?: { file?: string; picture?: string; pictureOn?: string; stand?: number; again?: string; floats?: Floats }
   /** Light and floor shadow worked out in Blender beforehand and saved as pictures: looks like a render and costs less to draw. */
   baked?: { light: string; shadow: string }
   /** The room to frame, as two corners, when it is more than the model fills at the start. */
