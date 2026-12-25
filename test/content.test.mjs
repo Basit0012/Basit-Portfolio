@@ -148,3 +148,7 @@ test('addresses are small letters and dashes', () => {
 test('every picture in a case study is there', () => {
   for (const { shots } of Object.values(stories)) for (const s of shots) there(s.src)
 })
+
+test('every picture in a case study is described and has a caption', () => {
+  for (const { shots } of Object.values(stories)) for (const s of shots) assert.ok(s.alt.length > 15 && s.says.length > 5, s.src)
+})
