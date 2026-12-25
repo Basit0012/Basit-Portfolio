@@ -185,6 +185,7 @@ export const stories: Record<string, Story> = {
     role: 'Made in a week',
     numbers: [
       ['7', 'days from start to finish'],
+      ['5', 'parts: flight, taxi, village, gate, ending'],
     ],
     hard: {
       title: 'Handing the game over halfway through a ride',
