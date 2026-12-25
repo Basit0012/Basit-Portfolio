@@ -17,12 +17,15 @@ const views: { id: View; name: string; what: string; file: string; href: string 
   { id: 'water', name: 'Water', what: 'An HLSL shader. Sine and cosine waves move the surface and tilt its light, and a Fresnel term makes it paler where you look across it.', file: 'PondWaterShader.shader', href: `${relicDash}/Shaders/PondWaterShader.shader` },
   { id: 'relics', name: 'Relics', what: 'An HLSL shader. The glow breathes on a sine wave, and the rim lights up where the surface turns away from you.', file: 'RelicPulsingShader.shader', href: `${relicDash}/Shaders/RelicPulsingShader.shader` },
 ]
+const layerNames = ['Hills', 'Ridges', 'Crags']
 
 /** The island of Relic Dash, rebuilt in the browser. Its picture stands in until the 3D is ready, or for good if a device can't draw it. */
 function Island() {
   const [view, setView] = useState(views[0])
+  const [layers, setLayers] = useState([true, true, true])
   const [news, setNews] = useState<News>({ branch: 'patrol', found: 0 })
   const [live, setLive] = useState(false)
+  const seed = useRef(42)
   const island = useRef<Island3D | null>(null)
   const canvas = useRef<HTMLDivElement>(null)
   const opening = useRef(false)
@@ -54,6 +57,10 @@ function Island() {
     opening.current = false
   }, [])
 
+  const rebuild = (next: boolean[]) => {
+    setLayers(next)
+    island.current?.build(seed.current, next)
+  }
   const run = (e: KeyboardEvent) => {
     const by = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] } as Record<string, [number, number]>)[e.key]
     if (!by || view.id !== 'guardian') return
@@ -80,6 +87,15 @@ function Island() {
           <p>{view.what}</p>
           <p className="card-links"><Source href={view.href}>{view.file}</Source></p>
         </div>
+        {view.id === 'ground' && (
+          <div className="layers" role="group" aria-label="Noise layers">
+            {layerNames.map((name, i) => <button key={name} type="button" aria-pressed={layers[i]} onClick={() => rebuild(layers.map((on, k) => (k === i ? !on : on)))}>{name}</button>)}
+            <button type="button" className="layers-new" onClick={() => {
+              seed.current = 1 + Math.floor(Math.random() * 99998)
+              rebuild(layers)
+            }}>New island</button>
+          </div>
+        )}
       </div>
     </div>
   )

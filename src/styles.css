@@ -228,6 +228,11 @@ section.github { padding-top: 96px; }
 .island3d-info p { margin-top: 6px; max-width: 58ch; color: #c3cfd9; font-size: 15px; line-height: 1.5; }
 .island3d-info .card-links { margin-top: 8px; color: #fff; }
 .island3d :focus-visible { outline-color: #ffd36b; }
+.layers { display: flex; flex-wrap: wrap; gap: 8px; }
+.layers button { min-height: 44px; padding: 0 16px; border: 1.5px dashed #55697b; border-radius: 10px; background: none; color: #c3cfd9; font-size: 15px; font-weight: 550; transition: background-color 0.2s, color 0.2s; }
+.layers button[aria-pressed='true'] { border: 1.5px solid #7ed9ae; background: #7ed9ae; color: #10231b; }
+.layers .layers-new { border: 1.5px solid #fff; background: #fff; color: #17171a; }
+.layers .layers-new:hover { background: #dfe6ec; }
 .demo { padding-top: 0; overflow: hidden; }
 .demo:hover { translate: none; }
 .demo-view { position: relative; margin: 0 -24px 20px; aspect-ratio: 512 / 440; background: rgb(255 255 255 / 0.2); }
