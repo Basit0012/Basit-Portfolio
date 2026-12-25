@@ -117,3 +117,9 @@ test('the guardian misses you just outside its range', () => {
   const g = new Guardian()
   assert.equal(g.tick({ x: g.x + rules.detect + 0.1, z: g.z }, 1 / 60), 'patrol')
 })
+
+test('the guardian catches you at arm’s length, and stops running', () => {
+  const g = new Guardian()
+  assert.equal(g.tick({ x: g.x + 1, z: g.z }, 1 / 60), 'catch')
+  assert.equal(g.moving, false)
+})
