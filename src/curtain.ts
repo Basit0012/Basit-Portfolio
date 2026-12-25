@@ -10,3 +10,4 @@ const sheets: Record<string, Sheet> = {
   '/blender': { word: 'Blender', colour: 'green', model: 'props/ball' },
   '/about': { word: 'About', colour: 'blue', model: '3d/table' },
 }
+const picture = (path: string) => `/media/${sheets[path].model}.webp`
