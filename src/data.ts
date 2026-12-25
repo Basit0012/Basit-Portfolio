@@ -89,4 +89,31 @@ export const projects: Project[] = [
     tech: ['Django', 'PostgreSQL', 'React', 'TypeScript'],
     code: repo('Hostel-Allocation-and-Roommate-Matching'),
   },
+  {
+    name: 'Delvo',
+    kind: 'AI agent',
+    what: 'Ask a question and it works out what it needs: the live web, the files you uploaded, or nothing at all. Each fact it looks up carries a numbered source.',
+    how: 'Sources can’t be made up. The numbers are checked against what it really found, and any that point to nothing are removed. I built it alone.',
+    colour: 'violet',
+    chart: {
+      height: 186,
+      says: 'A question goes to the agent. It can search the web, search your files, or do neither, and then writes an answer with its sources.',
+      steps: [
+        { id: 'ask', x: 0, y: 71, name: 'Question', note: 'yours' },
+        { id: 'agent', x: 120, y: 71, name: 'Agent', note: 'what do I need?', look: 'solid' },
+        { id: 'web', x: 240, y: 0, name: 'Web search', note: 'live results', look: 'check' },
+        { id: 'files', x: 240, y: 71, name: 'Your files', note: 'by meaning', look: 'check' },
+        { id: 'answer', x: 120, y: 142, name: 'Answer', note: 'with sources', look: 'end' },
+      ],
+      links: [
+        ['ask', 'agent', 'r', 'l'],
+        ['agent', 'web', 't', 'l'],
+        ['agent', 'files', 'r', 'l'],
+        ['agent', 'answer', 'b', 't'],
+      ],
+    },
+    fact: ['3', 'ways to answer: from memory, the web or your files'],
+    tech: ['Node.js', 'MongoDB', 'LangChain', 'Mistral'],
+    code: repo('Delvo-Conversational-AI-Research-Assistant'),
+  },
 ]
