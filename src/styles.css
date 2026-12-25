@@ -142,6 +142,7 @@ h1:focus { outline: none; }
 .talk-card svg { flex: none; }
 .talk-where { margin-left: auto; color: var(--soft); font-size: 14px; font-weight: 450; white-space: nowrap; }
 .talk-where i { font-style: normal; }
+.talk-card.visit-card { left: auto; right: 0; }
 
 /* The three to see first. Each one slides over the one before it. */
 .picks.wrap { padding-top: clamp(56px, 7vw, 88px); }
