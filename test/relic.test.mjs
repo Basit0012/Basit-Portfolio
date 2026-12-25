@@ -140,3 +140,9 @@ test('the guardian chases faster than it patrols', () => {
   }
   assert.ok(gone((g) => ({ x: g.x + 6, z: g.z })) > gone(() => far))
 })
+
+test('the guardian goes back to its patrol when it loses you', () => {
+  const g = new Guardian()
+  g.tick({ x: g.x + 5, z: g.z }, 1 / 60)
+  assert.equal(g.tick(far, 1 / 60), 'patrol')
+})
