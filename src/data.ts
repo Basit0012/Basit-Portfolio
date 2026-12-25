@@ -177,7 +177,7 @@ export const games: Game[] = [
   {
     slug: 'the-endless-hallway',
     name: 'The Endless Hallway',
-    colour: 'violet',
+    colour: 'red',
     what: 'You walk the same hotel corridor eight times. If something changed, turn back. If not, keep going.',
     image: '/media/hall-exterior.webp',
     alt: 'Rainy night outside a building with a lit sign reading Marrow Point Residences',
