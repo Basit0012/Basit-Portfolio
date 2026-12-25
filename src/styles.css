@@ -204,6 +204,13 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .is-plain .year-top { grid-template-columns: minmax(0, 1fr) auto; }
 .year-count { font-size: 18px; font-weight: 600; }
 .year-count b { display: block; margin-left: -0.02em; font: 400 clamp(96px, 17vw, 220px)/1.06 var(--display); font-variant-numeric: tabular-nums; }
+/* The rolling digits. Each place is a strip of ten that slides up behind its own edges */
+.digits { display: inline-flex; }
+.digit { position: relative; overflow: clip; }
+.digit > span:first-child { visibility: hidden; }
+.digit > span:last-child { position: absolute; inset: 0 auto auto 0; width: 100%; text-align: center; }
+.digit i { display: block; font-style: normal; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .year-say { margin-bottom: 14px; font-size: clamp(21px, 2vw, 27px); font-weight: 550; line-height: 1.38; letter-spacing: -0.012em; text-wrap: pretty; }
 .year a { display: inline-block; padding: 8px 0; font-weight: 600; }
 
@@ -471,10 +478,8 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 
 .project .card-links span { margin-left: auto; padding: 4px 0; font-weight: 600; }
 
-.graph svg { clip-path: inset(-4px); }
 @media (min-width: 701px) { .graph svg { width: 100%; height: auto; } }
-.graph.arrived svg { transition: clip-path 1.5s cubic-bezier(.4, 0, .2, 1); }
-.graph.waiting svg { clip-path: inset(-4px 100% -4px -4px); }
+.graph.waiting rect { scale: 0; }
 /* The cube's colours as a scale. On a dark background busier days get brighter, on a light one they get darker. */
 .year { --day-0: color-mix(in srgb, currentColor 14%, transparent); --day-1: var(--green); --day-2: var(--orange); --day-3: var(--yellow); --day-4: #fff; }
 .year.is-plain { --day-1: var(--blue); --day-2: var(--green); --day-3: var(--orange); --day-4: var(--yellow); }
@@ -483,6 +488,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .graph { overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
 .graph text { fill: currentColor; font-size: 11px; opacity: 0.8; }
 .graph rect { fill: var(--day); }
+.graph rect { transform-box: fill-box; transform-origin: 50% 50%; cursor: pointer; }
 .graph rect:hover { stroke: currentColor; stroke-width: 1.5; }
 .graph-key { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 14px; font-size: 15px; font-weight: 550; }
 .graph-key i { width: 14px; height: 14px; border-radius: 3.5px; background: var(--day); }
