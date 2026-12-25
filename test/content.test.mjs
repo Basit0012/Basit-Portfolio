@@ -78,3 +78,7 @@ test('every model is described for people who can’t see it', () => {
 test('the camera starts above the ground and leaves some room', () => {
   for (const m of models) assert.ok(m.height > 0 && m.height < Math.PI / 2 && m.room > 0.5 && m.room <= 1, m.id)
 })
+
+test('no two neighbours on the stage share a colour', () => {
+  models.forEach((m, i) => i && assert.notEqual(m.colour, models[i - 1].colour, m.id))
+})
