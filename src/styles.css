@@ -485,23 +485,24 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .rows p, .rows span { color: var(--soft); font-size: 14px; }
 .rows span { flex: none; max-width: 40%; padding-top: 3px; text-align: right; }
 
-/* The film: a poster that opens YouTube, and a loop beside it */
-.film { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 16px; }
-.film-main { position: relative; display: block; padding: 0; border: 0; border-radius: 18px; background: #000; color: #fff; text-align: left; overflow: hidden; isolation: isolate; }
-.film-main img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: scale 0.8s var(--out); }
-.film-name { text-wrap: pretty; }
+/* The film: a poster that opens YouTube, and a loop beside it. The words stand under the pictures: a gradient over a playing video makes the browser stop to prepare it. */
+.film { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 36px 16px; }
+.film-main { padding: 0; border: 0; border-radius: 18px; background: none; color: inherit; text-align: left; }
+.film-shot { position: relative; display: block; border-radius: 18px; overflow: hidden; }
+.film-main img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: scale 0.8s var(--out); }
 .film-main:hover img { scale: 1.03; }
 .film-play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--yellow); color: var(--black); translate: -50% -50%; transition: scale 0.35s var(--out); }
 .film-play svg { width: 30px; height: 30px; }
 .film-main:hover .film-play { scale: 1.1; }
-.film-name { position: absolute; inset: auto 0 0; padding: 64px 24px 20px; background: linear-gradient(transparent, rgb(0 0 0 / 0.8)); font-size: 15px; line-height: 1.5; }
-.film-name b { display: block; font: 400 34px/1.2 var(--display); text-transform: uppercase; }
-.film-loop { position: relative; min-height: 220px; margin: 0; border-radius: 18px; overflow: hidden; }
-.film-loop .shot { position: absolute; inset: 0; aspect-ratio: auto; border: 0; }
+.film-name, .film-loop figcaption { display: block; margin-top: 14px; color: var(--soft); font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.film-name b { display: block; color: var(--ink); font: 400 34px/1.2 var(--display); text-transform: uppercase; }
+.film-loop { margin: 0; }
+/* As tall as the poster beside it */
+.film-loop .shot { aspect-ratio: 1 / 1.181; border-radius: 18px; }
 .film-loop .shot > * { object-position: 62% 50%; }
-.film-wide { grid-column: 1 / -1; min-height: 0; aspect-ratio: 1280 / 600; }
+.film-wide { grid-column: 1 / -1; }
+.film-wide .shot { aspect-ratio: 1280 / 600; }
 .film-wide .shot > * { object-position: 34% 50%; }
-.film-loop figcaption { position: absolute; inset: auto 0 0; padding: 48px 20px 20px; background: linear-gradient(transparent, rgb(0 0 0 / 0.8)); color: #fff; font-size: 15px; line-height: 1.5; }
 
 .island3d { border-radius: 18px; background: #131d29; color: #eef3f7; overflow: hidden; }
 .island3d-view { position: relative; aspect-ratio: 1040 / 500; background: linear-gradient(#0c131c, #1d2d3d); }
@@ -795,10 +796,10 @@ h2 + p + .call-zone { margin-top: auto; }
   .list li > button { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 10px 0; }
   .list li > button span:last-child { display: none; }
   .preview-body { padding: 20px 16px; }
-  .film-name { position: static; display: block; padding: 16px; background: var(--black); }
   .film-name b { font-size: 28px; }
-  .film-wide { aspect-ratio: 1.25; }
-  .film-play { top: 24%; width: 60px; height: 60px; }
+  .film { gap: 28px; }
+  .film-loop .shot { aspect-ratio: 1.25; }
+  .film-play { width: 60px; height: 60px; }
   .stage-view { aspect-ratio: 1; }
   .stage-picks { width: auto; margin: 0 12px 12px; }
   .stage-picks button { flex: 1 0 auto; padding: 0 12px; font-size: 14px; }

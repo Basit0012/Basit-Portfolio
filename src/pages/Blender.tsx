@@ -11,8 +11,7 @@ function Film() {
   return (
     <div className="film">
       <button type="button" className="film-main" onClick={() => watch({ name: film.name, youtube: film.id })} aria-label={`Watch ${film.name}`}>
-        <img src={film.poster} alt="" width="1280" height="720" />
-        <span className="film-play"><PlayIcon /></span>
+        <span className="film-shot"><img src={film.poster} alt="" width="1280" height="720" /><span className="film-play"><PlayIcon /></span></span>
         <span className="film-name"><b>{film.name}</b>{film.what}</span>
       </button>
       <figure className="film-loop">
