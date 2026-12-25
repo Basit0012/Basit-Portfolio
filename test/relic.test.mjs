@@ -97,3 +97,7 @@ test('no relic is stuck inside a tree', () => {
 test('no tree grows in the pond', () => {
   for (const t of trees) assert.ok(apart(t, pond) > pond.radius)
 })
+
+test('the player can outrun the guardian, but not by much', () => {
+  assert.ok(rules.move > rules.chase && rules.chase > rules.patrol)
+})
