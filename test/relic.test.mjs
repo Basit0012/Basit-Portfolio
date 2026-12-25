@@ -168,3 +168,9 @@ test('a new round starts the guardian far from its last place, on patrol', () =>
   assert.equal(g.branch, 'patrol')
   assert.deepEqual({ x: g.x, z: g.z }, { x: 20, z: -12 })
 })
+
+test('a step never goes past the place it is going to', () => {
+  const who = { x: 0, z: 0, facing: 0 }
+  step(who, { x: 1, z: 0 }, 50)
+  assert.ok(Math.abs(who.x - 1) < 1e-9 && Math.abs(who.z) < 1e-9)
+})
