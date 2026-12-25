@@ -52,4 +52,14 @@ export function Visitors() {
   const t = useTraffic()
   const { open, around, button } = usePopup()
   if (!t) return <div className="is-waiting" aria-hidden="true"><dt>Visitors</dt><dd>&nbsp;</dd></div>
+  return (
+    <div>
+      <dt>Visitors</dt>
+      <dd>
+        <div className={`talk${open ? ' is-open' : ''}`} {...around}>
+          <button {...button} className="open" aria-controls="visitors"><span>You’re #{say(t.you)} · {say(t.here)} here now</span></button>
+        </div>
+      </dd>
+    </div>
+  )
 }
