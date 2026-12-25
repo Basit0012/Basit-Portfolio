@@ -63,3 +63,12 @@ test('the next visitor gets the next number', () => {
   countHere(visit(one), book)
   assert.equal(countHere(visit(two), book).you, 2)
 })
+
+test('the same browser keeps its number', () => {
+  const book = empty()
+  countHere(visit(one), book)
+  countHere(visit(two), book)
+  const again = countHere(visit(one), book)
+  assert.equal(again.you, 1)
+  assert.equal(again.people, 2)
+})
