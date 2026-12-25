@@ -74,5 +74,7 @@ export async function readFree(kind: Kind): Promise<Free> {
   until.setDate(until.getDate() + AHEAD)
   const query = new URLSearchParams({ username: links.call, eventTypeSlug: kind.slug, start: dayOf(new Date()), end: dayOf(until), timeZone: zone() })
   const days = await ask<Record<string, { start: string }[]>>(`/slots?${query}`, '2024-09-04')
+  for (const times of Object.values(days)) for (const { start } of times) add(start)
+  return free
 }
 
