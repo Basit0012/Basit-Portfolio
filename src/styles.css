@@ -597,7 +597,6 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .figure { --hairline-plate: var(--card); aspect-ratio: 1; display: grid; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
 
 footer { padding-top: clamp(72px, 10vw, 128px); overflow: clip; }
-footer .wrap { display: grid; justify-items: start; gap: 24px; }
 .end-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(540px, 48vw, 620px)); gap: 40px clamp(32px, 5vw, 80px); align-items: start; }
 .end-ask { container-type: inline-size; }
 .footer-ask { max-width: 4.6em; margin-top: -0.12em; font: 400 min(134px, 24cqw)/1.04 var(--display); text-transform: uppercase; } /* sized by its own column, so it can't reach the rows */
