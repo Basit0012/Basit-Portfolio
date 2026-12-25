@@ -29,4 +29,5 @@ export default function Call({ onClose }: { onClose: () => void }) {
   const [free, setFree] = useState<Free | null>(null)
   const [day, setDay] = useState('')
   const [time, setTime] = useState('')
+  const [booked, setBooked] = useState<Booked | null>(null)
 }
