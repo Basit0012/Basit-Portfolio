@@ -177,4 +177,16 @@ export const games: Game[] = [
     fact: ['147', 'automated tests'],
     code: 'https://github.com/Basit0012/Game/tree/feat/production-vertical-slice',
   },
+  {
+    name: 'Magma Ridge',
+    what: 'Off-road driving through a volcanic valley, with seven gates and lava that eats away at your 4x4.',
+    image: '/media/magma-lava.webp',
+    alt: 'A narrow valley with a pool of lava across the path',
+    tech: ['Unity 6', 'C#'],
+    clip: '/media/magma-clip.mp4',
+    video: '/media/magma-ridge.mp4',
+    how: 'All four wheels drive, each on its own spring and damper. The lava, the gates and the screen talk through events, so no part needs to know the others.',
+    fact: ['4', 'driven wheels, each with its own suspension'],
+    code: repo('Magma-Ridge-Off-Road-Simulator'),
+  },
 ]
