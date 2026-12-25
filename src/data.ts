@@ -119,7 +119,7 @@ export const projects: Project[] = [
     kind: 'AI agent',
     what: 'Ask a question and it works out what it needs: the live web, the files you uploaded, or nothing at all. Each fact it looks up carries a numbered source.',
     how: 'Sources can’t be made up. The numbers are checked against what it really found, and any that point to nothing are removed. I built it alone.',
-    colour: 'violet',
+    colour: 'yellow',
     chart: {
       height: 186,
       says: 'A question goes to the agent. It can search the web, search your files, or do neither, and then writes an answer with its sources.',
