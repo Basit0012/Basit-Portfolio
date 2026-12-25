@@ -60,6 +60,10 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
           </section>
         )}
         <section className="split">
+          <h2>{game ? 'The idea' : 'The problem'}</h2>
+          <div className="prose is-lead">{problem.map((t) => <p key={t}>{t}</p>)}</div>
+        </section>
+        <section className="split">
           <h2>The hard part</h2>
           <div className="prose is-large">
             <h3>{hard.title}</h3>
