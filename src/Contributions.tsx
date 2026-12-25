@@ -52,6 +52,7 @@ export function Contributions({ days, total }: Pick<Github, 'days' | 'total'>) {
           ))}
         </svg>
       </div>
+      <p className="graph-key" aria-hidden="true"><span>Quiet</span>{[0, 1, 2, 3, 4].map((n) => <i key={n} className={`shade-${n}`} />)}<span>Busy</span></p>
     </>
   )
 }
