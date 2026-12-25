@@ -224,6 +224,7 @@ export const stories: Record<string, Story> = {
     },
     choices: [
       ['One place for every number', 'Speeds, distances and the number of relics sit in a single settings file, so the game can be tuned without touching code.'],
+      ['The game as a few states', 'Playing, cutscene, victory and game over are separate, and events move you between them.'],
     ],
     shots: [],
     missing: [],
