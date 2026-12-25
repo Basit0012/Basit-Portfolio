@@ -553,6 +553,7 @@ article + footer { padding-top: 72px; }
   .hero-say { font-size: 25px; }
   .hero-do { position: relative; }
   .talk { position: static; }
+  .talk-where i { display: none; }
   .talk-card { left: 0; right: 0; width: auto; max-width: 420px; }
   .band { padding-top: 112px; }
   .sheet { padding-top: 104px; }
