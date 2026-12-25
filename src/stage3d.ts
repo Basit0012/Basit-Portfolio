@@ -10,6 +10,8 @@ import { noGraphicsCard, scrolling, settled } from './screen'
 
 type Shown = { root: Group; radius: number; centre: Vector3; model: Model; step?: (seconds: number) => boolean; restart?: (end?: boolean) => void }
 
+type Motion = NonNullable<Model['motion']>
+
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 
 type Head = {
