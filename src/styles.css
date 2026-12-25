@@ -239,7 +239,6 @@ section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-sp
 .project h3 { font: 400 36px/1.08 var(--display); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
 .project > p { font-size: 15px; line-height: 1.5; }
 .project h3 + p { margin-top: 10px; font-weight: 550; }
-.project .how { margin-top: 8px; }
 .project :focus-visible { outline-color: var(--on); }
 .project .fact { margin-top: auto; }
 .project .fact b { margin-right: 4px; font: 400 30px/1.2 var(--display); text-transform: uppercase; }
