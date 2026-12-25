@@ -605,7 +605,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .island3d-info h3, .demo h3 { font: 400 28px/1.15 var(--display); letter-spacing: 0; text-transform: uppercase; }
 .island3d-info p { margin-top: 6px; max-width: 58ch; color: #c3cfd9; font-size: 15px; line-height: 1.5; }
 .island3d-info .card-links { margin-top: 8px; color: #fff; }
-.island3d :focus-visible { outline-color: #ffd36b; }
+.island3d :focus-visible { outline-color: var(--yellow); }
 .layers { display: flex; flex-wrap: wrap; gap: 8px; }
 .layers button { min-height: 44px; padding: 0 16px; border: 1.5px dashed #55697b; border-radius: 10px; background: none; color: #c3cfd9; font-size: 15px; font-weight: 550; transition: background-color 0.2s, color 0.2s; }
 .layers button[aria-pressed='true'] { border: 1.5px solid #7ed9ae; background: #7ed9ae; color: #10231b; }
