@@ -12,6 +12,14 @@ import { useSounds } from './sound'
 const sections = ['projects', 'games', 'blender', 'about']
 const title = (id: string) => id[0].toUpperCase() + id.slice(1)
 
+/** The yellow button: book a call, or email me until the calendar is connected. */
+function Reach({ done }: { done?: () => void }) {
+  const call = useCall()
+  return canBook
+    ? <button type="button" className="island-cta" onClick={() => { done?.(); call() }}>Book a call</button>
+    : <a className="island-cta" href={`mailto:${links.email}`} onClick={done}>Email me</a>
+}
+
 /**
  * The floating menu. The highlight rests on the page being read and slides to any link you point at.
  * On a phone it is a small pill, and the links open in a panel below it.
