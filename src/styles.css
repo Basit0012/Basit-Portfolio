@@ -597,6 +597,9 @@ article + footer { padding-top: 72px; }
   .hero-tile { height: 38cqw; }
   .hero-say { font-size: 22px; }
 }
+@media (max-width: 350px) {
+  .talk-card { left: -8px; right: -8px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .flow-dot, .flow-ring { display: none; }
