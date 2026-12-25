@@ -861,7 +861,6 @@ h2 + p + .call-zone { margin-top: auto; }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); }
   .hero { padding: 92px 0 36px; }
-  .hero-tile { height: 56cqw; }
   .hero-text { margin-top: 8px; }
   .hero .button { padding-inline: 20px; }
   .hero-say { font-size: 25px; }
