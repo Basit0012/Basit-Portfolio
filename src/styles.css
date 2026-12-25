@@ -567,11 +567,14 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .list-sound[aria-pressed='true'] svg { color: var(--green); }
 .list { --stacked: 0; position: relative; min-height: 440px; border-top: 1px solid var(--ink); }
 .list li { --tint: var(--own); }
-.list li > button { display: grid; grid-template-columns: 24px minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1.25fr); align-items: center; gap: 16px; width: calc(100% - 440px); min-height: 54px; padding: 8px 12px 8px 0; border: 0; border-bottom: 1px solid var(--line); background: linear-gradient(var(--tint) 0 0) no-repeat 0 0 / 0 100%; color: var(--soft); font-size: 14px; line-height: 1.4; text-align: left; transition: padding 0.25s var(--out), background-size 0.25s var(--out), background-color 0.2s; }
+.list li > button { position: relative; isolation: isolate; display: grid; grid-template-columns: 24px minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1.25fr); align-items: center; gap: 16px; width: calc(100% - 440px); min-height: 54px; padding: 8px 12px 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--soft); font-size: 14px; line-height: 1.4; text-align: left; transition: padding 0.25s var(--out), background-color 0.2s; }
+/* The colour that sweeps in behind an open line. A plain box, not a gradient: a browser has to stop and prepare its first gradient */
+.list li > button::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tint); transform-origin: 0 50%; scale: 0 1; transition: scale 0.25s var(--out); }
+.list .is-open > button::before { scale: 1 1; }
 .list li > button b { color: var(--ink); font-size: 16px; font-weight: 600; }
 /* Numbers in front, level with the heading above */
 .list li > button .list-no { font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 550; }
-.list .is-open > button { padding-left: 20px; background-color: var(--card); background-size: 100% 100%; color: var(--on); }
+.list .is-open > button { padding-left: 20px; background-color: var(--card); color: var(--on); }
 .list .is-open > button b { color: inherit; }
 .preview { position: absolute; top: var(--top, 0); right: 0; width: 416px; border-radius: 18px; background: var(--tint); color: var(--on); overflow: hidden; animation: open 0.35s var(--out); }
 @keyframes open { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
