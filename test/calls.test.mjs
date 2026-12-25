@@ -54,3 +54,19 @@ test('days are written the same way all year', () => {
   assert.equal(dayOf(new Date(2027, 0, 4, 9)), '2027-01-04')
   assert.equal(dayOf(new Date(2027, 10, 23, 23, 59)), '2027-11-23')
 })
+
+test('free times are sorted by the visitor’s own day', async () => {
+  const late = new Date(2027, 0, 4, 23, 30).toISOString()
+  const early = new Date(2027, 0, 5, 0, 30).toISOString()
+  says({ whatever: [{ start: late }, { start: early }] })
+  assert.deepEqual([...(await readFree(kind))], [['2027-01-04', [late]], ['2027-01-05', [early]]])
+})
+
+test('it asks for the next four weeks, in the visitor’s time zone', async () => {
+  const asked = says({})
+  await readFree(kind)
+  const { url } = sent(asked)
+  const days = (Date.parse(url.searchParams.get('end')) - Date.parse(url.searchParams.get('start'))) / 86_400_000
+  assert.equal(days, AHEAD)
+  assert.equal(url.searchParams.get('timeZone'), zone())
+})
