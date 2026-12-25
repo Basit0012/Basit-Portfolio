@@ -4,5 +4,6 @@ import { wantsLess } from './screen'
 /** Anton's capitals, in parts of the font size: how wide each one is, and the empty space on its left and right. */
 const shape: Record<string, [wide: number, left: number, right: number]> = {
   A: [0.4854, 0.0146, 0.0146], B: [0.4785, 0.0381, 0.0186], C: [0.4741, 0.0312, 0.019], D: [0.4932, 0.0381, 0.0322], E: [0.4116, 0.0381, 0.0186],
+  G: [0.4849, 0.0312, 0.0278], I: [0.2266, 0.0303, 0.0303], J: [0.4663, 0.0186, 0.0278], L: [0.3975, 0.0381, 0.0107], M: [0.7461, 0.0381, 0.0381],
 }
 
