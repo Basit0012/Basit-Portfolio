@@ -111,3 +111,35 @@ test('when GitHub is down the answer says so, and is not kept', async () => {
   assert.equal(said.status, 502)
   assert.equal(said.headers.get('cache-control'), null)
 })
+
+/** GitHub on 26 December: the chart ends on the 25th, and the page for the year already knows the 26th. */
+const nightTime = (whole = calendar({ 358: ['10 contributions', 1], 359: ['184 contributions', 2], 360: ['7 contributions', 1] })) =>
+  mock.method(globalThis, 'fetch', async (url) => {
+    if (url.includes('api.github.com')) return Response.json([])
+    if (url.includes('?from=')) return whole ? new Response(whole) : new Response('', { status: 500 })
+    return new Response(calendar({ 358: ['10 contributions', 1] }, 359))
+  })
+
+test('after midnight in India, today’s work counts though GitHub’s chart hasn’t reached it', async () => {
+  nightTime()
+  const now = await readGithub(new Date('2026-12-26T01:15:00+05:30'))
+  assert.deepEqual(now.days.at(-1), ['2026-12-26', 184, 2])
+  assert.equal(now.total, 194)
+})
+
+test('from 5:30 in the morning GitHub’s chart is enough, and no day is counted twice', async () => {
+  const asked = nightTime()
+  assert.equal((await readGithub(new Date('2026-12-26T05:30:00+05:30'))).total, 10)
+  assert.ok(!asked.mock.calls.some((c) => c.arguments[0].includes('?from=')))
+})
+
+test('if only the page for the year is down, the chart still shows', async () => {
+  nightTime('')
+  assert.equal((await readGithub(new Date('2026-12-26T01:15:00+05:30'))).total, 10)
+})
+
+test('on New Year’s night it asks for the new year', async () => {
+  const asked = nightTime()
+  await readGithub(new Date('2027-01-01T00:10:00+05:30'))
+  assert.ok(asked.mock.calls.some((c) => c.arguments[0].endsWith('?from=2027-01-01&to=2027-12-31')))
+})

@@ -10,7 +10,7 @@ import { countHere, readVisit } from './server/visitors.mjs'
 function api(): Plugin {
   let last: { at: number; body: string; status: number } | undefined
   const answer: Connect.NextHandleFunction = async (_req, res) => {
-    if (!last || last.status !== 200 || Date.now() - last.at > 300_000) {
+    if (!last || last.status !== 200 || Date.now() - last.at > 120_000) {
       const r: Response = await GET()
       last = { at: Date.now(), body: await r.text(), status: r.status }
     }

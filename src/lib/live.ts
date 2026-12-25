@@ -10,7 +10,7 @@ export const onlyFiles = import.meta.env.VITE_ONLY_FILES === '1'
 const copy = saved as unknown as Github
 
 /** How often an open page asks again. The answer behind /api/github isn't made afresh more often than this either. */
-const EVERY = 5 * 60_000
+const EVERY = 2 * 60_000
 
 /** Starts with the copy saved at the last build, swaps in what GitHub says right now, and keeps up while the page is being looked at. */
 export function useGithub() {
