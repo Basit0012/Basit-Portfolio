@@ -112,3 +112,8 @@ test('the guardian notices you within eight metres', () => {
   const g = new Guardian()
   assert.equal(g.tick({ x: g.x + rules.detect - 0.1, z: g.z }, 1 / 60), 'chase')
 })
+
+test('the guardian misses you just outside its range', () => {
+  const g = new Guardian()
+  assert.equal(g.tick({ x: g.x + rules.detect + 0.1, z: g.z }, 1 / 60), 'patrol')
+})
