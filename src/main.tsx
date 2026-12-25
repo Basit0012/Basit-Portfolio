@@ -6,6 +6,7 @@ import '@fontsource/commit-mono/latin-700.css'
 import 'lenis/dist/lenis.css'
 import './styles.css'
 import { App } from './App'
+import { animateFavicon } from './favicon'
 
 const root = document.getElementById('root')!
 const page = (
@@ -16,3 +17,5 @@ const page = (
 // The built page arrives with its HTML already written (scripts/prerender.mjs), so React only has to take it over
 if (root.firstElementChild) hydrateRoot(root, page)
 else createRoot(root).render(page)
+
+animateFavicon()
