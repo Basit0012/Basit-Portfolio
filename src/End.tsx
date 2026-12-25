@@ -29,6 +29,8 @@ function Pushable() {
         for (const l of all) {
           l.turn += (-190 * l.lean - 7.5 * l.turn) * dt
           l.lean += l.turn * dt
+          l.rise += (-260 * l.up - 11 * l.rise) * dt
+          l.up += l.rise * dt
         }
       }
     }
