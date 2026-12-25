@@ -1,4 +1,4 @@
-/** The long version of each project and game, for its own page. Every fact here comes from that project's code or README. */
+/** The case study of each project and game, for its own page. Every fact here comes from that project's code or README. */
 export type Shot = { src: string; alt: string; says: string }
 export type Story = {
   /** Whose work it is. */
