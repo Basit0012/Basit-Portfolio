@@ -70,3 +70,7 @@ test('no model takes more than 1.6 MB to open', () => {
 test('the pictures shown before the 3D are light, under 120 KB', () => {
   for (const m of models) assert.ok(kilobytes(m.poster) < 120, `${m.poster} is ${Math.round(kilobytes(m.poster))} KB`)
 })
+
+test('every model is described for people who can’t see it', () => {
+  for (const m of models) assert.ok(m.alt.length > 20, m.id)
+})
