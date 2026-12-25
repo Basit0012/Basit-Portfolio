@@ -60,6 +60,10 @@ export default function Call({ onClose }: { onClose: () => void }) {
   const send = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!kind || busy) return
+    const form = new FormData(e.currentTarget)
+    const field = (name: string) => String(form.get(name) ?? '').trim()
+    setBusy(true)
+    setWrong('')
   }
 
 }
