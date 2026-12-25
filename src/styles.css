@@ -876,7 +876,7 @@ h2 + p + .call-zone { margin-top: auto; }
   .head { flex-wrap: wrap; gap: 4px 24px; }
   footer .facts > div { grid-template-columns: 92px minmax(0, 1fr); font-size: 16px; }
   .hero .button { padding-inline: 20px; }
-  .hero-say { font-size: 25px; }
+  .hero-say { font-size: 22px; }
   .hero-do { position: relative; column-gap: 12px; }
   .talk { position: static; }
   .talk-where i { display: none; }
