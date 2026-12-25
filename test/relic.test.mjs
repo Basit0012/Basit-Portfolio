@@ -23,3 +23,7 @@ test('the noise stays between 0 and 1', () => {
 test('the noise gives the same answer for the same place', () => {
   assert.equal(perlin(3.7, 9.2), perlin(3.7, 9.2))
 })
+
+test('the noise repeats every 256 steps, as Unity’s does', () => {
+  assert.ok(Math.abs(perlin(3.25, 9.5) - perlin(259.25, 265.5)) < 1e-9)
+})
