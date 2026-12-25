@@ -325,6 +325,7 @@ export const stories: Record<string, Story> = {
     ],
     shots: [
       shot('rental-receipt', 'The program’s own output: a list of three vehicles, then a receipt for a Toyota Corolla rented for 3 days at 55.00 a day, 165.00 in total', 'Three days with a Corolla'),
+      shot('rental-delete', 'The program refusing twice to delete vehicle V001: once because it is rented, once because rental history exists for it', 'Both refusals, from a real run'),
     ],
   },
 }
