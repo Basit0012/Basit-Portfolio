@@ -28,6 +28,10 @@ A short home page, and a page of its own for each section, project and game. Bui
 
 `api/github.mjs` asks GitHub for the contribution graph, the "Updated" dates and new public repos. A new repo joins the project list once it has a description and a main language. Texts, pictures and diagrams are changed by hand in `src/data.ts` and `src/work.ts`.
 
+## The visitor counter
+
+`api/visitors.mjs` counts each browser once and shows how many people are here now. `npm run dev` keeps its own count on this computer. Online it needs an Upstash Redis database connected to the project on Vercel. Until then the row stays empty.
+
 ## Search engines
 
 The build writes every page into its own HTML file, with a title, a description, a share picture (`public/share.jpg`), structured data and `robots.txt`. The canonical link and `sitemap.xml` need the site's address: Vercel gives it, anywhere else set `SITE_URL` when building.
