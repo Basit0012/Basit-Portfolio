@@ -38,6 +38,7 @@ export const stories: Record<string, Story> = {
       shot('mv-home', 'MetriVerify home page with a sample certificate, its QR code and a form to check one', 'Anyone can check a certificate, with no account'),
       shot('mv-valid', 'A certificate check that says Valid, with the certificate’s details', 'A certificate that checks out'),
       shot('mv-tampered', 'A certificate check that says Could not be verified, in red', 'The same one with its QR code changed'),
+      shot('mv-inspect', 'An officer’s inspection form with a pass or fail checklist', 'The officer’s checklist, filled in on site'),
     ],
     missing: [],
   },
