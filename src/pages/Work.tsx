@@ -31,6 +31,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
               <p className="sheet-do">
                 {game?.video && <button type="button" className="button" onClick={() => watch(game)}><PlayIcon /> Watch gameplay</button>}
                 {project?.live && <Out className="button" href={project.live}>Open the website</Out>}
+                {w.code && <Out className="button is-quiet" href={w.code}>See the code</Out>}
               </p>
             </div>
           </div>
