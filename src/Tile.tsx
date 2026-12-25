@@ -29,6 +29,9 @@ export function Tile({ of: t, shape, watch, heading: H = 'h3' }: { of: Shown; sh
         <p className="tile-kind">{t.kind}</p>
         <H><a href={t.href}>{t.name}</a></H>
         <p>{t.what}</p>
+        <div className="tile-foot">
+          <p className="tile-number"><b>{t.number[0]}</b> {t.number[1]}</p>
+        </div>
       </div>
     </li>
   )
