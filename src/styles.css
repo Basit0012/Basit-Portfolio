@@ -241,7 +241,7 @@ h1:focus { outline: none; }
 .shelf-words b { display: block; margin-bottom: 6px; color: var(--ink); font: 400 clamp(32px, 3vw, 40px)/1.15 var(--display); text-transform: uppercase; }
 
 .minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.mini { position: relative; }
+.mini { position: relative; border-radius: 20px; }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
