@@ -189,4 +189,14 @@ export const games: Game[] = [
     fact: ['4', 'driven wheels, each with its own suspension'],
     code: repo('Magma-Ridge-Off-Road-Simulator'),
   },
+  {
+    name: 'Hollow Loop',
+    what: 'A short horror story told in Hinglish. A taxi drops you at a village that is on no map.',
+    image: '/media/hollow-taxi.webp',
+    alt: 'A yellow taxi stopped at a tall wooden village gate at night, its headlights lighting the gate and the pines around it',
+    how: 'The taxi drives itself, stops at the village and hands control to you. The gate stays locked until you find its key.',
+    fact: ['7', 'days from start to finish'],
+    tech: ['Unity 6', 'C#'],
+    code: repo('HollowLoop'),
+  },
 ]
