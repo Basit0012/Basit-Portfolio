@@ -5,3 +5,5 @@ export type Traffic = { you: number; here: number; people: number; views: number
 const EVERY = 30_000
 const listeners = new Set<() => void>()
 let traffic: Traffic | null = null
+let opened = true // this visit still has to be counted
+
