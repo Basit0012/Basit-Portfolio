@@ -28,6 +28,13 @@ if (typeof window !== 'undefined') addEventListener('scroll', () => (scrolledAt 
 /** True while the page is moving. */
 export const scrolling = () => performance.now() - scrolledAt < 180
 
+/** Waits until the page has stopped moving. Heavy work starts here, so it never interrupts a scroll. */
+export const settled = () =>
+  new Promise<void>((done) => {
+    const look = () => (scrolling() ? setTimeout(look, 90) : requestAnimationFrame(() => setTimeout(done)))
+    look()
+  })
+
 /** Without a graphics card, small animations hold still while the page scrolls, so the scrolling itself stays smooth. */
 export function holdWhileScrolling(stop: () => void, go: () => void) {
   if (!noGraphicsCard()) return
