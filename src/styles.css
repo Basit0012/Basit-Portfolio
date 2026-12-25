@@ -697,7 +697,7 @@ footer .wrap { display: grid; justify-items: start; gap: 24px; }
 .footer-ask { max-width: 4.6em; margin-top: -0.12em; font: 400 min(134px, 24cqw)/1.04 var(--display); text-transform: uppercase; } /* sized by its own column, so it can't reach the rows */
 footer .links { margin-top: 24px; }
 .footer-do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-footer .facts > div { min-height: 58px; padding: 8px 0; grid-template-columns: 116px minmax(0, 1fr); }
+footer .facts > div { min-height: 58px; padding: 8px 0; grid-template-columns: 116px minmax(0, 1fr); font-size: 17px; }
 article + footer { padding-top: 72px; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
