@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { App } from './App'
-import { games, links, projects } from './data'
+import { cases, games, links } from './data'
 import { missing, pages, type Page } from './pages'
 import { startAt } from './route'
 
@@ -40,7 +40,7 @@ const me = (site: string) => ({
     knowsAbout: ['Web development', 'React', 'TypeScript', 'Node.js', 'Django', 'PostgreSQL', 'C++', 'Unity', 'Blender'],
   },
   hasPart: [
-    ...projects.map((p) => ({ '@type': 'SoftwareSourceCode', name: p.name, description: p.what, ...(p.code && { codeRepository: p.code }) })),
+    ...cases.map((p) => ({ '@type': 'SoftwareSourceCode', name: p.name, description: p.what, ...(p.code && { codeRepository: p.code }) })),
     ...games.map((g) => ({ '@type': 'VideoGame', name: g.name, description: g.what, url: g.code })),
   ],
 })
