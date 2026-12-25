@@ -1,0 +1,23 @@
+// The visitor counter: what it accepts, and how it counts.
+import assert from 'node:assert/strict'
+import { afterEach, mock, test } from 'node:test'
+import { POST } from '../api/visitors.mjs'
+import { AWAY, countHere, countOnline, readVisit } from '../server/visitors.mjs'
+
+const one = '11111111-1111-4111-8111-111111111111'
+const two = '22222222-2222-4222-8222-222222222222'
+const empty = () => ({ people: 0, views: 0, numbers: {}, here: {} })
+const visit = (id, more) => ({ id, opened: false, left: false, ...more })
+const database = { url: 'https://counter.test', token: 'secret-token' }
+const send = (body) => POST(new Request('https://site.test/api/visitors', { method: 'POST', body }))
+const connect = () => Object.assign(process.env, { KV_REST_API_URL: database.url, KV_REST_API_TOKEN: database.token })
+
+afterEach(() => {
+  mock.restoreAll()
+  delete process.env.KV_REST_API_URL
+  delete process.env.KV_REST_API_TOKEN
+})
+
+test('a random id is let in', () => {
+  assert.deepEqual(readVisit({ id: one }), visit(one))
+})
