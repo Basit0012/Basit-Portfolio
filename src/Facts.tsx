@@ -12,4 +12,5 @@ export const Fact = ({ name, children, className }: { name: string; children: Re
 const accounts = [
   { name: 'GitHub', icon: <GithubIcon />, href: links.github },
   { name: 'LinkedIn', icon: <LinkedinIcon />, href: links.linkedin },
+  { name: '@basitxek', says: '@basitxek on X', icon: <XIcon />, href: links.x },
 ]
