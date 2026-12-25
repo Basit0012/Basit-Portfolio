@@ -18,3 +18,7 @@ const plain = (text) => text.replace(/<[^>]*>/g, '').trim()
 test('no two pages share an address', () => {
   assert.equal(new Set(pages.map((p) => p.path)).size, pages.length)
 })
+
+test('no two pages share a title', () => {
+  assert.equal(new Set(pages.map((p) => p.title)).size, pages.length)
+})
