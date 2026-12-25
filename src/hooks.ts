@@ -27,6 +27,13 @@ export function travelTo(top: number) {
   else scrollTo({ top })
 }
 
+/** Puts the page at a place at once, for a page that has just opened. */
+export function jumpTo(top: number) {
+  lenis?.resize() // the new page is as long as it is, not as long as the last one
+  lenis?.scrollTo(top, { immediate: true, force: true })
+  scrollTo({ top, behavior: 'instant' })
+}
+
 /** Stops the page behind a dialog from scrolling. */
 export function lockScroll(locked: boolean) {
   document.documentElement.style.overflow = locked ? 'hidden' : ''
