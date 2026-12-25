@@ -18,3 +18,7 @@ test('every arrow starts and ends at a box', () => {
     for (const [from, to] of links) assert.ok(ids.includes(from) && ids.includes(to), `${name}: ${from} to ${to}`)
   })
 })
+
+test('no arrow is drawn twice', () => {
+  each(({ links }, name) => assert.equal(new Set(links.map(([from, to]) => `${from} ${to}`)).size, links.length, name))
+})
