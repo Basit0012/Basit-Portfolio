@@ -2,3 +2,9 @@ node_modules
 dist
 .vercel
 *.local
+
+# Private things that must never go online
+.env
+.env.*
+*.docx
+*Master_CV*
