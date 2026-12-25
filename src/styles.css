@@ -527,7 +527,6 @@ article + footer { padding-top: 72px; }
   .demo-view { margin-inline: -16px; aspect-ratio: 1; }
   .rows li { flex-direction: column; gap: 2px; }
   .rows span { max-width: none; text-align: left; }
-  section[id] { padding-top: 96px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
