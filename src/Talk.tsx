@@ -33,6 +33,16 @@ export function Talk() {
   }
 
   useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(() => {
+    if (!open) return
+    const press = (e: PointerEvent) => {
+      if (!box.current!.contains(e.target as Node)) setOpen(false)
+    }
+    addEventListener('pointerdown', press)
+    return () => {
+      removeEventListener('pointerdown', press)
+    }
+  }, [open])
 
   return (
     <div
