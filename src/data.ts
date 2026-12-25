@@ -98,7 +98,7 @@ export const projects: Project[] = [
         { id: 'score', x: 120, y: 0, name: 'Match score', note: 'weighted', look: 'paper' },
         { id: 'group', x: 240, y: 0, name: 'Group', note: 'picks a room' },
         { id: 'lock', x: 240, y: 82, name: 'Bed lock', note: 'one at a time', look: 'check' },
-        { id: 'beds', x: 120, y: 82, name: 'Beds', note: 'claimed together', look: 'solid' },
+        { id: 'beds', x: 120, y: 82, name: 'Beds', note: 'all or none', look: 'solid' },
         { id: 'room', x: 0, y: 82, name: 'Same room', note: 'for the group', look: 'end' },
       ],
       links: [
