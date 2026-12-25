@@ -226,7 +226,9 @@ export const stories: Record<string, Story> = {
       ['One place for every number', 'Speeds, distances and the number of relics sit in a single settings file, so the game can be tuned without touching code.'],
       ['The game as a few states', 'Playing, cutscene, victory and game over are separate, and events move you between them.'],
     ],
-    shots: [],
+    shots: [
+      { src: '/media/relic-chase.webp', alt: 'The player running for a glowing blue relic at night, with the eyepatched guardian close behind', says: 'The guardian, a few steps behind' },
+    ],
     missing: [],
   },
 }
