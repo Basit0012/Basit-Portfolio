@@ -32,6 +32,7 @@ export const stories: Record<string, Story> = {
       ['A seal inside the QR code', 'It’s an HMAC-SHA256 signature over the certificate number, the scale’s serial number and the expiry date. Change any of the three and the scan fails.'],
       ['Keys that can be replaced', 'Each certificate remembers which key signed it. A new key can take over and the old certificates still check out.'],
       ['Status worked out at the scan', 'Valid, expired or revoked comes from today’s date and the live record, so old paper can’t claim to be current.'],
+      ['Two numbers to look one up', 'You need the certificate number and the serial number, so nobody can browse the register one number at a time.'],
     ],
     shots: [],
     missing: [],
