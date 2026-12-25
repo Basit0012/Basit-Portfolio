@@ -34,3 +34,8 @@ test('an id that is not text is turned away', () => {
 test('an id with anything added to it is turned away', () => {
   for (const id of [`${one} `, `${one}'`, `x${one}`, `${one}\n`]) assert.equal(readVisit({ id }), null, JSON.stringify(id))
 })
+
+test('a script in place of an id is turned away', () => {
+  assert.equal(readVisit({ id: '<script>alert(1)</script>' }), null)
+  assert.equal(readVisit({ id: "redis.call('FLUSHALL')" }), null)
+})
