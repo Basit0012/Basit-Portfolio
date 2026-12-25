@@ -274,6 +274,8 @@ export function openStage(box: HTMLElement, { still, onReady }: { still: boolean
           motion.mesh.rotation.x = model.motion?.stand ?? 0
           root.add(motion.mesh)
         }
+        const own = solid?.animations[0]
+        const plays = motion ?? (own && played(solid.scene, own))
         const size = new Box3()
         // The saved shadow reaches further than the model, so it doesn't count for the framing
         root.updateMatrixWorld(true)
