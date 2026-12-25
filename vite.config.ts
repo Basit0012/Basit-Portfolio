@@ -38,6 +38,13 @@ function visitors(): Plugin {
   const answer: Connect.NextHandleFunction = (req, res) => {
     let text = ''
     req.on('data', (part) => (text += part)).on('end', () => {
+      let visit = null
+      try {
+        visit = readVisit(JSON.parse(text))
+      } catch {
+        // Not a visit
+      }
+      res.statusCode = visit ? 200 : 400
     })
   }
 }
