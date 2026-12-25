@@ -1,4 +1,7 @@
-import { Group, Quaternion, Vector3, type Object3D } from 'three'
+import {
+  BufferAttribute, BufferGeometry, Color, Group, Mesh, MeshStandardMaterial, Quaternion, SRGBColorSpace,
+  TextureLoader, Vector3, type Object3D,
+} from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import type { Floats, Model } from './data'
@@ -6,6 +9,19 @@ import type { Floats, Model } from './data'
 type Shown = { root: Group; radius: number; centre: Vector3; model: Model; step?: (seconds: number) => boolean; restart?: (end?: boolean) => void }
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+
+type Head = {
+  points: number
+  frames: number
+  fps: number
+  loop: boolean
+  /** 16: every frame saved in full. 8: the first frame in full, and small steps away from it. */
+  bits: 8 | 16
+  scale: number
+  delta?: number
+  uv: boolean
+  groups: { count: number; colour: [number, number, number]; rough: number; material?: string }[]
+}
 
 /**
  * Lets an object ride on moving water. Each frame it finds the flat plane that best fits the water around the object,
@@ -47,4 +63,88 @@ function float(object: Object3D, { centre: [cx, cy, cz], reach, lift }: Floats, 
     floater.quaternion.copy(lean.setFromUnitVectors(up, normal.set(-a, 1, -b).normalize()))
   }
   return { floater, ride }
+}
+
+/** Something that moves, played back from Blender's own simulation: the place of every point, saved a few times a second. */
+async function moving(motion: NonNullable<Model['motion']>) {
+  const [data, picture] = await Promise.all([
+    fetch(motion.file).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(motion.file)))),
+    motion.picture ? new TextureLoader().loadAsync(motion.picture) : null,
+  ])
+  let at = 4 + new Uint32Array(data, 0, 1)[0]
+  const head: Head = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, at - 4)))
+  const { points, frames, fps, loop, bits, scale } = head
+  const n = points * 3
+  const corners = head.groups.reduce((sum, g) => sum + g.count, 0)
+  const index = new Uint16Array(data, at, corners)
+  at += 2 * (corners + (corners % 2))
+
+  const shape = new BufferGeometry()
+  const place = new BufferAttribute(new Float32Array(n), 3)
+  shape.setAttribute('position', place)
+  shape.setIndex(new BufferAttribute(index, 1))
+  if (head.uv) {
+    shape.setAttribute('uv', new BufferAttribute(new Uint16Array(data, at, points * 2), 2, true))
+    at += points * 4
+  }
+  const first = new Int16Array(data, at, n)
+  const track = bits === 16 ? new Int16Array(data, at, n * frames) : new Int8Array(data, at + n * 2, n * frames)
+  const size = 1 / (bits === 16 ? scale : head.delta!)
+
+  let from = 0
+  const skins = head.groups.map((g, i) => {
+    shape.addGroup(from, g.count, i)
+    from += g.count
+    const pictured = picture && g.material === motion.pictureOn
+    if (pictured) Object.assign(picture, { colorSpace: SRGBColorSpace, flipY: false, anisotropy: 4 })
+    return new MeshStandardMaterial({ color: pictured ? 0xffffff : new Color(...g.colour), map: pictured ? picture : null, roughness: g.rough })
+  })
+  const mesh = new Mesh(shape, skins)
+  mesh.castShadow = mesh.receiveShadow = true
+  mesh.frustumCulled = false
+
+  let ride: (() => void) | undefined
+  let time = 0
+  const frame = (f: number) => (loop ? (f + frames) % frames : Math.max(0, Math.min(frames - 1, f))) * n
+  const show = () => {
+    const f = loop ? (time * fps) % frames : Math.min(frames - 1, time * fps)
+    const whole = Math.floor(f)
+    const t = f - whole
+    const [a, b, c, d] = [frame(whole - 1), frame(whole), frame(whole + 1), frame(whole + 2)]
+    // A smooth curve through the saved frames, so a few a second still look fluid
+    const t2 = t * t
+    const t3 = t2 * t
+    const wa = (-t3 + 2 * t2 - t) / 2 * size
+    const wb = (3 * t3 - 5 * t2 + 2) / 2 * size
+    const wc = (-3 * t3 + 4 * t2 + t) / 2 * size
+    const wd = (t3 - t2) / 2 * size
+    const to = place.array
+    const whole16 = bits === 16
+    for (let i = 0; i < n; i++) to[i] = (whole16 ? 0 : first[i] / scale) + track[a + i] * wa + track[b + i] * wb + track[c + i] * wc + track[d + i] * wd
+    ride?.()
+    place.needsUpdate = true
+    shape.computeVertexNormals()
+  }
+  show()
+  return {
+    mesh,
+    /** Put something on the water. */
+    carry(object: Object3D, floats: Floats) {
+      const it = float(object, floats, place.array as Float32Array)
+      ride = it.ride
+      show()
+      return it.floater
+    },
+    step(seconds: number) {
+      if (!loop && time * fps >= frames - 1) return false
+      time += seconds
+      show()
+      return true
+    },
+    /** Jump to the start, or to the end for people who asked for less motion. */
+    restart: (end = false) => {
+      time = end && !loop ? frames / fps : 0
+      show()
+    },
+  }
 }
