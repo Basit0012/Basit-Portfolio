@@ -10,7 +10,7 @@ import { stories } from '../work'
 const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 const demos: Record<string, () => React.ReactNode> = { 'the-endless-hallway': HallwayDemo, 'magma-ridge': MagmaDemo, 'relic-dash': IslandDemo }
 
-/** One project or game, told in full. */
+/** The case study of one project or game. */
 export function Work({ of: w, github }: { of: Project | Game; github: Github }) {
   const watch = useWatch()
   const game = 'video' in w || !('chart' in w) ? (w as Game) : undefined
