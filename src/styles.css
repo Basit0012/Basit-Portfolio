@@ -356,7 +356,6 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .island-cta:active { scale: 0.97; }
 .island-menu { display: none; }
 
-.photo img { width: 100%; height: auto; transform-origin: 50% 90%; transform: perspective(700px) translate(calc(var(--x) * 15px), calc(var(--y) * 8px + 8px)) rotate(calc(var(--x) * 5deg)) rotateY(calc(var(--x) * 13deg)) rotateX(calc(var(--y) * -8deg)) scale(1.04); animation: rise 0.9s cubic-bezier(.2, 1.15, .35, 1) 0.35s backwards; }
 @keyframes rise { from { translate: 0 100%; } }
 .circled { position: relative; display: inline-block; margin-inline: 9px; white-space: nowrap; }
 .circled svg { position: absolute; inset: -6px -13px; width: calc(100% + 26px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
