@@ -334,6 +334,10 @@ export const extra: Project[] = [
   },
 ]
 
+/** Everything with a page under /projects. */
+export const cases = [...projects, ...extra]
+
+
 export const more: Small[] = [
   {
     name: 'Alumni Platform',
