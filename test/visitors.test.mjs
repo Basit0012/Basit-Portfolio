@@ -26,3 +26,7 @@ test('an empty visit is turned away', () => {
   assert.equal(readVisit(null), null)
   assert.equal(readVisit({}), null)
 })
+
+test('an id that is not text is turned away', () => {
+  for (const id of [7, true, [one], { id: one }]) assert.equal(readVisit({ id }), null)
+})
