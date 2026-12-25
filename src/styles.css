@@ -206,6 +206,9 @@ h1:focus { outline: none; }
 .tile-number b { flex: none; margin-bottom: -0.08em; font: 400 clamp(56px, 5.6vw, 80px)/1 var(--display); }
 .tile .watch { background: var(--on); color: var(--off); }
 .tile .watch:hover { background: color-mix(in srgb, var(--on) 84%, var(--off)); }
+@media (min-width: 861px) {
+  .tile.is-wide { grid-column: 1 / -1; }
+}
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
