@@ -609,7 +609,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .layers { display: flex; flex-wrap: wrap; gap: 8px; }
 .layers button { min-height: 44px; padding: 0 16px; border: 1.5px dashed #55697b; border-radius: 10px; background: none; color: #c3cfd9; font-size: 15px; font-weight: 550; transition: background-color 0.2s, color 0.2s; }
 .layers button[aria-pressed='true'] { border: 1.5px solid var(--green); background: var(--green); color: #10231b; }
-.layers .layers-new { border: 1.5px solid #fff; background: #fff; color: #17171a; }
+.layers .layers-new { border: 1.5px solid #fff; background: #fff; color: var(--black); }
 .layers .layers-new:hover { background: #dfe6ec; }
 .tree { display: grid; gap: 6px; width: 264px; margin: 0; padding: 0; list-style: none; }
 .tree li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 14px; border: 1.5px solid #3b4d5e; border-radius: 9px; color: #c3cfd9; font-size: 15px; line-height: 1.5; transition: background-color 0.15s, color 0.15s; }
