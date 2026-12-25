@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
+import { jumpTo, travelTo } from './hooks'
 
 /**
  * Moves between the site's pages without loading them again. Every page is also a real HTML file (scripts/prerender.mjs),
@@ -20,3 +22,16 @@ export const usePath = () =>
     () => current,
     () => current,
   )
+
+type Way = 'open' | 'go' | 'back'
+
+function show(path: string, way: Way, y: number, hash = '', card?: HTMLElement) {
+  const root = document.documentElement
+  const draw = () => {
+    current = path
+    flushSync(() => listeners.forEach((changed) => changed()))
+    const target = hash && document.getElementById(hash)
+    jumpTo(target ? target.getBoundingClientRect().top + scrollY - 24 : y)
+  }
+    draw()
+}
