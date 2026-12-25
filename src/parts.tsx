@@ -47,8 +47,10 @@ export const Band = ({ title, count, colour, on, children }: { title: string; co
   <header className={`band field is-${colour}`}>
     <div className="wrap">
       <Big on={on}>{title}</Big>
+      <div className="band-foot">
+        <p>{children}</p>
+        {count && <p className="band-count"><b>{count[0]}</b>{count[1]}</p>}
       </div>
-      <p>{children}</p>
     </div>
   </header>
 )
