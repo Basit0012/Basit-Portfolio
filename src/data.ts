@@ -370,7 +370,7 @@ export const more: Small[] = [
     kind: 'Practice',
     what: 'My LeetCode solutions, sorted by topic.',
     made: 'C++, JavaScript',
-    colour: 'violet',
+    colour: 'yellow',
     chart: {
       height: 44,
       says: 'A LeetCode problem gets a solution in C++ or JavaScript, and is filed under its topic.',
