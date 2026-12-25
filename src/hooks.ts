@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Lenis from 'lenis'
 import { noGraphicsCard, wantsLess } from './screen'
 
@@ -46,4 +46,33 @@ export function useCurrentSection(ids: string[]) {
     }
   }, [ids])
   return current
+}
+
+/** Switches between light and dark. The new theme spreads out from the button. The page's first script picks the starting one. */
+export function useTheme() {
+  return useCallback((from: HTMLElement) => {
+    const root = document.documentElement
+    const apply = () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
+      root.dataset.theme = next
+      try {
+        localStorage.setItem('theme', next)
+      } catch {
+        // Private browsing: the choice lasts for this visit only.
+      }
+    }
+    if (!document.startViewTransition || wantsLess()) return apply()
+    const box = from.getBoundingClientRect()
+    const x = box.left + box.width / 2
+    const y = box.top + box.height / 2
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    document.startViewTransition(apply).ready.then(
+      () =>
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+          { duration: 450, easing: 'cubic-bezier(.3, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' },
+        ),
+      () => {},
+    )
+  }, [])
 }

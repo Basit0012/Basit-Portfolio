@@ -53,6 +53,8 @@ main, footer { width: min(100% - 40px, 680px); margin-inline: auto; }
 .links a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; color: var(--soft); font-size: 15px; text-decoration: none; }
 .links a:hover { color: var(--ink); }
 
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .flow-dot, .flow-ring { display: none; }
