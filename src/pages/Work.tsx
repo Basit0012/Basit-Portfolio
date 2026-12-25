@@ -82,6 +82,10 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
           <h2>What’s missing</h2>
           <ul className="missing">{missing.map((m) => <li key={m}>{m}</li>)}</ul>
         </section>
+        <section className="split">
+          <h2>Built with</h2>
+          <TechList of={w.tech} />
+        </section>
       </div>
     </article>
   )
