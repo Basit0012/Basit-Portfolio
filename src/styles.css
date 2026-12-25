@@ -338,7 +338,7 @@ section.github { padding-top: 96px; }
 
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 18px; background: var(--card); overflow: hidden; }
-.shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--shade); border-bottom: 1px solid var(--line); }
+.shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--shade); }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s; }
 .clip.is-playing { opacity: 1; }
