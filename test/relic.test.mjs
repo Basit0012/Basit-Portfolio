@@ -195,3 +195,10 @@ test('nobody can walk through the pond', () => {
   }
   assert.ok(who.x > pond.x + 10, 'and they still get to the other side')
 })
+
+test('nobody gets stuck behind a tree', () => {
+  const [tree] = trees
+  const who = { x: tree.x - 6, z: tree.z, facing: 0 }
+  for (let i = 0; i < 400; i++) step(who, { x: tree.x + 5, z: tree.z }, 0.1)
+  assert.ok(apart(who, { x: tree.x + 5, z: tree.z }) < 0.5)
+})
