@@ -43,3 +43,16 @@ function show(path: string, way: Way, y: number, hash = '', card?: HTMLElement) 
     draw()
     return arrive()
 }
+
+export function navigate(to: string, card?: HTMLElement) {
+  const url = new URL(to, location.href)
+  const path = tidy(url.pathname)
+  const hash = url.hash.slice(1)
+  if (path === current) {
+    if (!hash) travelTo(0)
+    return
+  }
+  keepPlace()
+  history.pushState({ y: 0 }, '', url)
+  show(path, card ? 'open' : 'go', 0, hash, card)
+}
