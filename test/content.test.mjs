@@ -116,3 +116,7 @@ test('the film’s YouTube id looks like one', () => {
 test('every game has its cover', () => {
   for (const g of games) there(g.image)
 })
+
+test('every game’s clip and gameplay video are there', () => {
+  for (const g of games) for (const path of [g.clip, g.video]) if (path) there(path)
+})
