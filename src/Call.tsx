@@ -27,4 +27,6 @@ export default function Call({ onClose }: { onClose: () => void }) {
   const title = useId()
   const [kind, setKind] = useState<Kind | null>(null)
   const [free, setFree] = useState<Free | null>(null)
+  const [day, setDay] = useState('')
+  const [time, setTime] = useState('')
 }
