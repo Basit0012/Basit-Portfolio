@@ -301,6 +301,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .canvas-pick img { display: block; width: 100%; height: auto; }
 .canvas-frame { position: absolute; inset: 0; outline: 1.5px solid var(--blue); }
 .canvas-frame i { position: absolute; width: 9px; height: 9px; border: 1.5px solid var(--blue); background: #fff; translate: -50% -50%; }
+.canvas-frame i:nth-of-type(1) { top: 0; left: 0; }
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
 .prose > * + * { margin-top: 16px; }
