@@ -768,6 +768,7 @@ h2 + p + .call-zone { margin-top: auto; }
 .call-do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 .call-done { display: grid; align-content: center; justify-items: start; gap: 14px; min-height: 520px; font-size: 18px; }
 .call-done h3 { margin: 0; font: 400 clamp(44px, 6vw, 68px)/1.08 var(--display); letter-spacing: 0; text-transform: uppercase; }
+.call-when { font-size: 22px; font-weight: 600; line-height: 1.4; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
 .player::backdrop { background: rgb(0 0 0 / 0.75); }
