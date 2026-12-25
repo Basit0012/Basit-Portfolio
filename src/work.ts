@@ -212,6 +212,7 @@ export const stories: Record<string, Story> = {
     role: 'University project, with AI coding help',
     numbers: [
       ['8 m', 'and the guardian starts chasing you'],
+      ['3', 'relics to find'],
     ],
     hard: {
       title: 'Finding a way across an island that didn’t exist a second ago',
