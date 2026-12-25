@@ -304,6 +304,8 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .canvas-frame i:nth-of-type(1) { top: 0; left: 0; } .canvas-frame i:nth-of-type(2) { top: 0; left: 100%; } .canvas-frame i:nth-of-type(3) { top: 100%; left: 0; } .canvas-frame i:nth-of-type(4) { top: 100%; left: 100%; }
 .canvas-size { position: absolute; top: calc(100% + 9px); left: 50%; padding: 2px 7px; border-radius: 4px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; translate: -50%; counter-reset: wide var(--drawn-wide) high var(--drawn-high); }
 .canvas-size::before { content: counter(wide) ' × ' counter(high); }
+/* A box as big as the picture whose top left is the tip of the arrow, so 100% is one whole picture */
+.canvas-cursor { position: absolute; top: 100%; left: 100%; }
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
 .prose > * + * { margin-top: 16px; }
