@@ -38,3 +38,11 @@ test('the rules come before any script', () => {
 test('the page may only talk to this site and cal.com', () => {
   for (const p of pages) assert.deepEqual(rules(p)['connect-src'].filter((s) => s.startsWith('http')), ['https://api.cal.com'], p.path)
 })
+
+test('only YouTube’s player without cookies may be shown inside the page', () => {
+  for (const p of pages) assert.deepEqual(rules(p)['frame-src'], ['https://www.youtube-nocookie.com'], p.path)
+})
+
+test('no page has a handler written into its HTML, which the rules would block', () => {
+  for (const { text, path } of pages) assert.doesNotMatch(text, /<[^>]+\son(click|load|error|submit)=/i, path)
+})
