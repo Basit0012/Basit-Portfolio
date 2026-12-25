@@ -35,6 +35,7 @@ export type Project = {
 export type Game = {
   slug: string
   name: string
+  colour: Colour
   what: string
   image?: string
   alt?: string
@@ -176,6 +177,7 @@ export const games: Game[] = [
   {
     slug: 'the-endless-hallway',
     name: 'The Endless Hallway',
+    colour: 'violet',
     what: 'You walk the same hotel corridor eight times. If something changed, turn back. If not, keep going.',
     image: '/media/hall-exterior.webp',
     alt: 'Rainy night outside a building with a lit sign reading Marrow Point Residences',
@@ -190,6 +192,7 @@ export const games: Game[] = [
   {
     slug: 'magma-ridge',
     name: 'Magma Ridge',
+    colour: 'orange',
     what: 'Off-road driving through a volcanic valley, with seven gates and lava that eats away at your 4x4.',
     image: '/media/magma-lava.webp',
     alt: 'A narrow valley with a pool of lava across the path',
@@ -204,6 +207,7 @@ export const games: Game[] = [
   {
     slug: 'hollow-loop',
     name: 'Hollow Loop',
+    colour: 'yellow',
     what: 'A short horror story told in Hinglish. A taxi drops you at a village that is on no map.',
     image: '/media/hollow-taxi.webp',
     alt: 'A yellow taxi stopped at a tall wooden village gate at night, its headlights lighting the gate and the pines around it',
@@ -215,6 +219,7 @@ export const games: Game[] = [
   {
     slug: 'relic-dash',
     name: 'Relic Dash',
+    colour: 'blue',
     what: 'Collect three relics on an island before its guardian catches you.',
     image: '/media/relic-chase.webp',
     alt: 'The player running for a glowing blue relic at night, with the eyepatched guardian close behind',
