@@ -5,6 +5,7 @@ A short home page, and a page of its own for each section, project and game. Bui
     npm install
     npm run dev      # opens on http://localhost:5199
     npm run build    # the finished site goes in dist/
+    npm test         # checks the content, pages, rules and services
 
 ## How it is organised
 
@@ -21,6 +22,7 @@ A short home page, and a page of its own for each section, project and game. Bui
 | `.github/` | Building and publishing the site on GitHub Pages |
 | `scripts/` | What runs before and after a build |
 | `cv/` | The facts and designs of my CVs |
+| `test/` | The automatic tests |
 | `public/` | Pictures, clips, 3D files, certificates and CVs, served as they are |
 
 ## Where things are
@@ -62,6 +64,24 @@ The controller on the Games page is mine too, and it copies a real one that is p
 ## What updates by itself
 
 `api/github.mjs` asks GitHub for the contribution graph, the "Updated" dates and new public repos. A new repo joins the project list once it has a description and a main language. Texts, pictures and diagrams are changed by hand in `src/content/data.ts` and `src/content/work.ts`.
+
+## Tests
+
+`npm test` needs nothing but Node and takes a few seconds. It never talks to GitHub, cal.com or a database: those are played by stand-ins.
+
+| File in `test/` | What it checks |
+| --- | --- |
+| `content.test.mjs` | Every picture, clip, 3D file, CV and link is there, and nothing private is |
+| `pages.test.mjs` | Titles, headings, names of buttons and links on every page, as search engines and screen readers get them |
+| `flow.test.mjs` | The project diagrams: every arrow joins two boxes, and the dot can walk through them |
+| `relic.test.mjs`, `demos.test.mjs` | The game rules moved from C#, and the two flat demos |
+| `calls.test.mjs` | Book a call, against a pretend cal.com |
+| `visitors.test.mjs`, `github.test.mjs` | The two online services: what they accept, and what happens when the other side is down |
+| `colours.test.mjs` | Words are easy to read on every colour (WCAG AA) |
+| `cv.test.mjs` | The facts behind the CVs |
+| `built/site.test.mjs` | The finished site in `dist/`, after `npm run build`: `npm run test:build` |
+
+GitHub runs all of them after every push (`.github/workflows/check.yml`), and the publishing workflow stops if one fails.
 
 ## Putting it online
 
