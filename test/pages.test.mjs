@@ -100,3 +100,9 @@ test('every button has a name', () => {
     for (const [whole, inside] of text.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)) assert.ok(plain(inside) || of(whole, 'aria-label'), `${path}: ${whole.slice(0, 160)}`)
   })
 })
+
+test('every link has a name', () => {
+  each((text, path) => {
+    for (const [whole, inside] of text.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) assert.ok(plain(inside) || of(whole, 'aria-label') || /alt="[^"]+"/.test(inside), `${path}: ${whole.slice(0, 160)}`)
+  })
+})
