@@ -47,8 +47,6 @@ export type Game = {
   alt?: string
   /** A short silent clip that plays over the picture. */
   clip?: string
-  /** Another moment of the game, for the top of the page. */
-  reel?: { image: string; clip: string }
   /** What is technically interesting about it. */
   how: string
   fact?: [value: string, meaning: string]
@@ -190,7 +188,6 @@ export const games: Game[] = [
     tech: ['Unity 6', 'C#'],
     clip: '/media/hall-clip.mp4',
     video: '/media/endless-hallway.mp4',
-    reel: { image: '/media/hall-reel.webp', clip: '/media/hall-reel.mp4' },
     how: 'The Observer has six states and really checks if you can see it. A director tracks how tense the game feels, and picks the next scare to fit.',
     fact: ['147', 'automated tests'],
     code: 'https://github.com/Basit0012/Game/tree/feat/production-vertical-slice',
@@ -205,7 +202,6 @@ export const games: Game[] = [
     tech: ['Unity 6', 'C#'],
     clip: '/media/magma-clip.mp4',
     video: '/media/magma-ridge.mp4',
-    reel: { image: '/media/magma-reel.webp', clip: '/media/magma-reel.mp4' },
     how: 'All four wheels drive, each on its own spring and damper. The lava, the gates and the screen talk through events, so no part needs to know the others.',
     fact: ['4', 'driven wheels, each with its own suspension'],
     code: repo('Magma-Ridge-Off-Road-Simulator'),
