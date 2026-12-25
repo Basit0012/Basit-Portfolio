@@ -275,6 +275,7 @@ export const stories: Record<string, Story> = {
     problem: ['Three relics on an island, and a guardian who walks it all night. The closer it gets, the redder your screen.'],
     built: [
       ['The guardian', 'A behaviour tree with three plans: catch you within 1.4 m, chase you within 8 m, or go on patrol.'],
+      ['The island', 'Land made from Perlin noise when the game starts.'],
     ],
     hard: {
       title: 'Finding a way across an island that didn’t exist a second ago',
