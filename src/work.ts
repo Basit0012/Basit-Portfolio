@@ -104,6 +104,7 @@ export const stories: Record<string, Story> = {
     numbers: [
       ['6–8 s', 'to a verdict, down from 12–15 s one step at a time'],
       ['4', 'AI steps: research, for, against, judge'],
+      ['2', 'extra tries when an answer comes back in the wrong shape'],
     ],
     hard: {
       title: 'Keeping the two sides from swaying each other',
