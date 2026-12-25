@@ -4,6 +4,7 @@ import { games, more, projects, repo, type Colour, type Game } from './data'
 import { BEAT, Flow, turns, type FlowChart } from './Flow'
 import { PlayIcon, SoundOffIcon, SoundOnIcon } from './icons'
 import type { Repo } from './live'
+import { navigate } from './route'
 import { useBrowserLayout } from './screen'
 import { hushTune, playTune, useSoundSwitch } from './sound'
 
@@ -15,7 +16,7 @@ const entries: Entry[] = [
   ...more,
 ]
 
-/** Everything I have made, one line each. Point at a line, or tap it, and it plays. */
+/** Everything I have made, one line each. Point at a line, or tap it, and it plays. Click it to open its page. */
 export function ProjectList({ fresh, onWatch }: { fresh: Repo[]; onWatch: (g: Game) => void }) {
   const all: Entry[] = [
     ...fresh.map((r) => ({ name: r.name.replace(/[-_]+/g, ' '), kind: 'New', what: r.about, made: r.language, colour: 'blue' as const, code: repo(r.name) })),
@@ -65,6 +66,7 @@ export function ProjectList({ fresh, onWatch }: { fresh: Repo[]; onWatch: (g: Ga
                 onFocus={(f) => !on && !stacked() && f.currentTarget.matches(':focus-visible') && show(e, i, false)}
                 onClick={(c) => {
                   const fold = stacked()
+                  if (on && !fold && e.page) return navigate(e.page)
                   if (fold) held.current = { row: c.currentTarget, top: c.currentTarget.getBoundingClientRect().top }
                   show(fold && on ? null : e, i, false)
                 }}
