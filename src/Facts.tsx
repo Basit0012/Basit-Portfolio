@@ -58,6 +58,9 @@ export function Visitors() {
       <dd>
         <div className={`talk${open ? ' is-open' : ''}`} {...around}>
           <button {...button} className="open" aria-controls="visitors"><span>You’re #{say(t.you)} · {say(t.here)} here now</span></button>
+          <div className="talk-card visit-card" id="visitors" role="group" aria-label="Visitors">
+            <p>{t.here === 1 ? 'Just you right now. Private viewing.' : `${say(t.here)} people here right now`}</p>
+          </div>
         </div>
       </dd>
     </div>
