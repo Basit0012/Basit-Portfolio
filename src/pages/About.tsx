@@ -7,6 +7,10 @@ import { Skills } from '../Skills'
 
 const things = { 3: <Prop name="3d/table" size={[1040, 541]} tall={0.52} x={-0.08} y={-0.05} deep={1.4} /> }
 
+/** My picture on a design canvas. My cursor arrives, clicks, says my name, and drags the picture out, each time it comes on screen. */
+function Canvas() {
+}
+
 export const About = ({ github }: { github: Github }) => (
   <>
     <Band title="About" on={things} colour="blue">
