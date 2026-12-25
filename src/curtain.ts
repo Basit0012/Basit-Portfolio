@@ -21,3 +21,5 @@ export function warmCurtain() {
   for (const path in sheets) new Image().src = picture(path)
 }
 
+const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
+const ease = 'cubic-bezier(.7, 0, .2, 1)'
