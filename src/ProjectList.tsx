@@ -1,6 +1,8 @@
 import { useCallback, useId, useRef, useState, type CSSProperties } from 'react'
+import { Clip } from './Clip'
 import { games, more, projects, repo, type Colour, type Game } from './data'
-import { type FlowChart } from './Flow'
+import { Flow, type FlowChart } from './Flow'
+import { PlayIcon } from './icons'
 import type { Repo } from './live'
 import { useBrowserLayout } from './screen'
 import { hushTune } from './sound'
@@ -63,10 +65,46 @@ export function ProjectList({ fresh, onWatch }: { fresh: Repo[]; onWatch: (g: Ga
               >
                 <span className="list-no" aria-hidden="true">{i + 1}</span><b>{e.name}</b><span>{e.kind}</span><span>{e.made}</span>
               </button>
+              {on && <Preview id={id} entry={e} onWatch={onWatch} />}
             </li>
           )
         })}
       </ol>
     </section>
+  )
+}
+
+function Preview({ id, entry: e, onWatch }: { id: string; entry: Entry; onWatch: (g: Game) => void }) {
+  const box = useRef<HTMLDivElement>(null)
+  // Beside the list: level with its line, but never past the end of the list
+  useBrowserLayout(() => {
+    const el = box.current!
+    const list = el.closest('ol')!
+    const place = () => el.style.setProperty('--top', `${Math.max(0, Math.min(el.parentElement!.offsetTop - 24, list.offsetHeight - el.offsetHeight))}px`)
+    place()
+    const watch = new ResizeObserver(place)
+    watch.observe(el)
+    watch.observe(list) // the lines move when the window or a font changes
+    return () => watch.disconnect()
+  }, [])
+  const g = e.game
+  return (
+    <div ref={box} id={id} className={`preview${g ? ' is-game' : ''}`}>
+      {g && (
+        <div className="shot">
+          {g.image && <img src={g.image} alt={g.alt} width="1200" height="750" />}
+          {g.clip && <Clip src={g.clip} />}
+        </div>
+      )}
+      <div className="preview-body">
+        {e.chart && <Flow chart={e.chart} />}
+        <p>{e.what}</p>
+        <p className="card-links">
+          {g?.video && <button type="button" onClick={() => onWatch(g)}><PlayIcon /> Watch</button>}
+          {e.live && <a href={e.live} target="_blank" rel="noreferrer" aria-label={`${e.name} website`}>Website</a>}
+          {e.code && <a href={e.code} target="_blank" rel="noreferrer" aria-label={`${e.name} code`}>Code</a>}
+        </p>
+      </div>
+    </div>
   )
 }

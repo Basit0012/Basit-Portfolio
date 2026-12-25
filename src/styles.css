@@ -262,6 +262,20 @@ section .list-head h2 { margin: 0; }
 .list li > button .list-no { font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 550; }
 .list .is-open .list-no { color: var(--ink); }
 .list .is-open > button { padding-left: 20px; background-color: var(--card); background-size: 5px 100%; }
+.preview { --on: #17171a; position: absolute; top: var(--top, 0); right: 0; width: 416px; border-radius: 18px; background: var(--tint); color: var(--on); overflow: hidden; animation: open 0.35s var(--out); }
+@keyframes open { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+.preview-body { padding: 24px; }
+.preview .flow { margin: 0 auto 20px; }
+.preview .flow-step { animation: step 0.45s cubic-bezier(.2, 1.3, .4, 1) calc(var(--at) * 0.09s) backwards; }
+@keyframes step { from { scale: 0.7; opacity: 0; } }
+.preview p { font-size: 15px; line-height: 1.5; }
+.preview .shot { border: 0; }
+.preview .shot img { animation: drift 9s ease-out; }
+@keyframes drift { from { scale: 1.14; } }
+.preview .card-links { margin-top: 12px; color: inherit; font-weight: 600; }
+.preview .card-links button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.preview :focus-visible { outline-color: var(--on); }
+
 .stage-picks { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; width: fit-content; max-width: calc(100% - 24px); margin: 0 auto 20px; padding: 4px; border-radius: 26px; background: #17171a; }
 .stage-picks button { position: relative; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: none; color: #c9c9d0; font-size: 15px; font-weight: 500; transition: color 0.2s; }
 .stage-picks button:hover { color: #fff; }
