@@ -6,7 +6,7 @@ import { travelTo } from './hooks'
  * The movement is plain CSS tied to the scroll position, so no script runs while it moves. On phones it is a row to swipe,
  * and with less motion it is a normal grid.
  */
-export function Ride({ title, count, children }: { title: string; count: number; children: ReactNode }) {
+export function Ride({ title, count, row, link, children }: { title: string; count: number; row: string; link: ReactNode; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLUListElement>(null)
 
@@ -45,9 +45,9 @@ export function Ride({ title, count, children }: { title: string; count: number;
       <div className="ride-hold">
         <div className="ride-head">
           <h2>{title}</h2>
-          <a href="#all-projects">See the full list</a>
+          {link}
         </div>
-        <ul className="project-cards" ref={track} onFocus={follow}>{children}</ul>
+        <ul className={`ride-row ${row}`} ref={track} onFocus={follow}>{children}</ul>
         <div className="ride-line" aria-hidden="true"><i /></div>
       </div>
     </div>

@@ -392,7 +392,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .ride-line { display: none; }
 /* Phones: a row to swipe, with the next card peeking in */
 @media (max-width: 700px) {
-  .ride .project-cards { width: 100vw; margin-left: calc(50% - 50vw); display: flex; gap: 12px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .ride .ride-row { width: 100vw; margin-left: calc(50% - 50vw); display: flex; gap: 12px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
   .ride .project { flex: 0 0 min(100vw - 64px, 400px); scroll-snap-align: start; }
 }
 /* Bigger screens: the page holds still while the cards slide past. One pixel down is one pixel sideways. */
@@ -404,7 +404,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
   }
   .ride-hold { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; padding: clamp(84px, 12svh, 128px) 0 24px; overflow: clip; }
   .ride-head { flex: none; width: var(--wide); margin: 0 0 clamp(14px, 2.6svh, 24px) var(--edge-gap); }
-  .ride .project-cards { flex: 0 1 720px; min-height: 0; display: flex; gap: 16px; width: max-content; margin: 0; padding: 0 var(--edge-gap); translate: calc(var(--go) * var(--done, 0) * -1) 0; will-change: translate; }
+  .ride .ride-row { flex: 0 1 720px; min-height: 0; display: flex; gap: 16px; width: max-content; margin: 0; padding: 0 var(--edge-gap); translate: calc(var(--go) * var(--done, 0) * -1) 0; will-change: translate; }
   .ride .project { flex: none; width: var(--card); min-height: 0; transition: none; }
   .ride .project:hover { translate: none; }
   .ride .project > * { flex: none; }
@@ -412,7 +412,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
   .ride-line { display: block; flex: none; width: var(--wide); height: 3px; margin: clamp(12px, 2.4svh, 22px) 0 0 var(--edge-gap); border-radius: 2px; background: var(--line); overflow: hidden; }
   .ride-line i { display: block; height: 100%; border-radius: 2px; background: var(--ink); transform-origin: 0 50%; scale: calc(.12 + .88 * var(--done, 0)) 1; }
   @supports (animation-timeline: view()) {
-    .ride .project-cards { animation: ride linear both; animation-timeline: --ride; animation-range: contain 0% contain 100%; }
+    .ride .ride-row { animation: ride linear both; animation-timeline: --ride; animation-range: contain 0% contain 100%; }
     .ride-line i { animation: ride-line linear both; animation-timeline: --ride; animation-range: contain 0% contain 100%; }
   }
 }

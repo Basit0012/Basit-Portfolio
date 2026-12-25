@@ -36,7 +36,7 @@ export function Projects({ github }: { github: Github }) {
         Nine come with a case study: the problem, what I built, the part that was hard, and what’s still missing.
       </Band>
       <div className="wrap">
-        <Ride title="The main four" count={projects.length}>
+        <Ride title="The main four" count={projects.length} row="project-cards" link={<a href="#all-projects">See the full list</a>}>
           {projects.map((p) => <Card key={p.slug} project={p} />)}
         </Ride>
         <ProjectList fresh={fresh} onWatch={useWatch()} />
