@@ -13,6 +13,7 @@ const ways = [
   { name: 'LinkedIn', icon: <LinkedinIcon />, href: links.linkedin, shown: short(links.linkedin) },
   { name: 'X', icon: <XIcon />, href: links.x, shown: short(links.x) },
   { name: 'YouTube', icon: <YoutubeIcon />, href: links.youtube, shown: short(links.youtube) },
+  ...(links.resume ? [{ name: 'Résumé', icon: <FileIcon />, href: links.resume, shown: 'PDF' }] : []),
 ]
 
 /** "Open to internships". Point at it, tap it or press Enter, and a card with every way to reach me opens above it. */
