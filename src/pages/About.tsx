@@ -1,3 +1,5 @@
+import { Contributions, Count } from '../Contributions'
+import { certificates, links } from '../data'
 import type { Github } from '../live'
 import { Band, Contacts, Out } from '../parts'
 
@@ -15,6 +17,10 @@ export const About = ({ github }: { github: Github }) => (
           <p>I’ve solved more than 195 problems on LeetCode and GeeksforGeeks, mostly in C++. I’m looking for an internship.</p>
           <Contacts />
         </div>
+      </section>
+      <section className="github">
+        <h2><Out href={links.github}><Count to={github.total} /> contributions</Out> on GitHub in the last year</h2>
+        <Contributions days={github.days} total={github.total} />
       </section>
     </div>
   </>
