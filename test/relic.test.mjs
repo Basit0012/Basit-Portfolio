@@ -27,3 +27,7 @@ test('the noise gives the same answer for the same place', () => {
 test('the noise repeats every 256 steps, as Unity’s does', () => {
   assert.ok(Math.abs(perlin(3.25, 9.5) - perlin(259.25, 265.5)) < 1e-9)
 })
+
+test('the noise is flat on whole numbers, so grid lines never show', () => {
+  for (const [x, y] of [[0, 0], [5, 9], [120, 44]]) assert.equal(perlin(x, y), 0.69 / 1.483)
+})
