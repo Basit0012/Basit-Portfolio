@@ -118,7 +118,9 @@ export const stories: Record<string, Story> = {
       ['Answers checked before use', 'Every AI answer has to match a Zod schema. If it doesn’t, the agent is told what was wrong and tries again.'],
       ['A failed search isn’t the end', 'If the web search breaks or runs out of quota, the run carries on with what it has.'],
     ],
-    shots: [],
+    shots: [
+      shot('agent-home', 'The agent’s page, with a box for a company name and its five steps below', 'Type a company name to start'),
+    ],
     missing: [],
   },
 }
