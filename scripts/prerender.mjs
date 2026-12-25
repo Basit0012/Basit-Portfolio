@@ -49,6 +49,7 @@ function write(page, file) {
 }
 
 const sizes = pages.map((page) => write(page, page.path === '/' ? 'dist/index.html' : `dist${page.path}.html`))
+write(missing, 'dist/404.html')
 
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}`)
 if (site) {
