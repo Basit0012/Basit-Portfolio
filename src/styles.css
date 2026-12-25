@@ -4,6 +4,10 @@
   --display: 'Anton', Impact, sans-serif; --out: cubic-bezier(.2, .8, .2, 1);
   color-scheme: light;
 }
+:root[data-theme='dark'] {
+  --bg: #121214; --card: #1a1a1d; --ink: #f2f2f4; --soft: #a5a6b0; --line: #2c2c31; --shade: #232327; --avatar: #e9b949; --pen: #ff4d4d; --focus: #f0a050;
+  color-scheme: dark;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul, dl, dd { margin: 0; }
