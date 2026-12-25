@@ -32,7 +32,9 @@ export const Home = ({ github }: { github: Github }) => (
               <Talk />
             </div>
           </div>
-          <Contacts />
+          <Facts>
+            <Fact name="Now">Final year of B.Tech in CSE</Fact>
+          </Facts>
         </div>
       </div>
     </header>
