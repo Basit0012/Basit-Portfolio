@@ -22,7 +22,7 @@ A short home page, and a page of its own for each section, project and game. Bui
 - Book a call: write my cal.com name in `links.call` in `src/data.ts`. Until then the buttons stay hidden online, and `npm run dev` shows a practice calendar that sends nothing. The code is in `src/calls.ts` and `src/Call.tsx`
 - The tab icon frames: `src/favicon/`
 - "Try it here", the game systems running in the browser: `src/Inside.tsx` and `src/demos/`. `relic.ts` holds the rules moved from the C# code
-- To add a résumé, put the PDF in `public/` and set `links.resume` in `src/data.ts`
+- My CVs: every fact is written once in `cv/facts.mjs`, and each CV picks from it. `node cv/build.mjs` makes the PDFs in `public/cv/` with Chrome or Edge, and refuses if one runs over a page. `src/data.ts` lists the ones to download
 
 ## What updates by itself
 
