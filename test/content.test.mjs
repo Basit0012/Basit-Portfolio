@@ -95,3 +95,7 @@ test('no scene is on the wall twice', () => {
   once(scenes.map((s) => s.file))
   once(scenes.map((s) => s.name))
 })
+
+test('every scene says what it shows', () => {
+  for (const s of scenes) assert.ok(s.alt.length > 15 && s.how, s.file)
+})
