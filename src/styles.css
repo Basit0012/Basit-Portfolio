@@ -894,7 +894,7 @@ h2 + p + .call-zone { margin-top: auto; }
   .list li > button { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 10px 0; }
   .list li > button span:last-child { display: none; }
   .preview-body { padding: 20px 16px; }
-  .film-name { position: static; display: block; padding: 16px; background: #17171a; }
+  .film-name { position: static; display: block; padding: 16px; background: var(--black); }
   .film-name b { font-size: 28px; }
   .film-wide { aspect-ratio: 1.25; }
   .film-play { top: 24%; width: 60px; height: 60px; }
