@@ -26,6 +26,10 @@ const things = {
   2: <Prop name="props/black-pawn" size={[277, 600]} tall={0.46} x={0.27} late={0.15} deep={1.5} />,
   4: <Prop name="props/black-king" size={[167, 700]} tall={0.68} x={0.26} late={0.25} deep={2} />,
 }
+const shapes = ['wide', 'half', 'wide is-flipped', 'half'] as const
+
+/** The Endless Hallway across the page, two side by side, then Hollow Loop across it. */
+const order = [games[0], games[1], games[3], games[2]]
 
 export const Games = () => (
   <>
