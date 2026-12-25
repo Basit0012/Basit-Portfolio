@@ -25,6 +25,7 @@ export function Big({ children, on = {}, turn }: { children: string; on?: Record
           {i === turn && <span className="big-turn" />}
           <span className="big-letter">
             <span className="big-cut" aria-hidden="true"><i style={{ '--i': i } as CSSProperties}>{letter}</i></span>
+            {on[i]}
           </span>
         </Fragment>
       ))}
