@@ -376,7 +376,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .shots figure { margin: 0; }
 .shots img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
 .shots figcaption { margin-top: 12px; color: var(--soft); font-size: 16px; }
-.next { display: block; margin-top: clamp(80px, 11vw, 144px); padding: clamp(40px, 6vw, 88px) 0; background: var(--own); color: #17171a; text-decoration: none; overflow: clip; }
+.next { display: block; margin-top: clamp(80px, 11vw, 144px); padding: clamp(40px, 6vw, 88px) 0; background: var(--own); color: var(--on); text-decoration: none; overflow: clip; }
 .next .wrap { display: block; font-size: 18px; font-weight: 600; }
 .next b { display: block; margin-top: 6px; font: 400 clamp(48px, 9.4vw, 148px)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; transition: translate 0.5s var(--out); }
 .next:hover b { translate: 24px 0; }
