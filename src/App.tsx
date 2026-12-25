@@ -9,6 +9,7 @@ import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, PlayIcon, TechList, XIcon
 import { Inside } from './Inside'
 import { Island } from './Island'
 import { Photo } from './Photo'
+import { ProjectList } from './ProjectList'
 import { Reel } from './Reel'
 import { Ride } from './Ride'
 
@@ -145,6 +146,8 @@ export function App() {
             {projects.map((p) => <ProjectCard key={p.name} project={p} updated={github.repos.find((r) => r.name === repoName(p.code))?.pushed} />)}
           </Ride>
         </section>
+
+        <ProjectList fresh={fresh} onWatch={setWatching} />
 
         <section className="github">
           <h2><Out href={links.github}><Count to={github.total} /> contributions</Out> on GitHub in the last year</h2>
