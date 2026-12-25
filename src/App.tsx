@@ -15,6 +15,12 @@ export function App() {
       <a className="skip" href="#projects">Skip to projects</a>
 
       <main id="top">
+        <section className="intro">
+          <div>
+            <h1>Basit</h1>
+            <p>Software developer, from Hyderabad</p>
+          </div>
+        </section>
       </main>
     </>
   )

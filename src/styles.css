@@ -29,6 +29,11 @@ main, footer { width: min(100% - 40px, 680px); margin-inline: auto; }
 .skip { position: fixed; top: 8px; left: 8px; z-index: 20; padding: 10px 14px; border-radius: 6px; background: var(--ink); color: var(--bg); transform: translateY(-80px); }
 .skip:focus { transform: none; }
 
+.intro { display: grid; grid-template-columns: 1fr auto; gap: 28px 24px; align-items: end; padding-top: 104px; }
+.intro h1 { font-size: 60px; font-weight: 620; line-height: 1; letter-spacing: -0.05em; }
+.intro h1 + p { margin-top: 12px; color: var(--soft); }
+.bio, .links { grid-column: 1 / -1; }
+.bio { max-width: 60ch; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .flow-dot, .flow-ring { display: none; }
