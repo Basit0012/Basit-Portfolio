@@ -380,7 +380,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .next .wrap { display: block; font-size: 18px; font-weight: 600; }
 .next b { display: block; margin-top: 6px; font: 400 clamp(48px, 9.4vw, 148px)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; transition: translate 0.5s var(--out); }
 .next:hover b { translate: 24px 0; }
-.next:focus-visible { outline-offset: -6px; outline-color: #17171a; }
+.next:focus-visible { outline-offset: -6px; outline-color: currentColor; }
 
 .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 20px; padding-top: 72px; }
 .game .shot { border-radius: 18px; }
