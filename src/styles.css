@@ -58,6 +58,7 @@ h1:focus { outline: none; }
 .hero { --edge: max(28px, (100% - var(--page)) / 2); --name: min(46vw, (100svh - 368px) / 1.12, 680px); position: relative; display: grid; grid-template-rows: auto 1fr; min-height: 100svh; padding: 88px var(--edge) 0; overflow: clip; }
 .hero .title { font-size: var(--name); line-height: 1.12; margin-left: -0.02em; }
 .hero .photo { position: absolute; right: var(--edge); bottom: 0; width: min(66svh, 42vw, 620px); }
+.hero-text { position: relative; align-self: end; max-width: min(700px, 50vw); padding-bottom: 24px; }
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
 .band-title { display: flex; align-items: start; }
