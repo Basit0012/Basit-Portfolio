@@ -32,4 +32,6 @@ export default function Call({ onClose }: { onClose: () => void }) {
   const [booked, setBooked] = useState<Booked | null>(null)
   const [busy, setBusy] = useState(false)
   const [wrong, setWrong] = useState('')
+  const [lost, setLost] = useState(false)
+
 }
