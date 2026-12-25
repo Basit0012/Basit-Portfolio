@@ -10,6 +10,8 @@ export const links = {
   /** Put a PDF in public/ and write its path here, e.g. '/resume.pdf'. The link appears once this is set. */
   resume: '',
   youtube: 'https://www.youtube.com/@CodexBasit',
+  /** My name on cal.com, e.g. 'basitxek'. "Book a call" appears once this is set. */
+  call: '',
 }
 
 export const repo = (name: string) => `${links.github}/${name}`
