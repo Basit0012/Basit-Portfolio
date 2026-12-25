@@ -491,6 +491,7 @@ article + footer { padding-top: 72px; }
   .preview.is-game, .preview .flow { margin-inline: auto; }
 }
 @media (max-width: 860px) {
+  .pick, .sheet-lead, .split, .games { grid-template-columns: 1fr; }
   .project-cards, .film { grid-template-columns: 1fr; }
   .reel, .island3d { --wide: 100%; }
   .island3d-info { grid-template-columns: 1fr; }
