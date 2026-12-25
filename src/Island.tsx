@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
 import { links } from './data'
+import { useCurrentSection } from './hooks'
+import { useBrowserLayout } from './screen'
 
 const sections = ['projects', 'games', 'blender', 'about']
 const title = (id: string) => id[0].toUpperCase() + id.slice(1)
@@ -9,9 +11,29 @@ const title = (id: string) => id[0].toUpperCase() + id.slice(1)
  * On a phone it is a small pill, and the links open in a panel below it.
  */
 export function Island() {
+  const current = useCurrentSection(sections)
   const [open, setOpen] = useState(false)
+  const [near, setNear] = useState('')
+  const lit = near || current
   const island = useRef<HTMLElement>(null)
   const list = useRef<HTMLDivElement>(null)
+  const marker = useRef<HTMLSpanElement>(null)
+
+  // Slide the highlight to the link being pointed at, or back to the section being read
+  useBrowserLayout(() => {
+    const box = list.current!
+    const place = () => {
+      const link = box.querySelector<HTMLElement>('.is-lit')
+      const m = marker.current!
+      m.style.opacity = link ? '1' : '0'
+      if (link) Object.assign(m.style, { translate: `${link.offsetLeft}px ${link.offsetTop}px`, width: `${link.offsetWidth}px`, height: `${link.offsetHeight}px` })
+    }
+    place()
+    const watch = new ResizeObserver(place)
+    for (const el of [box, ...box.querySelectorAll('a')]) watch.observe(el)
+    return () => watch.disconnect()
+  }, [lit])
+
   return (
     <header ref={island} className={open ? 'island is-open' : 'island'}>
       <a className="island-me" href="#top" aria-label="Basit, back to top" onClick={() => setOpen(false)}>
@@ -20,10 +42,17 @@ export function Island() {
       </a>
       <nav id="menu" aria-label="Main">
         <div ref={list}>
+          <span ref={marker} className="island-marker" />
           {sections.map((id) => (
             <a
               key={id}
               href={`#${id}`}
+              className={lit === id ? 'is-lit' : undefined}
+              aria-current={current === id ? 'true' : undefined}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setNear(id)}
+              onPointerLeave={() => setNear('')}
+              onFocus={(e) => e.currentTarget.matches(':focus-visible') && setNear(id)}
+              onBlur={() => setNear('')}
             >
               {title(id)}
             </a>
