@@ -142,6 +142,7 @@ export const stories: Record<string, Story> = {
     choices: [
       ['A director picks the scares', 'It keeps track of how tense things are and chooses the next scare to fit. Story moments and lift rides are left alone.'],
       ['Every change is undone', 'Each loop may change one thing in the building. The change is put back completely before the next loop, so mistakes can’t pile up.'],
+      ['Saves with a spare', 'Each save keeps a backup file, so a damaged one can be recovered.'],
     ],
     shots: [],
     missing: [],
