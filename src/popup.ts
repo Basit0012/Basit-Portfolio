@@ -18,9 +18,13 @@ export function usePopup() {
   useEffect(() => () => clearTimeout(timer.current), [])
   useEffect(() => {
     if (!open) return
+    const press = (e: PointerEvent) => {
+      if (!box.current!.contains(e.target as Node)) setOpen(false)
+    }
     addEventListener('pointerdown', press)
     addEventListener('keydown', key)
     return () => {
+      removeEventListener('pointerdown', press)
     }
   }, [open])
 
