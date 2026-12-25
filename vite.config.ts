@@ -54,6 +54,7 @@ function visitors(): Plugin {
   return {
     name: 'visitors-api',
     configureServer: (s) => void s.middlewares.use('/api/visitors', answer),
+    configurePreviewServer: (s) => void s.middlewares.use('/api/visitors', answer),
   }
 }
 
