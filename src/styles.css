@@ -400,7 +400,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 @keyframes land { from { translate: -50% -90px; } }
 .island a { text-decoration: none; }
 .island :focus-visible { outline-offset: -2px; border-radius: 24px; }
-.island-me { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-right: 16px; }
+.island-me { display: flex; align-items: center; min-height: 48px; padding: 0 16px 0 20px; gap: 12px; }
 .island-me b { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
 .island-face { width: 48px; height: 48px; border-radius: 50%; background: #ffd36b; transition: scale 0.35s cubic-bezier(.3, 1.6, .5, 1); }
 .island-me:hover .island-face { scale: 1.06; }
