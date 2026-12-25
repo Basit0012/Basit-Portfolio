@@ -113,7 +113,6 @@ h1:focus { outline: none; }
   .pick { box-shadow: 0 -10px 30px -12px rgb(0 0 0 / 0.35); }
 }
 
-.door img, .door .clip { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--out), opacity 0.5s; }
 .door:hover img, .door:hover .clip { scale: 1.04; }
 .door:not(.is-plain)::before { content: ''; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(0 0 0 / 0.82)); }
 .door > span:last-child { font-size: 16px; line-height: 1.4; }
@@ -127,6 +126,8 @@ h1:focus { outline: none; }
 .doors h2 { margin-bottom: 24px; }
 .doors > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .door { display: flex; flex-direction: column; padding: 14px; border-radius: 24px; background: var(--own); color: #17171a; text-decoration: none; }
+.door-top { position: relative; display: grid; align-content: center; aspect-ratio: 16 / 11; border-radius: 14px; overflow: hidden; }
+.door-top :is(img, .clip) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--out), opacity 0.5s; }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
