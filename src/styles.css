@@ -60,7 +60,7 @@ h1:focus { outline: none; }
 .hero-text { position: relative; align-self: end; max-width: min(700px, 50vw); padding-bottom: 24px; }
 .hero { padding: 120px 0 clamp(40px, 5vw, 64px); }
 .hero > .wrap { container-type: inline-size; }
-.hero-grid { --name: max(150px, min(34cqw, (100svh - 350px) / 0.86)); --cap: calc(var(--name) * 0.86); display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+.hero-grid { --name: max(150px, min(34cqw, (100svh - 350px) / 0.86)); --cap: calc(var(--name) * 0.86); display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: clamp(24px, 3cqw, 36px) 24px; }
 .hero-who { font-size: 17px; }
 .hero-say { margin-top: 8px; font-size: clamp(24px, 2.3vw, 32px); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; text-wrap: pretty; }
 .hero-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(18px, 2vw, 28px); margin-top: 20px; }
