@@ -470,6 +470,8 @@ article + footer { padding-top: 72px; }
 }
 
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* From page to page: the next one slides up like a sheet, or the card you chose grows into its page. The menu stays put. */
+[data-nav] .island { view-transition-name: menu; }
 
 @media (max-width: 980px) {
   .list { --stacked: 1; min-height: 0; }
