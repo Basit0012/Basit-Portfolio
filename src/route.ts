@@ -26,7 +26,7 @@ export const usePath = () =>
   )
 
 /** Where the visitor had scrolled to is kept with each step of the browser's history. */
-const keepPlace = () => history.replaceState({ ...history.state, y: Math.round(scrollY) }, '')
+const keepPlace = () => void (tidy(location.pathname) === current && history.replaceState({ ...history.state, y: Math.round(scrollY) }, ''))
 
 type Way = 'open' | 'go' | 'back'
 let latest: ViewTransition | undefined
