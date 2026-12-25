@@ -699,7 +699,7 @@ footer .links { margin-top: 24px; }
 .footer-do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 footer .facts > div { min-height: 58px; padding: 8px 0; grid-template-columns: 116px minmax(0, 1fr); font-size: 17px; }
 footer .facts .links { gap: 0 22px; }
-footer .facts .links a { min-height: 40px; color: inherit; }
+footer .facts .links a { min-height: 40px; color: inherit; font-size: 17px; }
 article + footer { padding-top: 72px; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
