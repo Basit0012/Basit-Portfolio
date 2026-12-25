@@ -425,6 +425,27 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
   .ride .project .fact { align-self: end; }
   .ride .project .card-links { grid-column: 1 / -1; }
 }
+/* The wall of simulations: three large pictures with pairs of small ones between them, so its length is worked out from both widths */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 28px 16px; }
+.scene { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
+.scene .shot { aspect-ratio: 3 / 2; border-radius: 16px; }
+.scene p { display: flex; align-items: baseline; gap: 10px; height: 40px; padding-top: 10px; font-size: 15px; line-height: 1.6; white-space: nowrap; }
+.scene b { font-weight: 650; }
+.scene p span { color: var(--soft); overflow: hidden; text-overflow: ellipsis; }
+.scene:hover b, .scene:focus-visible b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (max-width: 700px) {
+  .ride .wall > li { flex: 0 0 min(100vw - 64px, 400px); scroll-snap-align: start; }
+}
+@media (min-width: 701px) and (min-height: 700px) and (prefers-reduced-motion: no-preference), (min-width: 1000px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .ride:has(.wall) {
+    --h: min(740px, 100svh - 266px); --big: min(1.5 * (var(--h) - 40px), 78vw); --small: calc(1.5 * ((var(--h) - 20px) / 2 - 40px));
+    --go: calc(3 * var(--big) + 4 * var(--small) + 6 * 16px + 2 * var(--edge-gap) - 100vw);
+  }
+  .ride .wall { flex: none; display: grid; grid-auto-flow: column; grid-template: repeat(2, minmax(0, 1fr)) / none; grid-auto-columns: max-content; gap: 20px 16px; height: var(--h); }
+  .ride .wall > li { width: var(--small); }
+  .ride .wall > .is-big { grid-row: 1 / -1; width: var(--big); }
+  .ride .wall .shot { flex: 1; min-height: 0; aspect-ratio: auto; }
+}
 @keyframes ride { from { translate: 0 0; } to { translate: calc(var(--go) * -1) 0; } }
 @keyframes ride-line { from { scale: .12 1; } to { scale: 1 1; } }
 
