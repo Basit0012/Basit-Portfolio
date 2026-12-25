@@ -4,4 +4,5 @@ import { countOnline, readVisit } from '../lib/visitors.mjs'
 export async function POST(request) {
   const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL
   const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN
+  const say = (body, status) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 }
