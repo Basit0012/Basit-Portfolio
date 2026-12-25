@@ -34,3 +34,19 @@ test('a day with one contribution counts, without its s', () => {
 test('a count over a thousand is read past its comma', () => {
   assert.equal(readCalendar(calendar({ 8: ['1,987 contributions', 4] })).days[8][1], 1987)
 })
+
+test('the total is the sum of the days', () => {
+  assert.equal(readCalendar(calendar({ 1: ['3 contributions', 1], 200: ['1,000 contributions', 4] })).total, 1003)
+})
+
+test('days come out in order, though GitHub sends them by weekday', () => {
+  const rows = calendar().split('\n')
+  const shuffled = [...rows.filter((_, i) => i % 7 === 3), ...rows.filter((_, i) => i % 7 !== 3)].join('\n')
+  const dates = readCalendar(shuffled).days.map(([date]) => date)
+  assert.deepEqual(dates, dates.toSorted())
+})
+
+test('a day without its tooltip is zero, not a crash', () => {
+  const page = calendar({ 2: ['5 contributions', 1] }).replace(/<tool-tip for="day-2".*?<\/tool-tip>/, '')
+  assert.equal(readCalendar(page).days[2][1], 0)
+})
