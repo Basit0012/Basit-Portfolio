@@ -47,7 +47,7 @@ export function ProjectList({ fresh, onWatch }: { fresh: Repo[]; onWatch: (g: Ga
   return (
     <section id="all-projects">
       <div className="list-head">
-        <h2>All projects <span>{all.length}</span></h2>
+        <h2>Everything <span>{all.length}</span></h2>
         <button type="button" className="list-sound" data-sound="none" aria-pressed={sound.on} onClick={sound.toggle}>
           {sound.on ? <SoundOnIcon /> : <SoundOffIcon />}{sound.on ? 'Sound is on' : 'Play with sound'}
         </button>
