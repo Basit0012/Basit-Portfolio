@@ -123,6 +123,7 @@ export const stories: Record<string, Story> = {
       shot('delvo-home', 'Delvo’s start page: Ask a hard question. Read the sources', 'The start page'),
       shot('delvo-answer', 'A sample answer about the northern lights with three numbered sources beside it', 'Its sample answer. Each number is a page you can open'),
     ],
+    result: ['It works from question to cited answer, with 94 tests on the server. You can run it on your own computer with two API keys.'],
     missing: ['There’s no public demo yet.', 'Passkeys and company sign-in are planned but not built.'],
   },
 
