@@ -74,7 +74,7 @@ export function Island() {
               key={id}
               href={`/${id}`}
               className={lit === id ? 'is-lit' : undefined}
-              aria-current={current === id ? 'true' : undefined}
+              aria-current={path === `/${id}` ? 'page' : current === id ? 'true' : undefined}
               onPointerEnter={(e) => e.pointerType === 'mouse' && setNear(id)}
               onPointerLeave={() => setNear('')}
               onFocus={(e) => e.currentTarget.matches(':focus-visible') && setNear(id)}
