@@ -7,12 +7,11 @@ import type { Repo } from './live'
 import { useBrowserLayout } from './screen'
 import { hushTune, playTune, useSoundSwitch } from './sound'
 
-type Entry = { name: string; kind: string; what: string; made: string; colour: Colour; chart?: FlowChart; game?: Game; code?: string; live?: string }
+type Entry = { name: string; kind: string; what: string; made: string; colour: Colour; chart?: FlowChart; game?: Game; code?: string; live?: string; page?: string }
 
-const gameColours: Colour[] = ['yellow', 'orange', 'blue', 'green']
 const entries: Entry[] = [
-  ...projects.map((p) => ({ ...p, made: p.tech.join(', ') })),
-  ...games.map((g, i) => ({ name: g.name, kind: 'Game', what: g.what, made: g.tech.join(', '), colour: gameColours[i % 4], game: g, code: g.code })),
+  ...projects.map((p) => ({ ...p, made: p.tech.join(', '), page: `/projects/${p.slug}` })),
+  ...games.map((g) => ({ name: g.name, kind: 'Game', what: g.what, made: g.tech.join(', '), colour: g.colour, game: g, code: g.code, page: `/games/${g.slug}` })),
   ...more,
 ]
 
