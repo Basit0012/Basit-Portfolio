@@ -728,6 +728,7 @@ footer .facts .links a:hover { text-decoration: underline; text-underline-offset
   .footer-ask { font-size: min(118px, 24cqw); }
   footer .facts > div { min-height: 50px; padding: 4px 0; }
 }
+@keyframes end-rise { from { translate: 0 34%; } }
 article + footer { padding-top: 72px; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
