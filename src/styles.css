@@ -554,11 +554,11 @@ article + footer { padding-top: 72px; }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); }
-  .hero-text { align-self: start; max-width: none; padding: 24px 0 40px; }
   .hero { padding: 104px 0 36px; }
   .picks-head h2 { font-size: 30px; }
   .hero-grid { --name: 49.8cqw; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .hero-tile { height: 56cqw; }
+  .hero-text { margin-top: 8px; }
   .hero-say { font-size: 25px; }
   .hero-do { position: relative; }
   .talk { position: static; }
