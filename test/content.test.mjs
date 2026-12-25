@@ -99,3 +99,8 @@ test('no scene is on the wall twice', () => {
 test('every scene says what it shows', () => {
   for (const s of scenes) assert.ok(s.alt.length > 15 && s.how, s.file)
 })
+
+test('no clip on the wall is left without its scene', () => {
+  const known = new Set(scenes.map((s) => s.file))
+  for (const f of readdirSync(file('/media/sims/'))) assert.ok(known.has(f.replace(/\.\w+$/, '')), f)
+})
