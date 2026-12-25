@@ -41,6 +41,12 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
         </div>
       </header>
 
+      <div className="wrap">
+        <figure className={`lead-shot${game ? ' is-game' : ''}`}>
+          <img src={first.src} alt={first.alt} width="1440" height="900" fetchPriority="high" />
+        </figure>
+
+      </div>
     </article>
   )
 }
