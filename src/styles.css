@@ -827,7 +827,6 @@ h2 + p + .call-zone { margin-top: auto; }
   .hero-foot { gap: 28px; }
   .hero .big { --size: min(100cqw / var(--wide), (100svh - 330px) / 0.86); }
   .split > h2 { position: static; }
-  .games { gap: 48px; }
   .project-cards, .film { grid-template-columns: 1fr; }
   .demo { grid-template-columns: 1fr; }
   .island3d-info { grid-template-columns: 1fr; }
