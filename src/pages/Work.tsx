@@ -2,11 +2,13 @@ import { Clip } from '../Clip'
 import { games, projects, type Game, type Project } from '../data'
 import { Flow } from '../Flow'
 import { PlayIcon, TechList } from '../icons'
+import { HallwayDemo, IslandDemo, MagmaDemo } from '../Inside'
 import type { Github } from '../live'
 import { Out, Title, useWatch } from '../parts'
 import { stories } from '../work'
 
 const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const demos: Record<string, () => React.ReactNode> = { 'the-endless-hallway': HallwayDemo, 'magma-ridge': MagmaDemo, 'relic-dash': IslandDemo }
 
 /** One project or game, told in full. */
 export function Work({ of: w, github }: { of: Project | Game; github: Github }) {
@@ -18,6 +20,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
   const next = all[(place + 1) % all.length]
   const home = game ? '/games' : '/projects'
   const { role, numbers, hard, choices, shots: [first, ...shots], missing } = stories[w.slug]
+  const Demo = demos[w.slug]
   const updated = github.repos.find((r) => w.code?.split('/')[4] === r.name)?.pushed
 
   return (
@@ -63,6 +66,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
             {hard.text.map((t) => <p key={t}>{t}</p>)}
           </div>
         </section>
+        {Demo && <section className="try"><h2>Try it here</h2><Demo /></section>}
         <section className="split">
           <h2>Choices I made</h2>
           <dl className="choices">
