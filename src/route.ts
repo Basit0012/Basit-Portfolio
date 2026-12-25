@@ -28,6 +28,7 @@ export const usePath = () =>
 const keepPlace = () => history.replaceState({ ...history.state, y: Math.round(scrollY) }, '')
 
 type Way = 'open' | 'go' | 'back'
+let latest: ViewTransition | undefined
 
 function show(path: string, way: Way, y: number, hash = '', card?: HTMLElement) {
   const root = document.documentElement
@@ -55,8 +56,11 @@ function show(path: string, way: Way, y: number, hash = '', card?: HTMLElement) 
     // Only now: while the card is being pictured, a page that is itself an open card must not share its name
     if (card) root.dataset.opened = ''
   })
+  latest = move
+  void move.ready.catch(() => {}) // a quick second click cuts the first movement short
   void move.updateCallbackDone.then(arrive, () => {})
   void move.finished.finally(() => {
+    if (latest !== move) return
     delete root.dataset.nav
     delete root.dataset.opened
   })
