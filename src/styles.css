@@ -133,7 +133,6 @@ h1:focus { outline: none; }
 .head h2 { margin: 0; }
 .head a { flex: none; padding: 8px 0; font-weight: 600; }
 
-.door { display: flex; flex-direction: column; padding: 14px; border-radius: 24px; background: var(--own); color: #17171a; text-decoration: none; }
 .door-top { position: relative; display: grid; align-content: center; aspect-ratio: 16 / 11; border-radius: 14px; overflow: hidden; }
 .door-top :is(img, .clip) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--out), opacity 0.5s; }
 .door.is-green img { object-fit: contain; mask: linear-gradient(#000 70%, transparent 88%); }
