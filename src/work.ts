@@ -199,7 +199,9 @@ export const stories: Record<string, Story> = {
       ['Messages that set themselves up', 'The script that shows text builds its own screen if a scene doesn’t have one, so it works in every scene.'],
       ['An ending that can’t get stuck', 'The last scene plays a video. If it isn’t ready within 10 seconds, the story goes on without it.'],
     ],
-    shots: [],
+    shots: [
+      { src: '/media/hollow-taxi.webp', alt: 'A yellow taxi stopped at a tall wooden village gate at night, its headlights lighting the gate and the pines around it', says: 'The end of the ride' },
+    ],
     missing: [],
   },
 }
