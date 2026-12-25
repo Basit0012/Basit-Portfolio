@@ -111,7 +111,7 @@ export function IslandDemo() {
   )
 }
 
-/** A flat demo on a coloured card. */
+/** A flat demo on a coloured card: the picture on one side, what it shows on the other. */
 function Demo({ name, colour, load, label, children, focus }: { name: string; colour: string; load: () => Promise<MakeSketch>; label: string; children: ReactNode; focus?: boolean }) {
   const [state, setState] = useState('')
   const running = useRef<{ visible: (on: boolean) => void; close: () => void } | null>(null)
@@ -134,14 +134,16 @@ function Demo({ name, colour, load, label, children, focus }: { name: string; co
     opened.current = false
   }, [])
   return (
-    <li className={`project demo is-${colour}`}>
+    <div className={`project demo is-${colour}`}>
       <div className="demo-view">
         <canvas ref={canvas} role="img" aria-label={label} tabIndex={focus ? 0 : undefined} />
         <p className="demo-state">{state}</p>
       </div>
-      <h4>{name}</h4>
-      {children}
-    </li>
+      <div className="demo-body">
+        <h3>{name}</h3>
+        {children}
+      </div>
+    </div>
   )
 }
 
