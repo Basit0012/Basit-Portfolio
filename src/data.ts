@@ -253,6 +253,7 @@ export const models: Model[] = [
     id: 'pillow', name: 'Pillow', alt: 'A square cushion puffed up by a cloth simulation', poster: '/media/3d/pillow.webp', colour: 'violet',
     motion: { file: '/media/3d/pillow.bin', picture: '/media/3d/pillow-face.webp', pictureOn: 'Material', stand: 1.25, again: 'Puff it up again' }, space: [[-1, -0.95, -0.4], [1, 1.2, 1.5]], from: 0.35, height: 0.2, room: 0.9, cruise: 0,
   },
+  { id: 'cubes', name: 'Rubik’s cubes', alt: 'Three Rubik’s cubes on a wooden board', file: '/media/3d/cubes.glb', poster: '/media/3d/cubes.webp', colour: 'orange', from: 0.45, height: 0.42, room: 0.88 },
 ]
 
 export const film = {
