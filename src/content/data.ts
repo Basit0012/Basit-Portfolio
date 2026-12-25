@@ -286,6 +286,10 @@ export const models: Model[] = [
     id: 'house', name: 'House', alt: 'A timber-framed house at dusk on a small floating island, with lit windows, a picket fence, pine trees and smoke rising from the chimney', file: '/media/3d/house.glb', poster: '/media/3d/house.webp',
     baked: { light: '/media/3d/house-light.webp', shadow: '/media/3d/house-shadow.webp' }, smoke: [-1.32, 3.3, 2.15], colour: 'blue', from: 0.62, height: 0.36, room: 0.66, cruise: 0.16,
   },
+  {
+    id: 'cookies', name: 'Cookies', alt: 'Four chocolate chip cookies on a blue plate, one leaning on the others, next to a glass of milk on an oak board', file: '/media/3d/cookie.glb', poster: '/media/3d/cookie.webp',
+    baked: { light: '/media/3d/cookie-light.webp', shadow: '/media/3d/cookie-shadow.webp' }, colour: 'yellow', from: 0.12, height: 0.42, room: 0.9, cruise: 0.16,
+  },
 ]
 
 /** My practice scenes on a loop. The same pictures, names and order as in the blender-3d-models repo. Two small ones share a column. */
