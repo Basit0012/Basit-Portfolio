@@ -308,6 +308,7 @@ export const stories: Record<string, Story> = {
     built: [
       ['For customers', 'Make an account, search by ID or type, rent for 1 to 365 days, return the vehicle and see your rentals.'],
       ['For the admin', 'Add, change and remove vehicles, and see which are out.'],
+      ['Records', 'Vehicles, customers and rentals are saved after every change, and read again at the next start.'],
     ],
   },
 }
