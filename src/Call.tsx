@@ -131,6 +131,7 @@ export default function Call({ onClose }: { onClose: () => void }) {
                 )
               })}
             </div>
+            {!free ? <p className="call-wait" role="status">Looking for free times…</p> : day ? (
           </div>
         )}
       </div>
