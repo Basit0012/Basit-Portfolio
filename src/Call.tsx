@@ -78,4 +78,8 @@ export default function Call({ onClose }: { onClose: () => void }) {
   const days = weeks()
   const times = free?.get(day) ?? []
 
+  return (
+    <dialog ref={dialog} className="call" aria-labelledby={title} onClose={onClose} onClick={(e) => e.target === dialog.current && dialog.current.close()}>
+    </dialog>
+  )
 }
