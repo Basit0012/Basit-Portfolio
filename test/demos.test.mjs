@@ -57,3 +57,22 @@ test('the arrow keys turn your view, and other keys are left alone', () => {
   assert.equal(sketch.key('ArrowRight'), true)
   assert.equal(sketch.key('Tab'), false)
 })
+
+test('the car passes its gates in order, one to seven', () => {
+  const gates = run(route, 150).said.map((words) => Number(/^Gate (\d) of 7$/.exec(words)[1]))
+  assert.ok(gates.length >= 7, `only ${gates.length} gates`)
+  gates.forEach((gate, i) => i && assert.equal(gate, (gates[i - 1] % 7) + 1))
+})
+
+test('neither demo ever draws at a place that isn’t a number', () => {
+  for (const make of [sight, route]) assert.ok(run(make, 20).numbers.every(Number.isFinite))
+})
+
+test('both demos survive a slow frame', () => {
+  for (const make of [sight, route]) {
+    const { pen, numbers } = paper()
+    const sketch = make(pen, () => {})
+    for (const dt of [0, 0.05, 0.05, 0.001, 0.05]) sketch.frame(dt, 640, 420)
+    assert.ok(numbers.every(Number.isFinite))
+  }
+})
