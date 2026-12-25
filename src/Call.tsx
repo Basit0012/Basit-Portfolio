@@ -138,6 +138,7 @@ export default function Call({ onClose }: { onClose: () => void }) {
                   {times.map((t) => <button key={t} type="button" onClick={() => setTime(t)}>{clock(t)}</button>)}
                 </div>
               </>
+            ) : <p className="call-wait">No free times in the next four weeks. Email me and we’ll find one.</p>}
           </div>
         )}
       </div>
