@@ -497,6 +497,7 @@ article + footer { padding-top: 72px; }
   .pick-shot { aspect-ratio: 16 / 10; margin: 0 0 0 24px; }
   .split > h2 { position: static; }
   .doors { grid-template-columns: 1fr; }
+  .door { aspect-ratio: 16 / 11; }
   .project-cards, .film { grid-template-columns: 1fr; }
   .reel, .island3d { --wide: 100%; }
   .island3d-info { grid-template-columns: 1fr; }
