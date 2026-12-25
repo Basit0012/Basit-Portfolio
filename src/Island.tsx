@@ -59,7 +59,7 @@ export function Island() {
   const here = title(current || 'menu')
   return (
     <header ref={island} className={open ? 'island is-open' : 'island'}>
-      <a className="island-me" href="#top" aria-label="Basit, back to top" onClick={() => setOpen(false)}>
+      <a className="island-me" href="/" aria-label="Basit, home page" onClick={() => setOpen(false)}>
         <img className="island-face" src="/media/me-small.webp" alt="" width="136" height="136" />
         <b>Basit</b>
       </a>
