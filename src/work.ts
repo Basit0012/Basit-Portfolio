@@ -1,0 +1,12 @@
+/** The long version of each project and game, for its own page. Every fact here comes from that project's code or README. */
+export type Shot = { src: string; alt: string; says: string }
+export type Story = {
+  /** Whose work it is. */
+  role: string
+  numbers: [value: string, meaning: string][]
+  hard: { title: string; text: string[] }
+  choices: [what: string, why: string][]
+  /** The first one is the big picture at the top. */
+  shots: Shot[]
+  missing: string[]
+}
