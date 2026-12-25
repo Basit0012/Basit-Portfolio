@@ -666,7 +666,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .stage-view > img { object-fit: contain; transition: opacity 0.3s; }
 .stage-canvas { cursor: grab; touch-action: pan-y; user-select: none; opacity: 0; transition: opacity 0.3s; }
 .stage-canvas:active { cursor: grabbing; }
-.stage-canvas:focus-visible { outline-color: #17171a; outline-offset: -6px; border-radius: 18px; }
+.stage-canvas:focus-visible { outline-color: currentColor; outline-offset: -6px; border-radius: 18px; }
 .is-live .stage-view > img { opacity: 0; }
 .is-live .stage-canvas { opacity: 1; }
 .stage-hint, .stage-again { position: absolute; top: 20px; right: 24px; font-size: 14px; font-weight: 550; }
