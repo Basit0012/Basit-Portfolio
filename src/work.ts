@@ -180,4 +180,16 @@ export const stories: Record<string, Story> = {
     ],
     missing: ['There’s no lap timer or finish screen, and nothing happens yet when your health reaches zero.', 'You can skip a gate, because any later one counts.', 'The vehicle, trees, effects and some props come from the Unity Asset Store.'],
   },
+
+  'hollow-loop': {
+    role: 'Made in a week',
+    numbers: [],
+    hard: {
+      title: 'Handing the game over halfway through a ride',
+      text: [],
+    },
+    choices: [],
+    shots: [],
+    missing: [],
+  },
 }
