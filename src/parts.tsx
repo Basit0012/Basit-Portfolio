@@ -1,5 +1,6 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
 import { links, type Colour } from './data'
+import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon } from './icons'
 
 export const Out = ({ href, children, label, className }: { href: string; children: ReactNode; label?: string; className?: string }) => (
   <a href={href} target="_blank" rel="noreferrer" aria-label={label} className={className}>
@@ -35,3 +36,9 @@ export function Title({ children, className }: { children: string; className?: s
     </h1>
   )
 }
+
+export const Contacts = () => (
+  <ul className="links">
+    <li><Out href={links.github}><GithubIcon />GitHub</Out></li>
+  </ul>
+)
