@@ -88,3 +88,12 @@ function Pushable() {
   )
 }
 
+export function End() {
+  const call = useCall()
+  return (
+    <footer>
+      <div className="wrap end-top">
+      </div>
+    </footer>
+  )
+}
