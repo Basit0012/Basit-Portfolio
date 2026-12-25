@@ -694,7 +694,7 @@ footer { padding-top: clamp(72px, 10vw, 128px); overflow: clip; }
 footer .wrap { display: grid; justify-items: start; gap: 24px; }
 .end-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(540px, 48vw, 620px)); gap: 40px clamp(32px, 5vw, 80px); align-items: start; }
 .end-ask { container-type: inline-size; }
-.footer-ask { max-width: 4.6em; margin-top: -0.12em; font: 400 clamp(44px, 8vw, 112px)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
+.footer-ask { max-width: 4.6em; margin-top: -0.12em; font: 400 min(134px, 24cqw)/1.04 var(--display); text-transform: uppercase; } /* sized by its own column, so it can't reach the rows */
 footer .links { margin-top: 24px; }
 article + footer { padding-top: 72px; }
 
