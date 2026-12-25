@@ -827,7 +827,6 @@ h2 + p + .call-zone { margin-top: auto; }
   .hero-foot { gap: 28px; }
   .hero .big { --size: min(100cqw / var(--wide), (100svh - 330px) / 0.86); }
   .split > h2 { position: static; }
-  .hero-grid { row-gap: 20px; }
   .hero .links { grid-column: 1 / -1; flex-flow: row wrap; gap: 0 24px; }
   .door-top:has(.door-count) { aspect-ratio: auto; padding: 14px 0 10px; }
   .games { gap: 48px; }
