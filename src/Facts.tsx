@@ -30,3 +30,9 @@ export const Icons = () => (
   </ul>
 )
 
+/** What time it is where I am. The built page has none, so it fills in once the page is open. */
+export function Clock({ says }: { says?: boolean }) {
+  const [now, setNow] = useState<Date | null>(null)
+  if (!now) return <>Hyderabad</>
+}
+
