@@ -157,3 +157,7 @@ test('no picture made for a case study lies around unused', () => {
   const used = new Set(Object.values(stories).flatMap((s) => s.shots.map((one) => one.src)))
   for (const f of readdirSync(file('/media/work/'))) assert.ok(used.has(`/media/work/${f}`), f)
 })
+
+test('every case study says whose work it is', () => {
+  for (const [slug, s] of Object.entries(stories)) assert.ok(s.role, slug)
+})
