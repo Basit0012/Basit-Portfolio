@@ -449,7 +449,6 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 
 .project .card-links span { margin-left: auto; padding: 4px 0; font-weight: 600; }
 
-.github h2 b { margin-right: 4px; font: 400 48px/1 var(--display); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .graph svg { clip-path: inset(-4px); }
 @media (min-width: 701px) { .graph svg { width: 100%; height: auto; } }
 .graph.arrived svg { transition: clip-path 1.5s cubic-bezier(.4, 0, .2, 1); }
