@@ -205,11 +205,6 @@ h1:focus { outline: none; }
 .island-cta:active { scale: 0.97; }
 .island-menu { display: none; }
 
-.open { margin-top: 4px; }
-.open a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-weight: 550; text-decoration: none; }
-.open a::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #22a565; box-shadow: 0 0 0 4px color-mix(in srgb, #22a565 22%, transparent); }
-.open a:hover { text-decoration: underline; }
-
 /* My photo comes up in front of my name. After that I lean toward the pointer. */
 /* The cut-out ends in a circle, so it stops at the shoulders, where it is widest */
 .photo { --x: 0; --y: 0; aspect-ratio: 440 / 338; overflow: hidden; }
