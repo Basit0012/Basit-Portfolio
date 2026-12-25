@@ -41,6 +41,12 @@ export function Stage() {
     void open()
     void stage.current?.show(next).catch(() => setLive(false))
   }
+  useEffect(() => {
+    const asked = models.find((m) => `#${m.id}` === location.hash)
+    if (asked) pick(asked)
+    // Only the address the page was opened with counts
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const turn = (e: KeyboardEvent) => {
     const by = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] } as Record<string, [number, number]>)[e.key]
     if (!by || !stage.current) return
