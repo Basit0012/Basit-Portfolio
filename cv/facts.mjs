@@ -16,7 +16,10 @@ export const me = {
 
 const code = (repo) => ['Code', `https://github.com/Basit0012/${repo}`]
 
-/** The first points are the strongest: a one-page CV takes as many as it has room for, the master takes them all. */
+/**
+ * The first points are the strongest: a one-page CV takes as many as it has room for, the master takes them all.
+ * `did` is the same work in the way big tech companies read it: what I did first, then how, then the number that shows it.
+ */
 export const projects = {
   metriverify: {
     name: 'MetriVerify', what: 'Certification platform, team capstone', when: 'Dec 2026', tech: 'TypeScript, React, Express, PostgreSQL (Supabase)',
@@ -29,6 +32,12 @@ export const projects = {
       'Row-level security decides which records each of the five roles can see.',
       'Sends three reminders before a certificate runs out.',
     ],
+    did: [
+      'Built a platform that takes a weighing scale from application to inspection to signed certificate, for five roles.',
+      'Enforced approval rules in PostgreSQL: no officer can approve a case they inspected, even through the API.',
+      'Made certificates tamper-evident with HMAC-SHA256-signed QR codes: any changed detail fails the scan.',
+      'Verified the system with 259 automated tests, 224 of them on the API, including a full run through four roles.',
+    ],
   },
   hostel: {
     name: 'Hostel Allocation', what: 'University housing portal, two-person team, most of the code mine', when: 'Sep – Dec 2026', tech: 'Python, Django, PostgreSQL, React, TypeScript',
@@ -40,6 +49,11 @@ export const projects = {
       'A group is allotted together or not at all, so nobody ends up split from their friends.',
       'Covers 14 hostels down to each bed, with drawn floor plans, gate passes, a repairs desk and an audit log.',
     ],
+    did: [
+      'Prevented double booking of a bed requested twice at once, using row locks and a database constraint.',
+      'Designed a roommate-matching algorithm over seven weighted habits that gives repeatable, explainable scores.',
+      'Modelled 14 hostels down to each bed, and covered matching, locking and permissions with 201 automated tests.',
+    ],
   },
   delvo: {
     name: 'Delvo', what: 'AI research assistant, built alone', when: 'Sep – Dec 2026', tech: 'Node.js, Express, MongoDB, Socket.IO, LangChain',
@@ -50,6 +64,11 @@ export const projects = {
       '94 server tests that run without an API key, using a stand-in model and a database in memory.',
       'Files stay in their own chat: the model has no way to ask for another chat’s files.',
     ],
+    did: [
+      'Built an AI agent that picks between memory, web search and uploaded files, and streams answers with sources.',
+      'Removed citations that point to nothing by checking every source number against the results the agent retrieved.',
+      'Wrote 94 server tests that run without an API key, using a stand-in model and an in-memory database.',
+    ],
   },
   agent: {
     name: 'Investment Research Agent', what: 'Internship assignment', when: '2026', tech: 'Next.js, TypeScript, LangGraph',
@@ -58,6 +77,10 @@ export const projects = {
       'One AI argues for a company, one argues against, and a third judges. Running both sides at once cut a run from 12–15 seconds to 6–8.',
       'Every answer has to match a Zod schema, or the agent is told what was wrong and tries again.',
     ],
+    did: [
+      'Halved run time, from 12–15 s to 6–8 s, by running two opposing research agents in parallel.',
+      'Validated every model answer against a Zod schema, with automatic retries that tell the model what was wrong.',
+    ],
   },
   rental: {
     name: 'Vehicle Renting System', what: 'Console app', when: 'Aug 2026', tech: 'C++17, no outside libraries',
@@ -65,6 +88,10 @@ export const projects = {
     points: [
       'Eight classes in 1,500 lines, with cars, bikes and trucks built on one abstract class and held by smart pointers.',
       'A vehicle that was ever rented can’t be deleted, so old receipts always make sense.',
+    ],
+    did: [
+      'Designed eight classes in 1,500 lines of C++17, using an abstract base class, polymorphism and smart pointers.',
+      'Protected rental history by blocking deletion of any vehicle that was ever rented.',
     ],
   },
   hallway: {
@@ -77,6 +104,12 @@ export const projects = {
       '147 automated tests over gameplay, AI, saving and UI, all passing.',
       'JSON saves keep a backup file, so a damaged one can be recovered.',
     ],
+    did: [
+      'Built a first-person horror game in Unity 6, playable from start to both endings over eight changing corridor loops.',
+      'Implemented a six-state enemy AI that knows when it is seen, using a camera-view test, then raycasts.',
+      'Created a director that tracks tension and picks the next scare, tuned without code in ScriptableObjects.',
+      'Wrote 147 automated tests over gameplay, AI, saving and UI, all passing.',
+    ],
   },
   magma: {
     name: 'Magma Ridge', what: 'Off-road driving, university project', when: 'Sep 2026', tech: 'Unity 6, C#, URP, Rigidbody physics',
@@ -84,6 +117,10 @@ export const projects = {
     points: [
       'A 1,450 kg 4×4 on WheelColliders, each wheel on its own spring and damper, with the weight 45 cm lower so it rolls less.',
       'The lava, the seven gates and the HUD talk through events, so no part needs to know the others.',
+    ],
+    did: [
+      'Built a 1,450 kg 4×4 on WheelColliders, with its centre of mass 45 cm lower to reduce rollovers.',
+      'Decoupled the hazards, seven checkpoints and HUD with C# events, so no system references another.',
     ],
   },
   relic: {
@@ -93,11 +130,18 @@ export const projects = {
       'The island is made from Perlin noise when the game starts, and the NavMesh is built on it before the enemy is let go.',
       'A behaviour tree catches, chases or patrols, and two HLSL shaders draw the water and the relics.',
     ],
+    did: [
+      'Generated the island from Perlin noise at run time, and built the NavMesh on it before the enemy starts to move.',
+      'Implemented a behaviour tree for catch, chase and patrol, and wrote two HLSL shaders for the water and relics.',
+    ],
   },
   hollow: {
     name: 'Hollow Loop', what: 'Short horror story, made in a week', when: 'May 2026', tech: 'Unity 6, C#',
     links: [code('HollowLoop')],
     points: ['A taxi drives itself to a village that is on no map, then hands control to the player halfway through the story.'],
+    did: [
+      'Built a story game in one week that moves from a self-driving taxi ride to free player control halfway through.',
+    ],
   },
   blender: {
     name: 'Blender', what: 'Models, simulations and animation', when: '2026', tech: 'Blender 5, Cycles',
@@ -105,6 +149,9 @@ export const projects = {
     points: [
       'Modelled Rubik’s cubes, a chess set and a perfume bottle, and the hotel, doors and lift for The Endless Hallway.',
       'Practised cloth, fluid, soft-body and ocean simulation, and lit and animated a night street scene.',
+    ],
+    did: [
+      'Modelled Rubik’s cubes, a chess set and a perfume bottle, plus the hotel, doors and lift for The Endless Hallway.',
     ],
   },
 }
@@ -118,7 +165,7 @@ export const skills = {
   code: ['Programming', 'C#, C++, HLSL, state machines, behaviour trees, events, ScriptableObjects'],
   unity: ['Unity', 'Unity 6, URP, physics, NavMesh, Animator, Input System, Cinemachine, Timeline, uGUI'],
   tools: ['Tools', 'Unity Test Framework, Git, GitHub, AI coding assistants'],
-  art: ['3D', 'Blender: modelling, lighting, animation, simulation'],
+  art: ['3D', 'Blender (modelling, lighting, animation, simulation)'],
   networking: ['Networking', 'TCP/IP, local area networks (coursework and certificates)'],
 }
 
@@ -152,6 +199,22 @@ export const cvs = {
     projects: [['hallway', 4], ['magma', 2], ['relic', 2], ['hollow', 1]],
     note: 'My own projects, made with AI coding help. Some models, animations and sounds are by other people.',
     beside: [['blender', 2]],
+    training: ['dsa'],
+    solved: true,
+  },
+  // The same two in the plain layout big tech companies ask for: `page: 'plain'` in build.mjs
+  softwarePlain: {
+    page: 'plain', title: 'Software Engineer',
+    skills: ['languages', 'web', 'data', 'ai', 'testing'],
+    projects: [['metriverify', 4], ['hostel', 3], ['delvo', 3], ['agent', 2], ['rental', 2]],
+    training: ['dsa', 'oci', 'odp'],
+    solved: true,
+  },
+  gamesPlain: {
+    page: 'plain', title: 'Game Developer',
+    skills: ['code', 'unity', 'tools', 'art'],
+    projects: [['hallway', 4], ['magma', 2], ['relic', 2], ['hollow', 1], ['blender', 1], ['rental', 1]],
+    note: 'My own projects, made with AI coding help. Some models, animations and sounds are by other people.',
     training: ['dsa'],
     solved: true,
   },

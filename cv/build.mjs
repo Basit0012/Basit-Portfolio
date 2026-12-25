@@ -1,8 +1,8 @@
 /**
  * Writes my CVs as PDFs from facts.mjs, with the browser that is already on this computer.
  *
- *   node cv/build.mjs                         the two public one-page CVs, into public/cv
- *   node cv/build.mjs --private <folder>      the same two with my phone number (from CV_PHONE), and the full master copy.
+ *   node cv/build.mjs                         the public one-page CVs, into public/cv: two designed, two plain
+ *   node cv/build.mjs --private <folder>      the same CVs with my phone number (from CV_PHONE), and the full master copy.
  *                                             The folder must be outside this repo, because the repo is public.
  */
 import { spawnSync } from 'node:child_process'
@@ -75,14 +75,47 @@ ${cv.beside ? `<h2>3D work</h2>${cv.beside.map(project).join('')}` : ''}
 <h2>Training</h2>${cv.training.map((t) => line(training[t])).join('')}${cv.solved ? `<p>${solved}</p>` : ''}
 </body></html>`
 
+/** The plain layout big tech companies ask for: one column, black on white, school first, no pictures, colours or summary. Programs that sort CVs read it easily. */
+const plainStyle = (size) => `
+@page { size: A4; margin: 12mm 14mm }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { font: 400 ${size}pt/1.3 'Times New Roman', Times, serif; color: #000; font-variant-ligatures: none }
+a { color: inherit; text-underline-offset: 1.5px; text-decoration-thickness: .5pt }
+header { text-align: center }
+h1 { font-size: 2.15em; line-height: 1.15 }
+h2 { margin: 8.5pt 0 4pt; padding-bottom: 1.5pt; border-bottom: .75pt solid #000; font-size: 1.12em; break-after: avoid }
+.job { margin-top: 5pt; break-inside: avoid }
+h2 + .job { margin-top: 0 }
+.top { display: flex; justify-content: space-between; gap: 12pt }
+.top span { flex: none }
+ul { padding-left: 13pt }
+li { margin-top: 1pt }
+.note { margin-bottom: 4pt; font-style: italic }`
+
+const plainJob = ([id, count]) => {
+  const p = projects[id]
+  return `<div class="job"><div class="top"><p><b>${safe(p.name)}</b> | <i>${safe(p.tech)}</i>${p.links.length ? ' | ' + p.links.map(link).join(' | ') : ''}</p><span>${p.when}</span></div>
+<p><i>${safe(p.what)}</i></p>
+<ul>${p.did.slice(0, count).map((t) => `<li>${safe(t)}</li>`).join('')}</ul></div>`
+}
+const plainPage = (cv, size) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${me.name}, ${cv.title}</title><style>${plainStyle(size)}</style></head><body>
+<header><h1>${me.name}</h1>
+<p>${[me.place, phone, link([me.email, `mailto:${me.email}`])].filter(Boolean).join(' | ')}</p>
+<p>${me.links.map(link).join(' | ')}</p></header>
+<h2>Education</h2><div class="top"><b>${education.name}</b><span>${education.when}</span></div><p><i>${education.what}</i></p><p>Coursework: ${education.study}</p>
+<h2>Technical Skills</h2>${cv.skills.map((s) => `<p><b>${skills[s][0]}:</b> ${safe(skills[s][1])}</p>`).join('')}
+<h2>Projects</h2>${cv.note ? `<p class="note">${safe(cv.note)}</p>` : ''}${cv.projects.map(plainJob).join('')}
+<h2>Training and Problem Solving</h2><ul>${cv.solved ? `<li>${solved}</li>` : ''}${cv.training.map((t) => `<li>${safe(training[t][0])}, ${safe(training[t][1])} (${training[t][2]})</li>`).join('')}</ul>
+</body></html>`
+
 const pagesIn = (pdf) => (readFileSync(pdf, 'latin1').match(/\/Type\s*\/Page\b/g) ?? []).length
 const temp = mkdtempSync(join(tmpdir(), 'cv-'))
 function write(name, cv, one = true) {
   const html = join(temp, 'cv.html')
   const pdf = join(folder, `${name}.pdf`)
   // The largest text that still fits on one page
-  for (const size of one ? [10.2, 10, 9.8, 9.6, 9.4, 9.2, 9] : [10]) {
-    writeFileSync(html, page(cv, size))
+  for (const size of one ? cv.page === 'plain' ? [11, 10.8, 10.6, 10.4, 10.2, 10] : [10.2, 10, 9.8, 9.6, 9.4, 9.2, 9] : [10]) {
+    writeFileSync(html, (cv.page === 'plain' ? plainPage : page)(cv, size))
     const run = spawnSync(browser, ['--headless=new', '--disable-gpu', `--user-data-dir=${join(temp, 'browser')}`, '--no-pdf-header-footer', `--print-to-pdf=${pdf}`, pathToFileURL(html).href], { stdio: 'ignore', timeout: 60000 })
     if (run.status !== 0 && !existsSync(pdf)) throw new Error('The browser could not make the PDF')
     const count = pagesIn(pdf)
@@ -95,6 +128,8 @@ mkdirSync(folder, { recursive: true })
 try {
   write('Md_Abdul_Basit_Software_Developer', cvs.software)
   write('Md_Abdul_Basit_Unity_Game_Developer', cvs.games)
+  write('Md_Abdul_Basit_Resume_Software_Engineer', cvs.softwarePlain)
+  write('Md_Abdul_Basit_Resume_Game_Developer', cvs.gamesPlain)
   if (flag > 0) {
     const all = (list) => Object.keys(list)
     write('Md_Abdul_Basit_Master_CV', { title: 'Master CV: everything, to cut the others from', about: cvs.software.about, skills: all(skills), heading: 'Projects', projects: all(projects).map((id) => [id, 99]), note: cvs.games.note, training: all(training), solved: true }, false)
