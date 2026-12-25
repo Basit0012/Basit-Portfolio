@@ -87,7 +87,6 @@ h1:focus { outline: none; }
 .hero-who { font-size: 17px; }
 .hero-say { margin-top: 8px; font-size: clamp(20px, 2.5cqw, 32px); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; text-wrap: balance; }
 .hero-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(18px, 2vw, 28px); margin-top: 20px; }
-.hero .links a { min-height: 42px; }
 .field .links a { color: inherit; }
 
 /* Labelled lines with a thin rule above each */
