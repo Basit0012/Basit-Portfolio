@@ -60,4 +60,10 @@ export function countMe() {
   void say()
   document.addEventListener('visibilitychange', look)
   addEventListener('pagehide', leave)
+  return () => {
+    off = true
+    clearTimeout(timer)
+    document.removeEventListener('visibilitychange', look)
+    removeEventListener('pagehide', leave)
+  }
 }
