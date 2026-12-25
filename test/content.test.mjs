@@ -172,3 +172,10 @@ test('every case study explains a choice with a reason', () => {
     for (const [what, why] of s.choices) assert.ok(what && why.length > 20, `${slug}: ${what}`)
   }
 })
+
+test('every case study opens with numbers, and each says what it counts', () => {
+  for (const [slug, s] of Object.entries(stories)) {
+    assert.ok(s.numbers.length > 0, slug)
+    for (const [value, meaning] of s.numbers) assert.ok(/\d/.test(value) && meaning.length > 4, `${slug}: ${value}`)
+  }
+})
