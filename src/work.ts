@@ -60,6 +60,7 @@ export const stories: Record<string, Story> = {
     },
     choices: [
       ['No AI in the matching', 'Seven answers and seven fixed weights, with sleep counting most at 22%. The same two students always get the same score, and it can be explained.'],
+      ['Groups move together', 'All the beds for a group are claimed in one step. If the room is one bed short, nobody is moved.'],
     ],
     shots: [],
     missing: [],
