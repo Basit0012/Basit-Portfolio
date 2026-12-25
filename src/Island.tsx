@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { links } from './data'
-import { useCurrentSection } from './hooks'
+import { useCurrentSection, useTheme } from './hooks'
+import { MoonIcon, SunIcon } from './icons'
 import { useBrowserLayout } from './screen'
 
 const sections = ['projects', 'games', 'blender', 'about']
@@ -12,6 +13,7 @@ const title = (id: string) => id[0].toUpperCase() + id.slice(1)
  */
 export function Island() {
   const current = useCurrentSection(sections)
+  const toggle = useTheme()
   const [open, setOpen] = useState(false)
   const [near, setNear] = useState('')
   const lit = near || current
@@ -60,6 +62,9 @@ export function Island() {
         </div>
         <a className="island-cta" href={`mailto:${links.email}`} onClick={() => setOpen(false)}>Email me</a>
       </nav>
+      <button type="button" className="island-round theme" onClick={(e) => toggle(e.currentTarget)} aria-label="Light or dark" title="Light or dark">
+        <SunIcon /><MoonIcon />
+      </button>
       <a className="island-cta" href={`mailto:${links.email}`}>Email me</a>
     </header>
   )
