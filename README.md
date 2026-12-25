@@ -53,12 +53,11 @@ Each library has one job, and loads only when a visitor gets near it. With reduc
 | [Anime.js](https://animejs.com) | The GitHub year arriving, and the wave when a day is pressed | `src/sections/wave.ts` |
 | [React Spring](https://react-spring.dev) | The letters of my name at the end of every page | `src/layout/Name.tsx` |
 | [AutoAnimate](https://auto-animate.formkit.com) | The project list finding its new order when a group is picked | `src/sections/ProjectList.tsx` |
-| [Rive](https://rive.app) | The controller on the Games page, which copies a real one | `src/sections/Controller.tsx` |
 | [React Bits](https://reactbits.dev) | Buttons that lean towards the mouse | `src/ui/borrowed/Magnet.tsx` |
 | [Motion Primitives](https://motion-primitives.com) | The rolling digits | `src/ui/borrowed/SlidingNumber.tsx` |
 | [Magic UI](https://magicui.design) | The two belts of tools on About | `src/ui/borrowed/Marquee.tsx` |
 
-I drew the controller in code: `node scripts/controller.mjs` writes `public/media/controller.riv`. Where its buttons sit is in `src/sections/spots.ts`. `public/media/controller.webp` is the picture shown until it has loaded.
+The controller on the Games page is mine too, and it copies a real one that is plugged in. Every part is written as a formula: `python scripts/controller/build.py` turns them into `public/media/3d/controller.glb`, with its shadows worked out in Blender. `src/sections/controller3d.ts` lights and moves it with [three.js](https://threejs.org). `public/media/controller.webp` is the picture shown until it has loaded.
 
 ## What updates by itself
 
