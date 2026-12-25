@@ -23,6 +23,14 @@ function Pushable() {
       const passed = Math.min(0.032, last ? (time - last) / 1000 : 0.016)
       last = time
       let moving = false
+      // Small steps, so the springs behave the same on a slow screen
+      for (let t = 0; t < 4; t++) {
+        const dt = passed / 4
+        for (const l of all) {
+          l.turn += (-190 * l.lean - 7.5 * l.turn) * dt
+          l.lean += l.turn * dt
+        }
+      }
     }
   }, [])
 
