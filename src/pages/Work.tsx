@@ -1,5 +1,5 @@
 import { Clip } from '../Clip'
-import { games, projects, type Game, type Project } from '../data'
+import { cases, games, type Game, type Project } from '../data'
 import { Flow } from '../Flow'
 import { PlayIcon, TechList } from '../icons'
 import { HallwayDemo, IslandDemo, MagmaDemo } from '../Inside'
@@ -15,7 +15,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
   const watch = useWatch()
   const game = 'video' in w || !('chart' in w) ? (w as Game) : undefined
   const project = game ? undefined : (w as Project)
-  const all: (Project | Game)[] = game ? games : projects
+  const all: (Project | Game)[] = game ? games : cases
   const place = all.indexOf(w)
   const next = all[(place + 1) % all.length]
   const home = game ? '/games' : '/projects'
