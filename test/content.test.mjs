@@ -144,3 +144,7 @@ test('no two pages want the same address', () => {
 test('addresses are small letters and dashes', () => {
   for (const slug of slugs) assert.match(slug, /^[a-z0-9]+(-[a-z0-9]+)*$/)
 })
+
+test('every picture in a case study is there', () => {
+  for (const { shots } of Object.values(stories)) for (const s of shots) there(s.src)
+})
