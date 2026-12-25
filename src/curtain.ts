@@ -35,4 +35,5 @@ export async function drawCurtain(path: string, change: () => void) {
   sheet.innerHTML = `<p>${word}<img src="${picture(path)}" alt=""></p>`
   document.body.append(sheet)
   up = sheet
+  root.dataset.curtain = '' // the next page's title waits to be seen before it moves
 }
