@@ -11,3 +11,13 @@ export const Out = ({ href, children, label, className }: { href: string; childr
 export type Watch = { name: string; video?: string; youtube?: string }
 export const WatchContext = createContext<(w: Watch) => void>(() => {})
 export const useWatch = () => useContext(WatchContext)
+
+/** A word ringed in red pen. The ring draws itself once the page opens. */
+export const Circled = ({ children }: { children: ReactNode }) => (
+  <span className="circled">
+    {children}
+    <svg viewBox="0 0 126 38" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" d="M88 6.4C66 2.2 3 2.4 3 19.4 3 31.4 32 36 64 35.8 98 35.6 123 30.4 123 19 123 7.2 88 1 48 2.6" />
+    </svg>
+  </span>
+)
