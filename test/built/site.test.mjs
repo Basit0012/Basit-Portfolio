@@ -24,3 +24,17 @@ test('every page tells the browser which scripts it may run', () => {
 test('no page lets a planted script run', () => {
   for (const p of pages) for (const way of ["'unsafe-inline'", "'unsafe-eval'", '*', 'https:', 'data:']) assert.ok(!rules(p)['script-src'].includes(way), `${p.path}: ${way}`)
 })
+
+test('the script written into each page is the one the rules know', () => {
+  for (const p of pages) for (const [, own] of p.text.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+    assert.ok(rules(p)['script-src'].includes(`'sha256-${createHash('sha256').update(own).digest('base64')}'`), p.path)
+  }
+})
+
+test('the rules come before any script', () => {
+  for (const { text, path } of pages) assert.ok(text.indexOf('Content-Security-Policy') < text.indexOf('<script'), path)
+})
+
+test('the page may only talk to this site and cal.com', () => {
+  for (const p of pages) assert.deepEqual(rules(p)['connect-src'].filter((s) => s.startsWith('http')), ['https://api.cal.com'], p.path)
+})
