@@ -124,4 +124,16 @@ export const stories: Record<string, Story> = {
     ],
     missing: ['The code isn’t public yet.', 'It gives you two arguments and an opinion. It isn’t financial advice.'],
   },
+
+  'the-endless-hallway': {
+    role: 'Made alone, with AI coding help',
+    numbers: [],
+    hard: {
+      title: 'Knowing whether you can see it',
+      text: [],
+    },
+    choices: [],
+    shots: [],
+    missing: [],
+  },
 }
