@@ -198,3 +198,7 @@ test('every link to a live site is secure', () => {
 test('my own links are all secure', () => {
   for (const [name, href] of Object.entries(links)) if (!['email', 'call'].includes(name)) assert.match(href, /^https:\/\//, name)
 })
+
+test('every CV on offer is there, in both designs', () => {
+  for (const c of cvs) for (const path of [c.href, c.plain]) there(path)
+})
