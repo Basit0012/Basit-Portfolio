@@ -47,6 +47,8 @@ export function countMe() {
         off = true // no counter connected: don't ask again
         return
       }
+      traffic = await r.json()
+      listeners.forEach((changed) => changed())
     } catch {
     }
   }
