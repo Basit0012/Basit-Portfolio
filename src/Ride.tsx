@@ -45,7 +45,7 @@ export function Ride({ title, count, children }: { title: string; count: number;
       <div className="ride-hold">
         <div className="ride-head">
           <h2>{title}</h2>
-          <a href="#all-projects">All projects</a>
+          <a href="#all-projects">See the full list</a>
         </div>
         <ul className="project-cards" ref={track} onFocus={follow}>{children}</ul>
         <div className="ride-line" aria-hidden="true"><i /></div>
