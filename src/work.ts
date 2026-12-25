@@ -127,7 +127,9 @@ export const stories: Record<string, Story> = {
 
   'the-endless-hallway': {
     role: 'Made alone, with AI coding help',
-    numbers: [],
+    numbers: [
+      ['147', 'automated tests, all passing'],
+    ],
     hard: {
       title: 'Knowing whether you can see it',
       text: [],
