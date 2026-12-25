@@ -344,6 +344,9 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
   41%, 50% { scale: 1.15; translate: 11px 14px; animation-timing-function: ease-in-out; }
   55%, 100% { scale: 1; translate: 0 0; }
 }
+@keyframes drag-frame {
+  0%, 67.9% { inset: 0 100% 100% 0; opacity: 0; --drawn-wide: 0; --drawn-high: 0; }
+}
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
 .prose > * + * { margin-top: 16px; }
