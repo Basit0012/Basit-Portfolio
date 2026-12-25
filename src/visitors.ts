@@ -55,4 +55,7 @@ export function countMe() {
     clearTimeout(timer)
     if (!off) timer = window.setTimeout(say, EVERY)
   }
+  const look = () => void say()
+  void say()
+  document.addEventListener('visibilitychange', look)
 }
