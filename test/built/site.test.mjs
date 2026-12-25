@@ -67,3 +67,19 @@ test('the picture for shared links is there', () => {
 test('the site’s own code isn’t published a second time as source maps', () => {
   assert.deepEqual(files.filter((f) => f.endsWith('.map')), [])
 })
+
+test('no page is heavier than 150 KB before it is packed', () => {
+  for (const { path } of pages) assert.ok(statSync(new URL(path, dist)).size < 150 * 1024, path)
+})
+
+test('the first script leaves the 3D for later', () => {
+  const [, first] = /<script type="module"[^>]*src="\/([^"]+)"/.exec(read('index.html'))
+  assert.ok(statSync(new URL(first, dist)).size < 500 * 1024, `${Math.round(statSync(new URL(first, dist)).size / 1024)} KB`)
+  assert.doesNotMatch(read(first), /WebGLRenderer: /)
+})
+
+test('no phone number, key or private folder is in what visitors get', () => {
+  for (const f of [...code, ...pages.map((p) => p.path), 'robots.txt']) {
+    assert.doesNotMatch(read(f), /\+91[\s-]?[6-9]\d{4}|gh[pousr]_[A-Za-z0-9]{30}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{32}|C:\\\\?Users/, f)
+  }
+})
