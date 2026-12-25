@@ -6,6 +6,7 @@ export type Story = {
   numbers: [value: string, meaning: string][]
   /** For a game, the idea behind it. */
   problem: string[]
+  built: [part: string, what: string][]
   hard: { title: string; text: string[] }
   choices: [what: string, why: string][]
   /** The first one is the big picture at the top. */
