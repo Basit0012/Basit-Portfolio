@@ -115,3 +115,16 @@ test('leaving never hands out a number', () => {
   countHere(visit(one, { left: true }), book)
   assert.equal(book.people, 0)
 })
+
+test('coming back later brings the old number back', () => {
+  const book = empty()
+  countHere(visit(one), book, 0)
+  countHere(visit(one, { left: true }), book, 1)
+  countHere(visit(two), book, 2)
+  assert.equal(countHere(visit(one), book, 3).you, 1)
+})
+
+test('the online counter turns the database’s list into names', async () => {
+  mock.method(globalThis, 'fetch', async () => Response.json({ result: [73, 4, 90, 120] }))
+  assert.deepEqual(await countOnline(visit(one), database), { you: 73, here: 4, people: 90, views: 120 })
+})
