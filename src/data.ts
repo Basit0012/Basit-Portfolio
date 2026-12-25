@@ -60,4 +60,33 @@ export const projects: Project[] = [
     live: 'https://metriverify-fawn.vercel.app',
     code: repo('Capstone-149'),
   },
+  {
+    name: 'Hostel Allocation',
+    kind: 'Web app',
+    what: 'Students at my university answer questions about sleep, noise and food, see who they would live well with, and apply for a room as a group.',
+    how: 'The hard part was two people wanting the same bed at the same second. The database locks the beds while it allots them, so only one gets it. I wrote most of the code, with one teammate.',
+    colour: 'yellow',
+    chart: {
+      height: 126,
+      says: 'Seven habits become a match score, matched students form a group, the database locks the beds, and the group gets its beds in one room together.',
+      steps: [
+        { id: 'habits', x: 0, y: 0, name: 'Seven habits', note: 'sleep, noise, food' },
+        { id: 'score', x: 120, y: 0, name: 'Match score', note: 'weighted', look: 'paper' },
+        { id: 'group', x: 240, y: 0, name: 'Group', note: 'agrees on a room' },
+        { id: 'lock', x: 240, y: 82, name: 'Bed lock', note: 'one at a time', look: 'check' },
+        { id: 'beds', x: 120, y: 82, name: 'Beds', note: 'claimed together', look: 'solid' },
+        { id: 'room', x: 0, y: 82, name: 'Same room', note: 'for the group', look: 'end' },
+      ],
+      links: [
+        ['habits', 'score', 'r', 'l'],
+        ['score', 'group', 'r', 'l'],
+        ['group', 'lock', 'b', 't'],
+        ['lock', 'beds', 'l', 'r'],
+        ['beds', 'room', 'l', 'r'],
+      ],
+    },
+    fact: ['14', 'hostels'],
+    tech: ['Django', 'PostgreSQL', 'React', 'TypeScript'],
+    code: repo('Hostel-Allocation-and-Roommate-Matching'),
+  },
 ]
