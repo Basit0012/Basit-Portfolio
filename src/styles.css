@@ -78,6 +78,7 @@ h1:focus { outline: none; }
 .pick-what { max-width: 40ch; font-size: 18px; line-height: 1.45; }
 .pick-number { margin-top: auto; padding-top: 28px; font-size: 16px; font-weight: 550; line-height: 1.35; }
 .pick-number b { display: block; font: 400 clamp(56px, 6vw, 88px)/1.05 var(--display); }
+.pick-shot { position: relative; margin: clamp(20px, 3vw, 44px) 0 0; border-radius: 16px 0 0 0; background: #17171a; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12); transition: translate 0.5s var(--out); }
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
 .band-title { display: flex; align-items: start; }
