@@ -22,7 +22,7 @@ export type Page = {
 export const pages: Page[] = [
   {
     path: '/', title: 'Basit, software developer from Hyderabad',
-    description: 'Basit is a software developer from Hyderabad. Web systems, Unity games with gameplay videos, and Blender models you can turn in 3D. Open to internships.',
+    description: 'Basit is a software developer from Hyderabad. Web systems, Unity games and Blender models you can turn in 3D. Open to internships and freelance work.',
     draw: (github) => <Home github={github} />,
   },
   {
@@ -44,7 +44,7 @@ export const pages: Page[] = [
   },
   {
     path: '/about', title: 'About Basit',
-    description: 'Basit is a final-year computer science student and software developer from Hyderabad. Open to internships.',
+    description: 'Basit is a final-year computer science student and software developer from Hyderabad. Open to internships and freelance work.',
     draw: (github) => <About github={github} />,
   },
 ]
