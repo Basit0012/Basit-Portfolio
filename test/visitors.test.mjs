@@ -30,3 +30,7 @@ test('an empty visit is turned away', () => {
 test('an id that is not text is turned away', () => {
   for (const id of [7, true, [one], { id: one }]) assert.equal(readVisit({ id }), null)
 })
+
+test('an id with anything added to it is turned away', () => {
+  for (const id of [`${one} `, `${one}'`, `x${one}`, `${one}\n`]) assert.equal(readVisit({ id }), null, JSON.stringify(id))
+})
