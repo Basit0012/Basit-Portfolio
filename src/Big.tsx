@@ -116,6 +116,10 @@ function useLean<T extends HTMLElement>() {
       frame = requestAnimationFrame(step)
     }
     addEventListener('pointermove', move, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      removeEventListener('pointermove', move)
+    }
   }, [])
   return box
 }
