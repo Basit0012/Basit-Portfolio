@@ -80,6 +80,11 @@ function played(root: Object3D, clip: AnimationClip) {
   }
   restart()
   return {
+    step(seconds: number) {
+      if (action.paused) return false
+      mixer.update(seconds)
+      return true
+    },
     restart,
   }
 }
