@@ -60,3 +60,13 @@ test('forks are left out', async () => {
   answer([repo(), repo({ name: 'two', fork: true })])
   assert.deepEqual((await readGithub()).repos.map((r) => r.name), ['one'])
 })
+
+test('archived repos are left out', async () => {
+  answer([repo(), repo({ name: 'two', archived: true })])
+  assert.deepEqual((await readGithub()).repos.map((r) => r.name), ['one'])
+})
+
+test('empty repos are left out', async () => {
+  answer([repo(), repo({ name: 'two', size: 0 })])
+  assert.deepEqual((await readGithub()).repos.map((r) => r.name), ['one'])
+})
