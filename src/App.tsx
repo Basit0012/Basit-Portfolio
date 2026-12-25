@@ -31,6 +31,7 @@ function Player({ watch, onClose }: { watch: Watch | null; onClose: () => void }
 
 export function App() {
   useSmoothScroll()
+  useEffect(startRouter, [])
   const github = useGithub()
   const page = pageAt(usePath())
   const [watching, setWatching] = useState<Watch | null>(null)
