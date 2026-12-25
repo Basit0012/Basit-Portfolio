@@ -56,5 +56,9 @@ function Pushable() {
     return () => cancelAnimationFrame(frame)
   }, [])
 
+  const light = (el: HTMLElement, touch: boolean) => {
+    el.classList.add('is-lit')
+    clearTimeout(Number(el.dataset.off))
+  }
 }
 
