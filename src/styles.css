@@ -85,6 +85,17 @@ main, footer { width: min(100% - 40px, 680px); margin-inline: auto; }
 .links a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; color: var(--soft); font-size: 15px; text-decoration: none; }
 .links a:hover { color: var(--ink); }
 
+section.github { padding-top: 96px; }
+.graph svg { clip-path: inset(-4px); }
+@media (min-width: 701px) { .graph svg { max-width: 100%; height: auto; } }
+.graph.arrived svg { transition: clip-path 1.5s cubic-bezier(.4, 0, .2, 1); }
+.graph.waiting svg { clip-path: inset(-4px 100% -4px -4px); }
+.graph { --none: #e9e9ed; --a: #a9e5c8; --b: #5cc795; --c: #2a9d68; --d: #14663f; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+:root[data-theme='dark'] .graph { --none: #26262b; --a: #1d4d37; --b: #2a7a55; --c: #45b07e; --d: #8be8bb; }
+.graph text { fill: var(--soft); font-size: 12px; }
+.shade-0 { fill: var(--none); } .shade-1 { fill: var(--a); } .shade-2 { fill: var(--b); } .shade-3 { fill: var(--c); } .shade-4 { fill: var(--d); }
+.graph rect:hover { stroke: var(--ink); stroke-width: 1.5; }
+
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 @media (max-width: 700px) {

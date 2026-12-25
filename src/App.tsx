@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react'
+import { Contributions } from './Contributions'
 import { links } from './data'
 import { useGithub } from './live'
 import { useSmoothScroll } from './hooks'
@@ -50,6 +51,10 @@ export function App() {
             <li><a href={`mailto:${links.email}`}><MailIcon />{links.email}</a></li>
             {links.resume && <li><Out href={links.resume}><FileIcon />Résumé</Out></li>}
           </ul>
+        </section>
+
+        <section className="github">
+          <Contributions days={github.days} total={github.total} />
         </section>
       </main>
     </>
