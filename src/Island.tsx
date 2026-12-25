@@ -70,7 +70,7 @@ export function Island() {
           {sections.map((id) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={`/${id}`}
               className={lit === id ? 'is-lit' : undefined}
               aria-current={current === id ? 'true' : undefined}
               onPointerEnter={(e) => e.pointerType === 'mouse' && setNear(id)}
