@@ -1,9 +1,10 @@
 import { type ReactNode } from 'react'
 import { Contributions, Count } from './Contributions'
-import { links } from './data'
+import { links, type Project } from './data'
+import { Flow } from './Flow'
 import { useGithub } from './live'
 import { useSmoothScroll } from './hooks'
-import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon } from './icons'
+import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, TechList, XIcon } from './icons'
 import { Island } from './Island'
 import { Photo } from './Photo'
 
@@ -22,6 +23,28 @@ const Circled = ({ children }: { children: ReactNode }) => (
     </svg>
   </span>
 )
+
+const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+const repoName = (href?: string) => href?.split('/')[4] // https://github.com/me/NAME/…
+function ProjectCard({ project: p, updated }: { project: Project; updated?: string }) {
+  return (
+    <li className={`project is-${p.colour}`}>
+      <h3>{p.name}</h3>
+      <p>{p.what}</p>
+      <p className="how">{p.how}</p>
+      <Flow chart={p.chart} />
+      <p className="fact"><b>{p.fact[0]}</b> {p.fact[1]}</p>
+      <TechList of={p.tech} />
+      {(p.live || p.code) && (
+        <p className="card-links">
+          {p.live && <Out href={p.live} label={`${p.name} website`}>Website</Out>}
+          {p.code && <Out href={p.code} label={`${p.name} code`}>Code</Out>}
+          {updated && <span>Updated {shortDate.format(new Date(updated))}</span>}
+        </p>
+      )}
+    </li>
+  )
+}
 
 export function App() {
   useSmoothScroll()
