@@ -105,6 +105,7 @@ export const stories: Record<string, Story> = {
     built: [
       ['An agent with a choice', 'It decides whether to answer from memory, search the web or read your files.'],
       ['Search by meaning', 'It finds the passage about your question, even when the file uses other words.'],
+      ['Accounts', 'Sign in with an email and a password, and keep separate chats.'],
     ],
     hard: {
       title: 'Sources that can’t be made up',
