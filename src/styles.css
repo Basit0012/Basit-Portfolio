@@ -70,7 +70,7 @@ h1:focus { outline: none; }
 .is-cube img { transform-origin: 50% 50%; transition: rotate 0.4s var(--out); }
 .is-cube img[hidden] { display: none; }
 .is-cube:hover img { rotate: -7deg; }
-@keyframes drop { 0% { transform: translateY(-160%) rotate(-12deg); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); } }
+@keyframes drop { 0% { transform: translateY(-160%) rotate(-12deg); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 30% { opacity: 1; } }
 .button { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 26px; background: #17171a; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; transition: scale 0.2s, background-color 0.2s; }
 .button:hover { background: #333338; }
 .button:active { scale: 0.97; }
