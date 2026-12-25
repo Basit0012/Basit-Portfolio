@@ -726,7 +726,7 @@ footer .facts .links a:hover { text-decoration: underline; text-underline-offset
 /* Short laptop screens: the whole ending fits under the menu */
 @media (min-width: 1001px) and (max-height: 820px) {
   .footer-ask { font-size: min(118px, 24cqw); }
-  footer .facts > div { min-height: 50px; }
+  footer .facts > div { min-height: 50px; padding: 4px 0; }
 }
 article + footer { padding-top: 72px; }
 
