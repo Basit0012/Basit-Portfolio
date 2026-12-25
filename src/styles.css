@@ -256,7 +256,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .is-plain .year-top { grid-template-columns: minmax(0, 1fr) auto; }
 .year-count { font-size: 18px; font-weight: 600; }
 .year-count b { display: block; margin-left: -0.02em; font: 400 clamp(96px, 17vw, 220px)/1.06 var(--display); font-variant-numeric: tabular-nums; }
-.year-say { margin-bottom: 14px; }
+.year-say { margin-bottom: 14px; font-size: clamp(21px, 2vw, 27px); font-weight: 550; line-height: 1.38; letter-spacing: -0.012em; text-wrap: pretty; }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
