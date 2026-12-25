@@ -88,6 +88,11 @@ export default function Call({ onClose }: { onClose: () => void }) {
       </div>
       <div className="call-main">
         <button type="button" className="call-close" onClick={() => dialog.current?.close()}>Close</button>
+        {booked ? (
+          <div className="call-done" role="status">
+            <h3 ref={step} tabIndex={-1}>{booked.waits ? 'Nearly there' : 'See you then'}</h3>
+            <p className="call-when">{longDay(booked.start)}<br />{clock(booked.start)} to {clock(booked.end)}</p>
+          </div>
       </div>
     </dialog>
   )
