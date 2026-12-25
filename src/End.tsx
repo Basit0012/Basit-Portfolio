@@ -102,6 +102,7 @@ export function End() {
         </div>
         <Facts>
           <Fact name="Status"><span className="live">Open to internships</span></Fact>
+          <Fact name="Based in"><Clock says /></Fact>
         </Facts>
       </div>
     </footer>
