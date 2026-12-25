@@ -172,7 +172,9 @@ export const stories: Record<string, Story> = {
       ['A curve through a few points', 'A Catmull-Rom spline turns a handful of points into a smooth road for the opening drive. That drive is switched off in the current scene.'],
       ['Sound that follows speed', 'The engine’s pitch rises as you go faster.'],
     ],
-    shots: [],
+    shots: [
+      { src: '/media/magma-lava.webp', alt: 'A narrow valley with a pool of lava across the path', says: 'The lava crossing' },
+    ],
     missing: [],
   },
 }
