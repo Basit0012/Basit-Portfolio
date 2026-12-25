@@ -23,3 +23,12 @@ export const AHEAD = 28
 /** An answer from cal.com that the visitor can do something about. */
 export class Refused extends Error {}
 
+async function ask<T>(path: string, version: string, body?: object): Promise<T> {
+  const res = await fetch(SERVICE + path, {
+    headers: { 'cal-api-version': version, ...(body && { 'Content-Type': 'application/json' }) },
+    ...(body && { method: 'POST', body: JSON.stringify(body) }),
+    signal: AbortSignal.timeout(15_000),
+  })
+  return answer.data
+}
+
