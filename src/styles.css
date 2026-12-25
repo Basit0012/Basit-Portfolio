@@ -538,6 +538,7 @@ article + footer { padding-top: 72px; }
   .hero-say { font-size: 25px; }
   .band { padding-top: 112px; }
   .sheet { padding-top: 104px; }
+  .numbers { grid-template-columns: 1fr; gap: 18px; }
   .project { padding: 20px 16px; }
   .project h3 { font-size: 28px; }
   .list li > button { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 10px 0; }
