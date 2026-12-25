@@ -43,3 +43,7 @@ test('every box fits inside its diagram', () => {
     for (const s of steps) assert.ok(s.x >= 0 && s.x + 100 <= 340 && s.y >= 0 && s.y + 44 <= height, `${name}: ${s.name}`)
   })
 })
+
+test('no diagram is taller than its boxes need', () => {
+  each(({ steps, height }, name) => assert.equal(height, Math.max(...steps.map((s) => s.y)) + 44, name))
+})
