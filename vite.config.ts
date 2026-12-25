@@ -28,6 +28,12 @@ function api(): Plugin {
 export default defineConfig({ plugins: [react(), api()], server: { port: 5199, strictPort: true } })
 /** The visitor counter on this computer. It keeps its own small file, so test visits never mix with real ones. */
 function visitors(): Plugin {
+  const file = 'node_modules/.cache/visitors.json'
   let book = { people: 0, views: 0, numbers: {}, here: {} }
+  try {
+    book = JSON.parse(readFileSync(file, 'utf8'))
+  } catch {
+    // The first visit
+  }
 }
 
