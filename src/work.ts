@@ -203,6 +203,7 @@ export const stories: Record<string, Story> = {
       ['4', 'driven wheels, each with its own suspension'],
       ['1,450 kg', 'the weight of the 4×4'],
     ],
+    problem: ['A driving game where the road is the problem. Seven gates through a volcanic valley, in a tall 4×4 that would love to roll over, past lava that would love to help.'],
     hard: {
       title: 'Keeping a tall 4×4 on its wheels',
       text: [
