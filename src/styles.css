@@ -744,7 +744,7 @@ article + footer { padding-top: 72px; }
 h2 + p + .call-zone { margin-top: auto; }
 .call-main { position: relative; min-height: 580px; padding: 28px; }
 .call-close { position: absolute; top: 20px; right: 20px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--shade); color: inherit; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-.call h3 { margin: 4px 100px 18px 0; font-size: 21px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; text-transform: none; }
+.call h3 { margin: 4px 100px 18px 0; font-size: 21px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; text-transform: none; outline: none; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
 .player::backdrop { background: rgb(0 0 0 / 0.75); }
