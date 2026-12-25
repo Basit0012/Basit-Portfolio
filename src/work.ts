@@ -314,6 +314,7 @@ export const stories: Record<string, Story> = {
       title: 'A vehicle you’re not allowed to delete',
       text: [
         'A rental doesn’t copy the car into itself. It only remembers the car’s ID, and the receipt looks up the rest. Delete the car and every old receipt loses its make, model and rate.',
+        'So the program checks twice before it deletes anything. A vehicle that’s out can’t be removed. Neither can one that was ever rented, because its history still needs it.',
       ],
     },
   },
