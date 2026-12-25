@@ -104,6 +104,12 @@ export default function Call({ onClose }: { onClose: () => void }) {
               <a className="button is-quiet" href={`mailto:${links.email}?subject=A%20call`}>Email me</a>
             </div>
           </div>
+        ) : time ? (
+          <form onSubmit={send}>
+            <h3 ref={step} tabIndex={-1}>{longDay(time)}, {clock(time)}</h3>
+            <label>Your name<input name="name" autoComplete="name" required maxLength={80} /></label>
+            <label>Email<input name="email" type="email" autoComplete="email" required maxLength={120} /></label>
+          </form>
       </div>
     </dialog>
   )
