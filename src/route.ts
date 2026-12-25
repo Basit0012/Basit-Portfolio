@@ -47,14 +47,18 @@ function show(path: string, way: Way, y: number, hash = '', card?: HTMLElement) 
   }
   // A card grows into the page it opens. Anything else slides the next page up like a sheet.
   root.dataset.nav = way
+  delete root.dataset.opened
   if (card) card.style.viewTransitionName = 'sheet'
   const move = document.startViewTransition(() => {
     if (card) card.style.viewTransitionName = ''
     draw()
+    // Only now: while the card is being pictured, a page that is itself an open card must not share its name
+    if (card) root.dataset.opened = ''
   })
   void move.updateCallbackDone.then(arrive, () => {})
   void move.finished.finally(() => {
     delete root.dataset.nav
+    delete root.dataset.opened
   })
 }
 
