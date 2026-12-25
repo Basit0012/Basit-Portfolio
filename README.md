@@ -18,6 +18,7 @@ A short home page, and a page of its own for each section, project and game. Bui
 | `src/lib/` | Code without a look of its own: scrolling, moving between pages, sounds, live numbers |
 | `src/styles/` | One stylesheet for each part, put together in order by `index.css` |
 | `api/`, `server/` | The two small online services, and the code they share with `npm run dev` |
+| `.github/` | Building and publishing the site on GitHub Pages |
 | `scripts/` | What runs before and after a build |
 | `cv/` | The facts and designs of my CVs |
 | `public/` | Pictures, clips, 3D files, certificates and CVs, served as they are |
@@ -63,13 +64,17 @@ I drew the controller in code: `node scripts/controller.mjs` writes `public/medi
 
 `api/github.mjs` asks GitHub for the contribution graph, the "Updated" dates and new public repos. A new repo joins the project list once it has a description and a main language. Texts, pictures and diagrams are changed by hand in `src/content/data.ts` and `src/content/work.ts`.
 
+## Putting it online
+
+`.github/workflows/publish.yml` builds the site and publishes it on GitHub Pages at my own address (Settings > Pages > Custom domain). The site has to sit at the top of an address, so the workflow stops if no domain is connected. GitHub Pages can't run `api/`, so there the GitHub numbers come from the last build.
+
 ## The visitor counter
 
-`api/visitors.mjs` counts each browser once and shows how many people are here now. `npm run dev` keeps its own count on this computer. Online it needs an Upstash Redis database connected to the project on Vercel. Until then the row stays empty.
+`api/visitors.mjs` counts each browser once and shows how many people are here now. `npm run dev` keeps its own count on this computer. Online it needs an Upstash Redis database connected to the project on Vercel. Until then the row stays empty. On GitHub Pages, which runs no code, the row is left out.
 
 ## Search engines
 
-The build writes every page into its own HTML file, with a title, a description, a share picture (`public/share.jpg`), structured data and `robots.txt`. The canonical link and `sitemap.xml` need the site's address: Vercel gives it, anywhere else set `SITE_URL` when building.
+The build writes every page into its own HTML file, with a title, a description, a share picture (`public/share.jpg`), structured data and `robots.txt`. The canonical link and `sitemap.xml` need the site's address: the publishing workflow gives it, anywhere else set `SITE_URL` when building.
 
 ## Credits
 
