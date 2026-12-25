@@ -42,5 +42,6 @@ export const Contacts = () => (
     <li><Out href={links.github}><GithubIcon />GitHub</Out></li>
     <li><Out href={links.linkedin}><LinkedinIcon />LinkedIn</Out></li>
     <li><Out href={links.x} label="@basitxek on X"><XIcon />@basitxek</Out></li>
+    <li><a href={`mailto:${links.email}`}><MailIcon />{links.email}</a></li>
   </ul>
 )
