@@ -52,10 +52,17 @@ export const About = ({ github }: { github: Github }) => (
           <Contacts />
         </div>
       </section>
-      <section className="github">
-        <h2><Out href={links.github}><Count to={github.total} /> contributions</Out> on GitHub in the last year</h2>
+    </div>
+    <section className="year is-plain" aria-label="My year on GitHub">
+      <div className="wrap">
+        <div className="year-top">
+          <p className="year-count"><Count to={github.total} />contributions on GitHub in the last year</p>
+          <Out href={links.github}>My GitHub</Out>
+        </div>
         <Contributions days={github.days} total={github.total} />
-      </section>
+      </div>
+    </section>
+    <div className="wrap">
       <section>
         <h2>What I work with</h2>
         <Skills />
