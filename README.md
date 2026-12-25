@@ -23,7 +23,7 @@ A short home page, and a page of its own for each section, project and game. Bui
 
 ## What updates by itself
 
-`api/github.mjs` asks GitHub for the contribution graph, the "Updated" dates and new public repos. A new repo joins the project list once it has a description and a main language. Texts, pictures and diagrams are changed by hand in `src/data.ts`.
+`api/github.mjs` asks GitHub for the contribution graph, the "Updated" dates and new public repos. A new repo joins the project list once it has a description and a main language. Texts, pictures and diagrams are changed by hand in `src/data.ts` and `src/work.ts`.
 
 ## Search engines
 
