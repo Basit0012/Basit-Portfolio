@@ -133,7 +133,6 @@ h1:focus { outline: none; }
 .head h2 { margin: 0; }
 .head a { flex: none; padding: 8px 0; font-weight: 600; }
 
-.door-name { padding: 16px 10px 10px; font-size: 16px; line-height: 1.4; }
 .door-name b { display: block; margin-bottom: 4px; font: 400 clamp(36px, 4vw, 56px)/1.1 var(--display); text-transform: uppercase; }
 /* Coloured cards, one across the page or two side by side */
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
