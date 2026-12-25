@@ -305,5 +305,8 @@ export const stories: Record<string, Story> = {
       ['3', 'text files that remember everything'],
     ],
     problem: ['A rental desk has to know three things at any moment: what’s free, who has the rest, and what they owe. This program keeps track of all three, even after you close it.'],
+    built: [
+      ['For customers', 'Make an account, search by ID or type, rent for 1 to 365 days, return the vehicle and see your rentals.'],
+    ],
   },
 }
