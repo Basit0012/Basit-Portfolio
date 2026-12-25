@@ -284,7 +284,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .numbers div { padding-top: 14px; border-top: 2px solid var(--on); }
 .numbers dt { font: 400 clamp(48px, 6.4vw, 96px)/1.1 var(--display); white-space: nowrap; }
 .numbers dd { max-width: 26ch; font-size: 17px; font-weight: 500; line-height: 1.4; }
-.lead-shot { position: relative; margin: calc(clamp(120px, 16vw, 260px) * -1 + 56px) 0 0; border-radius: 18px; background: #17171a; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14), 0 30px 60px -30px rgb(0 0 0 / 0.45); }
+.lead-shot { position: relative; margin: calc(clamp(120px, 16vw, 260px) * -1 + 56px) 0 0; border-radius: 18px; background: var(--black); overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14), 0 30px 60px -30px rgb(0 0 0 / 0.45); }
 .lead-shot img { width: 100%; height: auto; }
 .lead-shot.is-game { aspect-ratio: 16 / 9; }
 .lead-shot.is-game img { height: 100%; object-fit: cover; }
