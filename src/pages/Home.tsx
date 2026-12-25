@@ -71,6 +71,9 @@ export const Home = ({ github }: { github: Github }) => (
       <div className="wrap">
         <div className="year-top">
           <p className="year-count"><Count to={github.total} />contributions on GitHub in the last year</p>
+          <div>
+            <p className="year-say">I like the part where things go wrong: two people pressing the button at once, a certificate someone edited, an enemy that loses sight of you.</p>
+            <a href="/about">More about me</a>
           </div>
         </div>
       </div>
