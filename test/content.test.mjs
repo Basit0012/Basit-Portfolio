@@ -136,3 +136,7 @@ test('every project and game has a case study', () => {
 test('no case study is left without its project', () => {
   for (const slug of Object.keys(stories)) assert.ok(slugs.includes(slug), slug)
 })
+
+test('no two pages want the same address', () => {
+  once(slugs)
+})
