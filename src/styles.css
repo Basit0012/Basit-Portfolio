@@ -81,6 +81,7 @@ h1:focus { outline: none; }
 .button.is-quiet:hover { background: rgb(0 0 0 / 0.1); }
 :root[data-theme='dark'] :is(.hero, footer) .button { background: var(--yellow); color: #17171a; }
 :root[data-theme='dark'] :is(.hero, footer) .button:hover { background: #ffc53d; }
+:root[data-theme='dark'] footer .button { background: var(--yellow); color: var(--black); }
 
 /* The first screen, on two columns: my name and my photo in a tile as tall as its letters, then the words under each.
    The numbers trim Anton's own space around capitals, so the letters themselves touch the edges. */
