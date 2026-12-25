@@ -320,6 +320,7 @@ section .list-head h2 { margin: 0; }
 .stage-marker { position: absolute; top: 0; left: 0; border-radius: 22px; background: #fff; transition: translate 0.4s var(--out), width 0.4s var(--out); }
 .stage + .card-links { margin-top: 16px; }
 
+.prose { max-width: 64ch; }
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
 .player::backdrop { background: rgb(0 0 0 / 0.75); }
 .player video, .player iframe { display: block; width: 100%; max-height: 75vh; aspect-ratio: 16 / 9; border: 0; }

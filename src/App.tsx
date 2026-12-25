@@ -192,6 +192,13 @@ export function App() {
           </p>
         </section>
 
+        <section id="about">
+          <h2>About</h2>
+          <p className="prose">
+            I like the part where things go wrong: two people pressing the button at once, a certificate someone edited, an enemy
+            that loses sight of you. I’ve solved more than 195 problems on LeetCode and GeeksforGeeks, mostly in C++.
+          </p>
+        </section>
       </main>
       <Player watch={watching} onClose={() => setWatching(null)} />
     </>
