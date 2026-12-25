@@ -1,3 +1,4 @@
+import { film, links, repo } from '../data'
 import { Band, Out, useWatch } from '../parts'
 import { Stage } from '../Stage'
 
@@ -8,6 +9,7 @@ export const Blender = () => (
       <section>
         <h2>Pick one and turn it</h2>
         <Stage />
+        <p className="card-links"><Out href={repo('blender-3d-models')}>All models on GitHub</Out></p>
       </section>
     </div>
   </>
