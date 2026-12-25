@@ -146,3 +146,10 @@ test('the guardian goes back to its patrol when it loses you', () => {
   g.tick({ x: g.x + 5, z: g.z }, 1 / 60)
   assert.equal(g.tick(far, 1 / 60), 'patrol')
 })
+
+test('the guardian rests a second and a half at each stop', () => {
+  const g = new Guardian()
+  let rest = 0
+  live(g, far, 14, () => void (g.moving || (rest += 1 / 60)))
+  assert.ok(Math.abs(rest - rules.wait) < 0.1, `rested ${rest} s`)
+})
