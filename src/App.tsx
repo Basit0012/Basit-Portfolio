@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react'
+import { links } from './data'
 import { useSmoothScroll } from './hooks'
 
 const Out = ({ href, children, label }: { href: string; children: ReactNode; label?: string }) => (
@@ -19,6 +20,7 @@ export function App() {
           <div>
             <h1>Basit</h1>
             <p>Software developer, from Hyderabad</p>
+            <p className="open"><a href={`mailto:${links.email}?subject=Internship`}>Open to internships</a></p>
           </div>
         </section>
       </main>
