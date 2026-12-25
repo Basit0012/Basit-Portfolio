@@ -210,7 +210,9 @@ export const stories: Record<string, Story> = {
 
   'relic-dash': {
     role: 'University project, with AI coding help',
-    numbers: [],
+    numbers: [
+      ['8 m', 'and the guardian starts chasing you'],
+    ],
     hard: {
       title: 'Finding a way across an island that didn’t exist a second ago',
       text: [],
