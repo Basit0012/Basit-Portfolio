@@ -53,3 +53,11 @@ export function Prop({ name, size: [width, height], late = 0, ...place }: Place 
   )
 }
 
+/** A lifebuoy thrown over a letter: half of it passes behind, half in front. */
+export const Ring = (place: Place) => (
+  <>
+    <span className="prop is-ring is-behind" style={placed(place)}><img src="/media/props/ring.webp" alt="" width="810" height="420" draggable={false} /></span>
+    <span className="prop is-ring" style={placed(place)}><img src="/media/props/ring-front.webp" alt="" width="810" height="420" draggable={false} /></span>
+  </>
+)
+
