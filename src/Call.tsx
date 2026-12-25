@@ -110,6 +110,7 @@ export default function Call({ onClose }: { onClose: () => void }) {
             <label>Your name<input name="name" autoComplete="name" required maxLength={80} /></label>
             <label>Email<input name="email" type="email" autoComplete="email" required maxLength={120} /></label>
             <label><span>What’s it about? <i>Optional</i></span><textarea name="about" rows={3} maxLength={600} /></label>
+            {wrong && <p className="call-wrong" role="alert">{wrong}</p>}
           </form>
       </div>
     </dialog>
