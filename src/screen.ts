@@ -27,3 +27,22 @@ let scrolledAt = -1000
 if (typeof window !== 'undefined') addEventListener('scroll', () => (scrolledAt = performance.now()), { passive: true, capture: true })
 /** True while the page is moving. */
 export const scrolling = () => performance.now() - scrolledAt < 180
+
+/** Without a graphics card, small animations hold still while the page scrolls, so the scrolling itself stays smooth. */
+export function holdWhileScrolling(stop: () => void, go: () => void) {
+  if (!noGraphicsCard()) return
+  let timer = 0
+  const hold = () => {
+    if (!timer) stop()
+    clearTimeout(timer)
+    timer = window.setTimeout(() => {
+      timer = 0
+      go()
+    }, 220)
+  }
+  addEventListener('scroll', hold, { passive: true })
+  return () => {
+    clearTimeout(timer)
+    removeEventListener('scroll', hold)
+  }
+}
