@@ -50,6 +50,7 @@ export function countMe() {
       traffic = await r.json()
       listeners.forEach((changed) => changed())
     } catch {
+      opened = first // Offline for a moment. The next one may get through.
     }
   }
 }
