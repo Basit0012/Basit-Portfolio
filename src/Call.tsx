@@ -20,3 +20,7 @@ function weeks() {
   })
 }
 
+/** Pick a day, a time, say who you are: booked. */
+export default function Call({ onClose }: { onClose: () => void }) {
+  const title = useId()
+}
