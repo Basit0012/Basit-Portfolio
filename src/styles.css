@@ -460,7 +460,6 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .shade-0 { --day: var(--day-0); } .shade-1 { --day: var(--day-1); } .shade-2 { --day: var(--day-2); } .shade-3 { --day: var(--day-3); } .shade-4 { --day: var(--day-4); }
 .graph { overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
 .graph text { fill: currentColor; font-size: 11px; opacity: 0.8; }
-.shade-0 { fill: var(--none); } .shade-1 { fill: var(--a); } .shade-2 { fill: var(--b); } .shade-3 { fill: var(--c); } .shade-4 { fill: var(--d); }
 .graph rect { fill: var(--day); }
 .graph rect:hover { stroke: currentColor; stroke-width: 1.5; }
 .graph-key { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 14px; font-size: 15px; font-weight: 550; }
