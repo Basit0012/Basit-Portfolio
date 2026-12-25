@@ -297,6 +297,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 @property --drawn-wide { syntax: '<integer>'; inherits: true; initial-value: 440; }
 @property --drawn-high { syntax: '<integer>'; inherits: true; initial-value: 480; }
 .canvas { position: relative; display: grid; place-items: center; width: 272px; height: 236px; border-radius: 20px; background: radial-gradient(circle, #b9b9c2 1.1px, transparent 1.4px) 50% 50% / 16px 16px #f0f0f2; overflow: hidden; }
+.canvas-pick { position: relative; }
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
 .prose > * + * { margin-top: 16px; }
