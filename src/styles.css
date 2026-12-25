@@ -519,6 +519,7 @@ article + footer { padding-top: 72px; }
   .split > h2 { position: static; }
   .doors > div { grid-template-columns: 1fr; }
   .hero-grid { row-gap: 20px; }
+  .hero .links { grid-column: 1 / -1; flex-flow: row wrap; gap: 0 24px; }
   .door-top:has(.door-count) { aspect-ratio: auto; padding: 14px 0 10px; }
   .games { gap: 48px; }
   .project-cards, .film { grid-template-columns: 1fr; }
