@@ -2,6 +2,7 @@
   --bg: #fafafa; --card: #fff; --ink: #18181b; --soft: #5c5d66; --line: #e4e4e8; --shade: #f0f0f2; --avatar: #ffd36b; --pen: #dc2626; --focus: #b45309;
   --orange: #ff9d5c; --yellow: #ffd24d; --violet: #b9a5ff; --green: #7ed9ae; --blue: #8cc4ff;
   --display: 'Anton', Impact, sans-serif; --out: cubic-bezier(.2, .8, .2, 1);
+  --page: 1240px; --wide: min(100vw - 56px, var(--page));
   color-scheme: light;
 }
 :root[data-theme='dark'] {
