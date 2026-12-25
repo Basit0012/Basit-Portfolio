@@ -65,6 +65,8 @@ h1:focus { outline: none; }
 .open { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; text-decoration: none; }
 .open::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #22a565; box-shadow: 0 0 0 4px color-mix(in srgb, #22a565 25%, transparent); }
 .open:hover { text-decoration: underline; }
+:root:not([data-theme='dark']) .hero .open::before { background: #0f7a45; }
+
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
 .band-title { display: flex; align-items: start; }
