@@ -272,6 +272,7 @@ export const stories: Record<string, Story> = {
       ['3', 'relics to find'],
       ['2', 'HLSL shaders, for the water and the relics'],
     ],
+    problem: ['Three relics on an island, and a guardian who walks it all night. The closer it gets, the redder your screen.'],
     hard: {
       title: 'Finding a way across an island that didn’t exist a second ago',
       text: [
