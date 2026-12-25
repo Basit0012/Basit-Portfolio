@@ -110,3 +110,8 @@ test('every link has a name', () => {
 test('every page can be skipped into from the keyboard', () => {
   each((text, path) => assert.ok(text.includes('href="#main"') && text.includes('id="main"'), path))
 })
+
+test('every main page of the menu has its coloured sheet', () => {
+  for (const path of ['/', '/projects', '/games', '/blender', '/about']) assert.ok(hasCurtain(path), path)
+  assert.equal(hasCurtain('/projects/delvo'), false)
+})
