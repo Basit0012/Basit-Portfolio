@@ -65,6 +65,8 @@ export const Ring = (place: Place) => (
 export function Cube(place: Place) {
   const [solved, setSolved] = useState(false)
   const box = useRef<HTMLButtonElement>(null)
+  const press = () => {
+    if (wantsLess()) return setSolved(!solved)
   }
   return (
 }
