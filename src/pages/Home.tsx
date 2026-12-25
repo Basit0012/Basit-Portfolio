@@ -34,6 +34,7 @@ export const Home = ({ github }: { github: Github }) => (
           </div>
           <Facts>
             <Fact name="Now">Final year of B.Tech in CSE</Fact>
+            <Fact name="Contact"><Icons /></Fact>
           </Facts>
         </div>
       </div>
