@@ -312,6 +312,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .canvas-cursor b { position: absolute; top: 15px; left: 11px; padding: 2px 8px; border-radius: 4px 10px 10px; background: var(--orange); color: var(--black); font-size: 13px; font-weight: 650; line-height: 1.4; transform-origin: 0 0; }
 @media (prefers-reduced-motion: no-preference) {
   .is-waiting .canvas-pick { visibility: hidden; }
+  .is-drawing .canvas-pick img { animation: drag-picture 6s linear 0.2s both; }
 }
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
