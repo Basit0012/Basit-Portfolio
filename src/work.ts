@@ -55,6 +55,7 @@ export const stories: Record<string, Story> = {
       title: 'Two people, one bed, the same second',
       text: [
         'To give out a bed, the system first looks for a free one. If two requests look at the same moment, both can find the same bed. So the search locks the beds it is looking at. The second request has to wait, looks again, and takes the next free bed or joins the waiting list.',
+        'There’s a second guard behind it. The database refuses two active allotments for one bed, and two beds for one student. The tests try to break both rules.',
       ],
     },
     choices: [],
