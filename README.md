@@ -16,7 +16,7 @@ A short home page, and a page of its own for each section, project and game. Bui
 - The rows of facts, the clock and the visitor counter: `src/Facts.tsx`
 - The project diagrams: `src/Flow.tsx` draws them, the steps are in `src/data.ts`
 - The list you can point at: `src/ProjectList.tsx`. Sounds: `src/sound.ts`
-- The project cards that slide sideways as you scroll: `src/Ride.tsx`
+- The project cards and the wall of simulations that slide sideways as you scroll: `src/Ride.tsx`. The simulations are listed in `scenes` in `src/data.ts`, clips in `public/media/sims/`, Blender files in [blender-3d-models](https://github.com/Basit0012/blender-3d-models)
 - The floating menu: `src/Island.tsx`. My picture on the About page: `public/media/me.webp`
 - The 3D section: `src/Stage.tsx` and `src/stage3d.ts`, files in `public/media/3d/`. The table's light and shadow were worked out in Blender and saved as pictures (`baked` in `src/data.ts`)
 - Book a call: write my cal.com name in `links.call` in `src/data.ts`. Until then the buttons stay hidden online, and `npm run dev` shows a practice calendar that sends nothing. The code is in `src/calls.ts` and `src/Call.tsx`
