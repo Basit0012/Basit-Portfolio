@@ -750,7 +750,7 @@ h2 + p + .call-zone { margin-top: auto; }
 .call-days button { position: relative; display: grid; place-content: center; height: 48px; padding: 0; border: 0; border-radius: 12px; background: var(--shade); color: inherit; font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
 .call-days small { position: absolute; top: 3px; left: 0; right: 0; font-size: 11px; font-weight: 600; text-align: center; line-height: 1.2; }
 .call-days small ~ * , .call-days button:has(small) { padding-top: 10px; }
-.call-days button:disabled { background: none; color: var(--soft); opacity: 0.75; }
+.call-days button:disabled { background: none; color: var(--soft); font-weight: 400; opacity: 0.75; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
 .player::backdrop { background: rgb(0 0 0 / 0.75); }
