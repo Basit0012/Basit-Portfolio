@@ -77,3 +77,8 @@ test('two boxes that happen together light up together', () => {
   const chart = { steps: [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }], links: [['a', 'b'], ['a', 'c'], ['b', 'd'], ['c', 'd']] }
   assert.deepEqual([...turns(chart).values()], [0, 1, 1, 2])
 })
+
+test('a box with a long and a short way in waits for the long one', () => {
+  const chart = { steps: [{ id: 'a' }, { id: 'b' }, { id: 'c' }], links: [['a', 'c'], ['a', 'b'], ['b', 'c']] }
+  assert.equal(turns(chart).get('c'), 2)
+})
