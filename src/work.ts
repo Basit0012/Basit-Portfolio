@@ -130,6 +130,7 @@ export const stories: Record<string, Story> = {
     numbers: [
       ['147', 'automated tests, all passing'],
       ['8', 'loops of the same corridor'],
+      ['2', 'endings'],
     ],
     hard: {
       title: 'Knowing whether you can see it',
