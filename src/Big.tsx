@@ -76,5 +76,12 @@ export function Cube(place: Place) {
     setTimeout(() => setSolved((now) => !now), 430)
   }
   return (
+    <button ref={box} type="button" className="prop is-cube" style={placed(place)} onClick={press} aria-label={solved ? 'Scramble the cube' : 'Solve the cube'} title={solved ? 'Scramble it' : 'Solve it'}>
+      <span>
+        <img src="/media/props/cube.webp" alt="" width="407" height="420" hidden={solved} draggable={false} />
+        <img src="/media/props/solved.webp" alt="" width="426" height="440" hidden={!solved} draggable={false} />
+      </span>
+    </button>
+  )
 }
 
