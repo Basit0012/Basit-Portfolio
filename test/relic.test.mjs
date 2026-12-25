@@ -49,3 +49,7 @@ test('one seed always makes the same island', () => {
 test('another seed makes another island', () => {
   assert.notDeepEqual(terrain(7, all), terrain(8, all))
 })
+
+test('the island has a height for every point of the grid', () => {
+  assert.equal(terrain(1, all).length, GRID * GRID)
+})
