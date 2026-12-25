@@ -50,3 +50,7 @@ test('every 3D file is a whole GLB, not one cut short', () => {
     assert.deepEqual([mark, version, length], ['glTF', 2, size], m.file)
   }
 })
+
+test('no 3D file carries a folder path or a person’s name from my computer', () => {
+  for (const m of turnable) assert.doesNotMatch(JSON.stringify(glb(m.file).json), /[A-Z]:\\|\/Users\/|BASIT\\/i, m.file)
+})
