@@ -84,6 +84,7 @@ h1:focus { outline: none; }
 .pick:focus-visible { outline-width: 3px; border-radius: 24px; }
 @media (min-width: 861px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   .picks li { position: sticky; top: calc(100px + var(--step, 0px)); }
+  .picks li:nth-child(2) { --step: 14px; } .picks li:nth-child(3) { --step: 28px; }
 }
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
