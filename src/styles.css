@@ -107,7 +107,7 @@ h1:focus { outline: none; }
 .circled path { fill: none; stroke: var(--pen); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; animation: ring 0.9s cubic-bezier(.5, 0, .3, 1) 0.6s backwards; }
 @keyframes ring { from { stroke-dashoffset: 1; } }
 .links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
-.links a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; color: var(--soft); font-size: 15px; text-decoration: none; }
+.links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--soft); font-size: 15px; text-decoration: none; }
 .links a:hover { color: var(--ink); }
 
 section[id] { padding-top: 96px; scroll-margin-top: 0; }
