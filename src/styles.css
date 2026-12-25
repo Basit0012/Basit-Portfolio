@@ -325,7 +325,6 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .next b { display: block; margin-top: 6px; font: 400 clamp(48px, 9.4vw, 148px)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; transition: translate 0.5s var(--out); }
 .next:hover b { translate: 24px 0; }
 .next:focus-visible { outline-offset: -6px; outline-color: currentColor; }
-.game .game-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; max-width: none; margin-top: 14px; color: var(--ink); }
 .game-foot b { margin-right: 6px; font: 400 30px/1.2 var(--display); }
 .game .watch { background: var(--ink); color: var(--bg); }
 .game .watch:hover { background: color-mix(in srgb, var(--ink) 82%, var(--bg)); }
