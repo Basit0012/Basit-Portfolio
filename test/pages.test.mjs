@@ -63,3 +63,12 @@ test('every picture says what it shows, or that it is only for looks', () => {
     for (const img of tags(text, 'img')) assert.ok(of(img, 'alt') !== undefined, `${path}: ${img}`)
   })
 })
+
+test('every picture on a page is a file that exists', () => {
+  each((text, path) => {
+    for (const img of tags(text, 'img')) {
+      const src = of(img, 'src')
+      if (src?.startsWith('/media/')) assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), `${path}: ${src}`)
+    }
+  })
+})
