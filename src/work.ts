@@ -135,6 +135,9 @@ export const stories: Record<string, Story> = {
       ['2', 'extra tries when an answer comes back in the wrong shape'],
     ],
     problem: ['Ask one AI about a company and you get one confident answer. You never hear the case against it, or how sure it really is.'],
+    built: [
+      ['Research first', 'A live web search collects the facts about the company you name.'],
+    ],
     hard: {
       title: 'Keeping the two sides from swaying each other',
       text: [
