@@ -56,6 +56,8 @@ export function countMe() {
     if (!off) timer = window.setTimeout(say, EVERY)
   }
   const look = () => void say()
+  const leave = () => void (off || navigator.sendBeacon('/api/visitors', new Blob([JSON.stringify({ id, left: true })], { type: 'application/json' })))
   void say()
   document.addEventListener('visibilitychange', look)
+  addEventListener('pagehide', leave)
 }
