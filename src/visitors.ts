@@ -22,6 +22,9 @@ function myId() {
   try {
     const known = localStorage.getItem('visitor')
     if (known) return known
+    const id = crypto.randomUUID()
+    localStorage.setItem('visitor', id)
+    return id
   } catch {
   }
 }
