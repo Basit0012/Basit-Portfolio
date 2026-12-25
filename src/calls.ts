@@ -16,3 +16,4 @@ export const practice = import.meta.env.DEV && !links.call
 export const canBook = practice || !!links.call
 
 const SERVICE = import.meta.env.VITE_CAL ?? 'https://api.cal.com/v2'
+export const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone
