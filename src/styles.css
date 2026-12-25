@@ -102,6 +102,7 @@ h1:focus { outline: none; }
 .door.is-green img { inset: 0 0 24%; height: 76%; object-fit: contain; }
 .door.is-green::before { display: none; }
 .door.is-plain { flex-direction: column; align-items: start; justify-content: space-between; background: var(--blue); color: #17171a; }
+.door-count { font-size: 17px; font-weight: 550; line-height: 1.35; }
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
 .band-title { display: flex; align-items: start; }
