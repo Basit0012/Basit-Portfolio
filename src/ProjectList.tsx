@@ -1,11 +1,11 @@
-import { useCallback, useId, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { Clip } from './Clip'
 import { games, more, projects, repo, type Colour, type Game } from './data'
-import { Flow, type FlowChart } from './Flow'
-import { PlayIcon } from './icons'
+import { BEAT, Flow, turns, type FlowChart } from './Flow'
+import { PlayIcon, SoundOffIcon, SoundOnIcon } from './icons'
 import type { Repo } from './live'
 import { useBrowserLayout } from './screen'
-import { hushTune } from './sound'
+import { hushTune, playTune, useSoundSwitch } from './sound'
 
 type Entry = { name: string; kind: string; what: string; made: string; colour: Colour; chart?: FlowChart; game?: Game; code?: string; live?: string }
 
@@ -25,11 +25,15 @@ export function ProjectList({ fresh, onWatch }: { fresh: Repo[]; onWatch: (g: Ga
   const [open, setOpen] = useState<string | null>(entries[0].name)
   const list = useRef<HTMLOListElement>(null)
   const held = useRef<{ row: HTMLElement; top: number } | null>(null)
+  const sound = useSoundSwitch()
   const id = useId()
 
   const show = useCallback((entry: Entry | null, key: number, hovering: boolean) => {
     setOpen(entry?.name ?? null)
+    if (entry) playTune({ steps: entry.chart ? Math.max(...turns(entry.chart).values()) + 1 : 0, beat: BEAT, key, hovering })
+    else hushTune()
   }, [])
+  useEffect(() => hushTune, [])
 
   // On a phone the preview opens under its line. Keep that line where the finger is while the one above it closes.
   const stacked = () => getComputedStyle(list.current!).getPropertyValue('--stacked').trim() === '1'
@@ -44,6 +48,9 @@ export function ProjectList({ fresh, onWatch }: { fresh: Repo[]; onWatch: (g: Ga
     <section id="all-projects">
       <div className="list-head">
         <h2>All projects <span>{all.length}</span></h2>
+        <button type="button" className="list-sound" data-sound="none" aria-pressed={sound.on} onClick={sound.toggle}>
+          {sound.on ? <SoundOnIcon /> : <SoundOffIcon />}{sound.on ? 'Sound is on' : 'Play with sound'}
+        </button>
       </div>
       <ol className="list" ref={list} onPointerLeave={hushTune}>
         {all.map((e, i) => {

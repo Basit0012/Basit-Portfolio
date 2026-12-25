@@ -253,6 +253,9 @@ section.github { padding-top: 96px; }
 .list-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
 section .list-head h2 { margin: 0; }
 .list-head h2 span { font: 550 18px/1 'Host Grotesk Variable', system-ui, sans-serif; color: var(--soft); vertical-align: super; letter-spacing: 0; }
+.list-sound { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); font-size: 15px; font-weight: 550; transition: background-color 0.2s; }
+.list-sound:hover { background: var(--shade); }
+.list-sound[aria-pressed='true'] svg { color: #22a565; }
 .list { --stacked: 0; position: relative; min-height: 440px; border-top: 1px solid var(--ink); }
 .list li { --tint: var(--blue); }
 .list .is-orange { --tint: var(--orange); } .list .is-yellow { --tint: var(--yellow); } .list .is-violet { --tint: var(--violet); } .list .is-green { --tint: var(--green); }
