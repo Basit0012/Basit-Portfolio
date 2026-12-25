@@ -393,8 +393,6 @@ section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-sp
 .demo-state { position: absolute; top: 14px; left: 16px; padding: 5px 12px; border-radius: 14px; background: #17171a; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.4; pointer-events: none; }
 .demo-state:empty { display: none; }
 .demo .card-links { flex-wrap: wrap; margin-top: auto; padding-top: 14px; gap: 2px 18px; }
-.card .fact { margin-top: 4px; color: var(--ink); }
-.card .fact b { margin-right: 4px; font: 400 28px/1.2 var(--display); }
 
 /* Everything on one list. The preview sits beside it, or under the open line on a phone. */
 .list-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
