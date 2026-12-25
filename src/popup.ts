@@ -44,5 +44,7 @@ export function usePopup() {
       onPointerLeave: point(false),
       onBlur: (e: FocusEvent) => void (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node) && !pointed.current && setOpen(false)),
     },
+    /** For the button. */
+    button: { type: 'button' as const, 'aria-expanded': open, onClick: () => setOpen(pointed.current || !open) },
   }
 }
