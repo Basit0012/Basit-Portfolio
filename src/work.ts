@@ -183,7 +183,9 @@ export const stories: Record<string, Story> = {
 
   'hollow-loop': {
     role: 'Made in a week',
-    numbers: [],
+    numbers: [
+      ['7', 'days from start to finish'],
+    ],
     hard: {
       title: 'Handing the game over halfway through a ride',
       text: [],
