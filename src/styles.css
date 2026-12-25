@@ -40,6 +40,8 @@ h1:focus { outline: none; }
 .title-letter i { display: inline-block; font-style: normal; animation: letter 0.75s cubic-bezier(.2, .9, .2, 1) calc(var(--i) * 0.035s + 0.05s) backwards; }
 @keyframes letter { from { transform: translateY(102%); } }
 
+/* Each colour brings the ink that reads best on it, and that ink's opposite */
+.is-orange, .is-yellow, .is-green { --on: var(--black); --off: #fff; }
 .is-orange { --own: var(--orange); } .is-yellow { --own: var(--yellow); } .is-violet { --own: var(--violet); } .is-green { --own: var(--green); } .is-blue { --own: var(--blue); }
 /* The top of each section. In light it is a field of colour with dark letters; in dark, coloured letters on the dark page. */
 .field { background: var(--own); color: #17171a; }
