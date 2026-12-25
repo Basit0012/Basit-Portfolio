@@ -1,3 +1,4 @@
+import { Cube } from '../Big'
 import { cases, hiddenRepos, games, more, projects, type Project } from '../data'
 import { Flow } from '../Flow'
 import { TechList } from '../icons'
@@ -25,12 +26,14 @@ const Card = ({ project: p }: { project: Project }) => (
   </li>
 )
 
+const things = { 7: <Cube tall={0.56} x={0.16} y={-0.04} deep={1.6} /> }
+
 export function Projects({ github }: { github: Github }) {
   const fresh = newRepos(github)
   return (
     <>
-      <Band title="Projects" count={projects.length + games.length + more.length + fresh.length} colour="orange">
         Four have their own story: what they do, the part that was hard, and what’s still missing. The rest are in the list below.
+      <Band title="Projects" on={things} count={[cases.length + games.length + more.length + fresh.length, 'projects']} colour="orange">
       </Band>
       <div className="wrap">
         <Ride title="The main four" count={projects.length}>
