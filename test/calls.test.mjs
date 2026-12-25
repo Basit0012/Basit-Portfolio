@@ -93,3 +93,16 @@ test('the call link is shown when it is a secure address', async () => {
   says(made())
   assert.equal((await book(kind, start, guest)).link, 'https://meet.test/abc')
 })
+
+test('anything else in place of a call link is never made into one', async () => {
+  for (const location of ['javascript:alert(1)', 'http://meet.test', 'integrations:daily', undefined]) {
+    says(made({ location }))
+    assert.equal((await book(kind, start, guest)).link, '', String(location))
+    mock.restoreAll()
+  }
+})
+
+test('a call that still has to be accepted says it is waiting', async () => {
+  says(made({ status: 'pending' }))
+  assert.equal((await book(kind, start, guest)).waits, true)
+})
