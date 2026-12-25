@@ -67,6 +67,7 @@ export const stories: Record<string, Story> = {
     shots: [
       shot('hostel-home', 'The portal’s home page, with a hanging sign for each boys’ and girls’ hostel and its number of free beds', 'Every hostel, with its free beds'),
       shot('hostel-plan', 'A floor plan with eight rooms along a corridor and the beds drawn in each', 'The floor plan. Yellow beds are free'),
+      shot('hostel-match', 'Three possible roommates with match scores of 95, 76 and 39 percent', 'Possible roommates, best match first'),
     ],
     missing: [],
   },
