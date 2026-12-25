@@ -1,4 +1,5 @@
 import { games, projects, type Game, type Project } from '../data'
+import { PlayIcon, TechList } from '../icons'
 import type { Github } from '../live'
 import { Out, Title, useWatch } from '../parts'
 import { stories } from '../work'
@@ -7,6 +8,7 @@ const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', y
 
 /** One project or game, told in full. */
 export function Work({ of: w, github }: { of: Project | Game; github: Github }) {
+  const watch = useWatch()
   const game = 'video' in w || !('chart' in w) ? (w as Game) : undefined
   const all: (Project | Game)[] = game ? games : projects
   const place = all.indexOf(w)
@@ -25,6 +27,9 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
             <div>
               <p>{role}</p>
               {updated && <p>Code last changed {date.format(new Date(updated))}</p>}
+              <p className="sheet-do">
+                {game?.video && <button type="button" className="button" onClick={() => watch(game)}><PlayIcon /> Watch gameplay</button>}
+              </p>
             </div>
           </div>
         </div>
