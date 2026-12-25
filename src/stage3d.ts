@@ -282,7 +282,7 @@ export function openStage(box: HTMLElement, { still, onReady }: { still: boolean
         root.traverse((o) => void (o instanceof Mesh && o.name !== 'shadow' && size.expandByObject(o)))
         if (model.space) size.set(new Vector3(...model.space[0]), new Vector3(...model.space[1]))
         const ball = size.getBoundingSphere(new Sphere())
-        return { root, model, radius: ball.radius, centre: ball.center, step: motion?.step, restart: motion?.restart }
+        return { root, model, radius: ball.radius, centre: ball.center, step: plays?.step, restart: plays?.restart }
       })()
       ready.set(model.id, shown)
       shown.catch(() => ready.delete(model.id))
