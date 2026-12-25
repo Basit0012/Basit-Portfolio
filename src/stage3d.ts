@@ -1,6 +1,6 @@
 import {
-  AmbientLight, Box3, BufferAttribute, BufferGeometry, Color, DirectionalLight, Group, HemisphereLight, ImageBitmapLoader, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera,
-  PlaneGeometry, PMREMGenerator, Quaternion, Scene, ShadowMaterial, Sphere, SRGBColorSpace, Texture, TextureLoader, Vector3, WebGLRenderer, type Object3D,
+  AmbientLight, AnimationMixer, Box3, BufferAttribute, BufferGeometry, Color, DirectionalLight, Group, HemisphereLight, ImageBitmapLoader, LoopOnce, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera,
+  PlaneGeometry, PMREMGenerator, Quaternion, Scene, ShadowMaterial, Sphere, SRGBColorSpace, Texture, TextureLoader, Vector3, WebGLRenderer, type AnimationClip, type Object3D,
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
