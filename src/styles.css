@@ -54,6 +54,8 @@ h1:focus { outline: none; }
 :root[data-theme='dark'] :is(.hero, footer) .button { background: var(--yellow); color: #17171a; }
 :root[data-theme='dark'] :is(.hero, footer) .button:hover { background: #ffc53d; }
 
+/* The first screen: my name as large as it goes, and me in front of it */
+.hero { --edge: max(28px, (100% - var(--page)) / 2); --name: min(46vw, (100svh - 368px) / 1.12, 680px); position: relative; display: grid; grid-template-rows: auto 1fr; min-height: 100svh; padding: 88px var(--edge) 0; overflow: clip; }
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
 .band-title { display: flex; align-items: start; }
