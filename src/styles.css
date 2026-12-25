@@ -64,6 +64,7 @@ h1:focus { outline: none; }
 .hero-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(18px, 2vw, 28px); margin-top: 20px; }
 .open { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; text-decoration: none; }
 .open::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #22a565; box-shadow: 0 0 0 4px color-mix(in srgb, #22a565 25%, transparent); }
+.open:hover { text-decoration: underline; }
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
 .band-title { display: flex; align-items: start; }
