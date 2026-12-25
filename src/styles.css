@@ -186,6 +186,8 @@ h1:focus { outline: none; }
 .door-count b { display: block; font: 400 clamp(72px, 8.4vw, 124px)/1.2 var(--display); }
 .door-name { padding: 16px 10px 10px; font-size: 16px; line-height: 1.4; }
 .door-name b { display: block; margin-bottom: 4px; font: 400 clamp(36px, 4vw, 56px)/1.1 var(--display); text-transform: uppercase; }
+/* Coloured cards, one across the page or two side by side */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
