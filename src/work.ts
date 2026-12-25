@@ -156,6 +156,7 @@ export const stories: Record<string, Story> = {
       shot('agent-home', 'The agent’s page, with a box for a company name and its five steps below', 'Type a company name to start'),
       shot('agent-steps', 'The steps drawn as a chart, with two sample verdicts under it', 'The steps, and two sample verdicts'),
     ],
+    result: ['A full run takes 6–8 seconds instead of 12–15, and you watch each step finish on the page.'],
     missing: ['The code isn’t public yet.', 'It gives you two arguments and an opinion. It isn’t financial advice.'],
   },
 
