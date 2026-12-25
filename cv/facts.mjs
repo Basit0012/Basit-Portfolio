@@ -103,7 +103,7 @@ export const projects = {
     name: 'Blender', what: 'Models, simulations and animation', when: '2026', tech: 'Blender 5, Cycles',
     links: [['Models', 'https://github.com/Basit0012/blender-3d-models'], ['Film', 'https://www.youtube.com/watch?v=4lvplNIqsPE']],
     points: [
-      'Modelled Rubik’s cubes, a chess set and a perfume bottle, and the hotel, doors and lift for The Endless Hallway.',
+      'Modelled Rubik’s cubes, a perfume bottle and a house, and the hotel, doors and lift for The Endless Hallway.',
       'Practised cloth, fluid, soft-body and ocean simulation, and lit and animated a night street scene.',
     ],
   },
