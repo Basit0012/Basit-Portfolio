@@ -98,4 +98,16 @@ export const stories: Record<string, Story> = {
     ],
     missing: ['There’s no public demo yet.', 'Passkeys and company sign-in are planned but not built.'],
   },
+
+  'investment-research-agent': {
+    role: 'Made for an internship assignment',
+    numbers: [],
+    hard: {
+      title: 'Keeping the two sides from swaying each other',
+      text: [],
+    },
+    choices: [],
+    shots: [],
+    missing: [],
+  },
 }
