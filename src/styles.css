@@ -95,6 +95,7 @@ h1:focus { outline: none; }
 .missing { display: grid; gap: 14px; max-width: 60ch; font-size: 18px; }
 .missing li { padding-left: 26px; text-indent: -26px; }
 .missing li::before { content: ''; display: inline-block; width: 14px; height: 2px; margin-right: 12px; background: currentColor; vertical-align: 5px; }
+.split > .tech { margin: 0; padding: 8px 0 0; gap: 10px 26px; color: var(--ink); font-size: 18px; }
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; }
 .shots.has-1 { grid-template-columns: 1fr; }
 .shots.has-3 li:first-child { grid-column: 1 / -1; }
