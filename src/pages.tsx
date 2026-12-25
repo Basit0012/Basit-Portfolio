@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Github } from './live'
 import { Home } from './pages/Home'
+import { Projects } from './pages/Projects'
 
 export type Page = {
   path: string
@@ -17,5 +18,10 @@ export const pages: Page[] = [
     path: '/', title: 'Basit, software developer from Hyderabad', picture: '/media/me.webp',
     description: 'Basit is a software developer from Hyderabad. Web systems, Unity games with gameplay videos, and Blender models you can turn in 3D. Open to internships.',
     draw: (github) => <Home github={github} />,
+  },
+  {
+    path: '/projects', title: 'Projects by Basit',
+    description: 'Web apps, AI agents, games and tools by Basit. Four of them with the full story: how they work, the hard part, and what is still missing.',
+    draw: (github) => <Projects github={github} />,
   },
 ]
