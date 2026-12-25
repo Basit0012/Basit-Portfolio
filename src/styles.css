@@ -67,6 +67,7 @@ h1:focus { outline: none; }
 .hero-say { margin-top: 8px; font-size: clamp(24px, 2.3vw, 32px); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; text-wrap: balance; }
 .hero-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(18px, 2vw, 28px); margin-top: 20px; }
 .hero .links { flex-direction: column; gap: 0; }
+.hero .links a { min-height: 42px; }
 .field .links a { color: inherit; }
 .open { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .open span { text-decoration: underline dotted 1.5px; text-underline-offset: 6px; }
