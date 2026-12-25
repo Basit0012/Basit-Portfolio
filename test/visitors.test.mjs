@@ -145,3 +145,17 @@ test('a visitor’s id is handed over as a value, never written into the script'
   assert.ok(!script.includes(one))
   assert.equal(rest[keys], one)
 })
+
+test('a database that refuses is an error, not a zero', async () => {
+  mock.method(globalThis, 'fetch', async () => new Response('', { status: 401 }))
+  await assert.rejects(countOnline(visit(one), database), /401/)
+})
+
+test('without a database the counter says it is not connected', async () => {
+  assert.equal((await send(JSON.stringify({ id: one }))).status, 503)
+})
+
+test('a message that is not JSON gets a clear no', async () => {
+  connect()
+  assert.equal((await send('not json')).status, 400)
+})
