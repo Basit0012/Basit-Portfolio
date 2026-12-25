@@ -53,5 +53,12 @@ export const Home = ({ github }: { github: Github }) => (
       </ol>
       <p className="picks-all"><a href="/projects">See all projects</a></p>
     </section>
+
+    <nav className="doors wrap" aria-label="More">
+      <a className="door" href="/games">
+        <img src="/media/magma-reel.webp" alt="" width="854" height="480" loading="lazy" decoding="async" /><Clip src="/media/magma-reel.mp4" />
+        <span><b>Games</b>{games.length} made in Unity, with parts you can try here</span>
+      </a>
+    </nav>
   </>
 )
