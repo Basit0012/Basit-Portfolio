@@ -417,7 +417,6 @@ section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-sp
 .demo-view canvas:focus-visible { outline-offset: -4px; }
 .demo-state { position: absolute; top: 14px; left: 16px; padding: 5px 12px; border-radius: 14px; background: #17171a; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.4; pointer-events: none; }
 .demo-state:empty { display: none; }
-.demo h4 + p { margin-top: 8px; font-weight: 550; }
 .demo .card-links { flex-wrap: wrap; margin-top: auto; padding-top: 14px; gap: 2px 18px; }
 .card .fact { margin-top: 4px; color: var(--ink); }
 .card .fact b { margin-right: 4px; font: 400 28px/1.2 var(--display); }
