@@ -613,7 +613,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .layers .layers-new:hover { background: #dfe6ec; }
 .tree { display: grid; gap: 6px; width: 264px; margin: 0; padding: 0; list-style: none; }
 .tree li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 14px; border: 1.5px solid #3b4d5e; border-radius: 9px; color: #c3cfd9; font-size: 15px; line-height: 1.5; transition: background-color 0.15s, color 0.15s; }
-.tree li.is-on { border-color: var(--yellow); background: #ffd24d; color: #17171a; }
+.tree li.is-on { border-color: var(--yellow); background: var(--yellow); color: var(--black); }
 .tree li.is-on:first-child, .tree li.is-on:nth-child(2) { border-color: #ff7a5c; background: #ff7a5c; }
 .demo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding: 0; overflow: hidden; }
 .demo-body { display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 3vw, 40px); }
