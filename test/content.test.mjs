@@ -194,3 +194,7 @@ test('every link to code goes to my own GitHub', () => {
 test('every link to a live site is secure', () => {
   for (const { live, name } of cases) if (live) assert.match(live, /^https:\/\//, name)
 })
+
+test('my own links are all secure', () => {
+  for (const [name, href] of Object.entries(links)) if (!['email', 'call'].includes(name)) assert.match(href, /^https:\/\//, name)
+})
