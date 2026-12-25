@@ -41,3 +41,28 @@ function awake(hovering: boolean) {
 function play(name: Sound) {
   if (awake(name === 'tick')) ring(sounds[name] as Note[], audio!.destination, audio!.currentTime)
 }
+
+let stopTune = () => {}
+
+/** A note for each step of a diagram, in time with its dot. A game gets two low notes instead. Starting one stops the last. */
+export function playTune({ steps, beat, key, hovering }: { steps: number; beat: number; key: number; hovering: boolean }) {
+  stopTune()
+  if (!awake(hovering)) return
+  const out = audio!.createGain()
+  out.connect(audio!.destination)
+  const scale = [0, 2, 4, 7, 9, 12, 14]
+  const note = (semitones: number) => 262 * 2 ** (semitones / 12)
+  const notes: Note[] = steps
+    ? Array.from({ length: steps }, (_, i): Note[] => {
+        const pitch = note(scale[i % scale.length] + (key % 5))
+        return [[pitch, pitch, i * beat, 0.5, 0.11, 'sine'], [pitch * 2, pitch * 2, i * beat, 0.16, 0.035, 'triangle']]
+      }).flat()
+    : [[note(key % 5) / 3, note(key % 5) / 3, 0, 0.9, 0.2, 'triangle'], [note(key % 5) / 3.4, note(key % 5) / 3.6, 0.32, 1.5, 0.2, 'triangle']]
+  ring(notes, out, audio!.currentTime + 0.05)
+  stopTune = () => {
+    out.gain.setTargetAtTime(0, audio!.currentTime, 0.03)
+    setTimeout(() => out.disconnect(), 250)
+    stopTune = () => {}
+  }
+}
+export const hushTune = () => stopTune()
