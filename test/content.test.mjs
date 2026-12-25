@@ -161,3 +161,7 @@ test('no picture made for a case study lies around unused', () => {
 test('every case study says whose work it is', () => {
   for (const [slug, s] of Object.entries(stories)) assert.ok(s.role, slug)
 })
+
+test('every case study admits what is still missing', () => {
+  for (const [slug, s] of Object.entries(stories)) assert.ok(s.missing.length > 0, slug)
+})
