@@ -85,3 +85,7 @@ test('the ground dips where the pond is', () => {
 test('there are three relics to find', () => {
   assert.equal(relics.length, 3)
 })
+
+test('no relic lies in the pond', () => {
+  for (const r of relics) assert.ok(apart(r, pond) > pond.radius)
+})
