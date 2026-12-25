@@ -85,3 +85,9 @@ test('two people on the page are both here', () => {
   countHere(visit(one), book, 1000)
   assert.equal(countHere(visit(two), book, 2000).here, 2)
 })
+
+test('someone who goes quiet stops being here', () => {
+  const book = empty()
+  countHere(visit(one), book, 0)
+  assert.equal(countHere(visit(two), book, AWAY + 1).here, 1)
+})
