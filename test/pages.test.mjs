@@ -131,3 +131,7 @@ test('a case study tells search engines which page it belongs under', () => {
 test('without the site’s address, no half-made links are written for search engines', () => {
   for (const p of pages) assert.doesNotMatch(JSON.stringify(facts(p, '')), /"(item|url)":"(\/|undefined)/, p.path)
 })
+
+test('every page says I am open to internships and freelance work', () => {
+  each((text, path) => assert.match(text, /Open to internships and freelance work/, path))
+})
