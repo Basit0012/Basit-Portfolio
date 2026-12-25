@@ -741,6 +741,7 @@ article + footer { padding-top: 72px; }
 .call-side { display: flex; flex-direction: column; gap: 12px; padding: 32px 28px; background: var(--yellow); color: var(--black); font-size: 18px; line-height: 1.45; }
 .call-side h2 { margin: 0 0 4px; font: 400 clamp(52px, 6vw, 72px)/1.04 var(--display); text-transform: uppercase; }
 .call-zone { font-size: 15px; }
+h2 + p + .call-zone { margin-top: auto; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
 .player::backdrop { background: rgb(0 0 0 / 0.75); }
