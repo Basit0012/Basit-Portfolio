@@ -326,7 +326,7 @@ section[id] .ride-head h2 { margin: 0; }
 .github h2 a:hover { text-decoration: underline; }
 .github h2 b { margin-right: 4px; font: 400 48px/1 var(--display); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .graph svg { clip-path: inset(-4px); }
-@media (min-width: 701px) { .graph svg { max-width: 100%; height: auto; } }
+@media (min-width: 701px) { .graph svg { width: 100%; height: auto; } }
 .graph.arrived svg { transition: clip-path 1.5s cubic-bezier(.4, 0, .2, 1); }
 .graph.waiting svg { clip-path: inset(-4px 100% -4px -4px); }
 .graph { --none: #e9e9ed; --a: #a9e5c8; --b: #5cc795; --c: #2a9d68; --d: #14663f; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
