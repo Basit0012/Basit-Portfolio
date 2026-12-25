@@ -53,6 +53,20 @@ export const Home = ({ github }: { github: Github }) => (
         <Shelf />
       </section>
 
+      <section>
+        <div className="head"><h2>More games</h2><a href="/games">All games</a></div>
+        <ul className="minis">
+          {others.map((g) => (
+            <li key={g.slug} className="mini">
+              <div className="shot"><img src={g.image} alt={g.alt} width="1200" height="750" loading="lazy" decoding="async" />{g.clip && <Clip src={g.clip} />}</div>
+              <h3><a href={`/games/${g.slug}`}>{g.name}</a></h3>
+              <p>{g.what}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
     <nav className="doors wrap" aria-labelledby="doors">
       <h2 id="doors">More to see</h2>
       <div>
