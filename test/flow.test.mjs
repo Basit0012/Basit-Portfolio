@@ -51,3 +51,9 @@ test('no diagram is taller than its boxes need', () => {
 test('every diagram ends in a box that looks like an end', () => {
   each(({ steps }, name) => assert.ok(steps.some((s) => s.look === 'end'), name))
 })
+
+test('nothing leads away from an end', () => {
+  each(({ steps, links }, name) => {
+    for (const s of steps) if (s.look === 'end') assert.ok(!links.some(([from]) => from === s.id), `${name}: ${s.name}`)
+  })
+})
