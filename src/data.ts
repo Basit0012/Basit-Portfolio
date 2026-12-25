@@ -213,6 +213,32 @@ export const games: Game[] = [
   },
 ]
 
+/** Something that rides on moving water: where its middle is in the file, how much water around it carries it, and how high it sits. */
+export type Floats = { centre: [number, number, number]; reach: number; lift: number }
+
+export type Model = {
+  id: string
+  name: string
+  alt: string
+  /** The parts that stand still. */
+  file?: string
+  /** Shown while the 3D loads, and on devices that can't draw it. */
+  poster: string
+  /** A simulation saved from Blender. `stand` tips it up (radians), `again` is the button that replays it. */
+  motion?: { file: string; picture?: string; pictureOn?: string; stand?: number; again?: string; floats?: Floats }
+  /** Light and floor shadow worked out in Blender beforehand and saved as pictures: looks like a render and costs less to draw. */
+  baked?: { light: string; shadow: string }
+  /** The room to frame, as two corners, when it is more than the model fills at the start. */
+  space?: [[number, number, number], [number, number, number]]
+  colour: Colour
+  /** Where the camera starts: angle around, angle up (radians), and how much space to leave. */
+  from: number
+  height: number
+  room: number
+  /** How fast it turns by itself. */
+  cruise?: number
+}
+
 export const film = {
   id: '4lvplNIqsPE',
   name: 'Night street',
