@@ -31,6 +31,7 @@ export const stories: Record<string, Story> = {
       ['For merchants', 'Register a scale, apply online, follow each step and download the certificate as a PDF.'],
       ['For officers', 'A checklist, measurements and photos, recorded on site. Then a different person decides.'],
       ['For the directorate', 'Assign officers by area, invite staff, and read a log of every decision. Nobody can edit or delete its lines.'],
+      ['For everyone else', 'A public check that needs no account, only a phone.'],
     ],
     hard: {
       title: 'An officer must never approve their own inspection',
