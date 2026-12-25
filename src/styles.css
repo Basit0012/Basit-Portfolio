@@ -554,9 +554,9 @@ article + footer { padding-top: 72px; }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); }
-  .hero { --name: 45vw; grid-template-rows: auto auto 1fr; padding: 76px 20px 0; }
   .hero .photo { position: relative; right: auto; justify-self: end; width: 80vw; margin: -13vw -20px 0 0; }
   .hero-text { align-self: start; max-width: none; padding: 24px 0 40px; }
+  .hero { padding: 104px 0 36px; }
   .hero-say { font-size: 25px; }
   .hero-do { position: relative; }
   .talk { position: static; }
