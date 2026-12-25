@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Clip } from './Clip'
 import { Contributions, Count } from './Contributions'
-import { film, games, hiddenRepos, links, more, projects, type Game, type Project } from './data'
+import { film, games, hiddenRepos, links, more, projects, repo, type Game, type Project } from './data'
 import { Flow } from './Flow'
 import { useGithub, type Github } from './live'
 import { lockScroll, useSmoothScroll } from './hooks'
@@ -186,6 +186,10 @@ export function App() {
           <h2>Blender</h2>
           <Film onWatch={setWatching} />
           <Stage />
+          <p className="card-links">
+            <Out href={repo('blender-3d-models')}>All models</Out>
+            <Out href={links.youtube}>My YouTube channel</Out>
+          </p>
         </section>
 
       </main>
