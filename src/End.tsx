@@ -8,3 +8,10 @@ import { shown } from './Tile'
 
 const letters = [['B', 'orange'], ['A', 'yellow'], ['S', 'red'], ['I', 'green'], ['T', 'blue']] as const
 
+/** My name, at the end of every page. Push a letter: it lights up, leans, bumps the ones beside it, and stands up again. */
+function Pushable() {
+  const name = useRef<HTMLParagraphElement>(null)
+  const push = useRef((_letter: number, _lean: number, _hop: number) => {})
+
+}
+
