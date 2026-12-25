@@ -334,6 +334,9 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
   55%, 65%, 93%, 100% { scale: 1; }
   68%, 90% { scale: 0.82; }
 }
+@keyframes click {
+  0%, 34.9% { scale: 0.2; opacity: 0; }
+}
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
 .prose > * + * { margin-top: 16px; }
