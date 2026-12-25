@@ -267,6 +267,8 @@ export function openStage(box: HTMLElement, { still, onReady }: { still: boolean
         root.traverse((o: Object3D) => {
           if (!(o instanceof Mesh)) return
           o.castShadow = o.receiveShadow = !model.baked
+          // Without a graphics card there is no room to mirror, so metal would turn black
+          if (easy && 'metalness' in o.material) o.material.metalness = 0
         })
         if (motion) {
           motion.mesh.rotation.x = model.motion?.stand ?? 0
