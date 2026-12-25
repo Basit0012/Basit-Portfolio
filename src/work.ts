@@ -242,6 +242,7 @@ export const stories: Record<string, Story> = {
     built: [
       ['The ride', 'A taxi that drives itself and stops where you get out.'],
       ['The village', 'A torch, a hidden key, and a gate that stays locked until you find it.'],
+      ['The story', 'Typed-out text, a flight at the start and a video at the end.'],
     ],
     hard: {
       title: 'Handing the game over halfway through a ride',
