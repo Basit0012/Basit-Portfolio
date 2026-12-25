@@ -21,6 +21,10 @@ export function Tile({ of: t, shape, watch, heading: H = 'h3' }: { of: Shown; sh
   const play = useWatch()
   return (
     <li className={`tile is-${t.colour} is-${shape}`} data-sheet>
+      <div className="tile-shot">
+        <img src={t.image} alt={t.alt} width="1440" height="900" loading="lazy" decoding="async" />
+        {t.game?.clip && <Clip src={t.game.clip} />}
+      </div>
     </li>
   )
 }
