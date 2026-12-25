@@ -33,3 +33,4 @@ export function Big({ children, on = {}, turn }: { children: string; on?: Record
   )
 }
 
+type Place = { /** How tall it is, and where its left and bottom edges are from the letter's, in parts of the letter size. */ tall: number; x: number; y?: number; /** How far it leans with the pointer. */ deep?: number }
