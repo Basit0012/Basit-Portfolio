@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Lenis from 'lenis'
 import { noGraphicsCard, wantsLess } from './screen'
 
@@ -25,4 +25,25 @@ export function useSmoothScroll() {
 export function travelTo(top: number) {
   if (lenis) lenis.scrollTo(top)
   else scrollTo({ top })
+}
+
+/** The id of the section being read, for the menu. */
+export function useCurrentSection(ids: string[]) {
+  const [current, setCurrent] = useState('')
+  useEffect(() => {
+    const find = () => {
+      const line = innerHeight * 0.4
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4
+      const passed = ids.filter((id) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < line)
+      setCurrent((atEnd ? ids[ids.length - 1] : passed[passed.length - 1]) ?? '')
+    }
+    find()
+    addEventListener('scroll', find, { passive: true })
+    addEventListener('resize', find)
+    return () => {
+      removeEventListener('scroll', find)
+      removeEventListener('resize', find)
+    }
+  }, [ids])
+  return current
 }
