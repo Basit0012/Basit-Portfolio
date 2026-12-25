@@ -47,5 +47,6 @@ export async function readKind(): Promise<Kind> {
   const all = await ask<CalKind[]>(`/event-types?username=${encodeURIComponent(links.call)}`, '2024-06-14')
   const shown = all.filter((k) => !k.hidden)
   const kind = shown.find((k) => k.lengthInMinutes === 30) ?? shown[0]
+  if (!kind) throw new Error('No kind of call is open for booking')
 }
 
