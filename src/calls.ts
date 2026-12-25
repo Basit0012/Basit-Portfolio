@@ -33,6 +33,7 @@ async function ask<T>(path: string, version: string, body?: object): Promise<T> 
   if (!res.ok) {
     const why = String(answer?.error?.message ?? '')
     if (/already|not available|no longer|booked|conflict/i.test(why)) throw new Refused('Someone just took that time. Pick another one.')
+    if (/email/i.test(why)) throw new Refused('That email address doesn’t look right.')
     throw new Error(why || `cal.com answered ${res.status}`)
   }
   return answer.data
