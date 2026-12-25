@@ -64,7 +64,7 @@ h1:focus { outline: none; }
 .hero-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(18px, 2vw, 28px); margin-top: 20px; }
 .hero .links { margin-top: 12px; }
 .field .links a { color: inherit; }
-.open { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; text-decoration: none; }
+.open { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .open::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #22a565; box-shadow: 0 0 0 4px color-mix(in srgb, #22a565 25%, transparent); }
 .open:hover { text-decoration: underline; }
 :root:not([data-theme='dark']) .hero .open::before { background: #0f7a45; }
