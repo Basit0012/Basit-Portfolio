@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 
 /** useLayoutEffect, except while the page is being written at build time, where there is no layout. */
 export const useBrowserLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -70,6 +70,18 @@ export function useOnScreen<T extends Element>(callback: (on: boolean, el: T) =>
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return ref
+}
+
+/** Turns true once the visitor is close to an element and has stopped scrolling. Animation libraries load then, not with the page. */
+export function useNear<T extends Element>(): [RefObject<T | null>, boolean] {
+  const [near, setNear] = useState(false)
+  const asked = useRef(false)
+  const ref = useOnScreen<T>((on) => {
+    if (!on || asked.current) return
+    asked.current = true
+    void settled().then(() => setNear(true))
+  }, { rootMargin: '900px 0px' })
+  return [ref, near]
 }
 
 /** Holds an element back until it is first scrolled to, then lets it arrive. Without scripts, or with less motion, it is simply there. */

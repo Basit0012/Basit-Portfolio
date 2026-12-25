@@ -21,6 +21,14 @@ export function useSmoothScroll() {
   }, [])
 }
 
+/** Calls back on every step of the smooth scroll, or of the browser's own where that is used. */
+export function onScroll(step: () => void) {
+  const smooth = lenis
+  if (smooth) return smooth.on('scroll', step)
+  addEventListener('scroll', step, { passive: true })
+  return () => removeEventListener('scroll', step)
+}
+
 /** Scrolls the page to a place, smoothly where that is wanted. */
 export function travelTo(top: number) {
   if (lenis) lenis.scrollTo(top)
