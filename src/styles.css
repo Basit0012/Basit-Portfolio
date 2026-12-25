@@ -714,6 +714,9 @@ footer .facts .links a:hover { text-decoration: underline; text-underline-offset
     .end-name { animation: end-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
   }
 }
+@media (max-width: 1000px) {
+  .end-top { grid-template-columns: minmax(0, 1fr); }
+}
 article + footer { padding-top: 72px; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
