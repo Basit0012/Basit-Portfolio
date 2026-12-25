@@ -84,6 +84,7 @@ export default function Call({ onClose }: { onClose: () => void }) {
         <h2 id={title}>Book a call</h2>
         <p>{kind ? `${kind.minutes} minutes on ${kind.where}. ` : ''}Bring a role, a project or a hard question.</p>
         <p className="call-zone">Times are on your clock: {zoneName()}</p>
+        {practice && <p className="call-zone">Practice mode: these times are made up and nothing is sent.</p>}
       </div>
     </dialog>
   )
