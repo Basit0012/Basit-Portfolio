@@ -69,6 +69,7 @@ export const stories: Record<string, Story> = {
       ['For students', 'Seven questions, a list of good matches, a group of two to four, and an application with up to three choices.'],
       ['For wardens', 'Applicants and beds, for their own hostels only.'],
       ['For administrators', 'Rooms, students and allotments, with a log of who did what and when.'],
+      ['After moving in', 'Gate passes with a QR code, and a desk for repairs.'],
     ],
     hard: {
       title: 'Two people, one bed, the same second',
