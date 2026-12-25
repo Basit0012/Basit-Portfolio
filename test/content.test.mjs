@@ -132,3 +132,7 @@ test('the silent clips on the cards stay under half a megabyte', () => {
 test('every project and game has a case study', () => {
   for (const slug of slugs) assert.ok(stories[slug], slug)
 })
+
+test('no case study is left without its project', () => {
+  for (const slug of Object.keys(stories)) assert.ok(slugs.includes(slug), slug)
+})
