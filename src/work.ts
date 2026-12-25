@@ -87,7 +87,9 @@ export const stories: Record<string, Story> = {
         'When the answer is finished, every number in the text is checked against that list. The ones that point to nothing are taken out, and the rest are renumbered in the order you read them.',
       ],
     },
-    choices: [],
+    choices: [
+      ['Files stay in their own chat', 'The file search is tied to one chat when it’s created. The model has no way to ask for another chat’s files.'],
+    ],
     shots: [],
     missing: [],
   },
