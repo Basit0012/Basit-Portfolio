@@ -101,6 +101,7 @@ export const stories: Record<string, Story> = {
       ['94', 'tests written for the server'],
       ['60 s', 'at most for each call to the model'],
     ],
+    problem: ['A chatbot sounds just as sure when it’s wrong. To trust an answer, you need to see where each fact came from and open that page yourself.'],
     hard: {
       title: 'Sources that can’t be made up',
       text: [
