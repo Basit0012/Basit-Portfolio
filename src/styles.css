@@ -245,7 +245,7 @@ h1:focus { outline: none; }
 .mini .shot { border-radius: 20px; }
 .mini .shot img { transition: scale 0.8s var(--out); }
 .mini:hover .shot img { scale: 1.04; }
-.mini h3 { margin: 18px 0 4px; }
+.mini h3 { margin: 18px 0 4px; font: 400 clamp(30px, 3vw, 40px)/1.15 var(--display); letter-spacing: 0; text-transform: uppercase; }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
