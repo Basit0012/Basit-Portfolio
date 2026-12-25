@@ -540,6 +540,7 @@ article + footer { padding-top: 72px; }
   .sheet { padding-top: 104px; }
   .numbers { grid-template-columns: 1fr; gap: 18px; }
   .numbers div { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .numbers dd { max-width: 20ch; text-align: right; font-size: 16px; }
   .project { padding: 20px 16px; }
   .project h3 { font-size: 28px; }
   .list li > button { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 10px 0; }
