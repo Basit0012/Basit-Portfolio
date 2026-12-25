@@ -286,6 +286,21 @@ export const models: Model[] = [
   },
 ]
 
+/** My practice scenes on a loop. The same pictures, names and order as in the blender-3d-models repo. Two small ones share a column. */
+export const scenes: { file: string; name: string; how: string; alt: string; big?: boolean }[] = [
+  { file: 'fire-simulation', name: 'Campfire', how: 'Fire simulation', alt: 'A campfire at night: burning logs in a ring of stones, sparks rising', big: true },
+  { file: 'cloth-curtain', name: 'Curtain', how: 'Cloth and wind', alt: 'A linen curtain blowing at a sunny window' },
+  { file: 'falling-ball-physics', name: 'Soft ball', how: 'Soft body', alt: 'A red jelly ball squeezing between four floating blocks' },
+  { file: 'ocean-waves', name: 'Ocean', how: 'Ocean modifier', alt: 'A red and white lifebuoy on a rough sea', big: true },
+  { file: 'liquid-simulation', name: 'Honey', how: 'Thick liquid', alt: 'Honey pouring into a stone box and splashing over the rim' },
+  { file: 'conveyor-animation', name: 'Conveyor belt', how: 'Array and Curve', alt: 'Parcels dropping onto a conveyor belt and tipping into a crate' },
+  { file: 'dynamic-paint', name: 'Ball in a pool', how: 'Dynamic Paint', alt: 'A red ball falling into a small tiled pool, with ripples spreading' },
+  { file: 'orbit-animation', name: 'Orbits', how: 'Keyframes', alt: 'Seven planets circling a glowing sun' },
+  { file: 'water-into-mug', name: 'Water into a mug', how: 'Liquid simulation', alt: 'Water filling a glass mug on a wooden table', big: true },
+  { file: 'array-modifier-cube', name: 'Coloured cubes', how: 'Array modifier', alt: 'Twenty-seven glossy cubes stacked three by three by three' },
+  { file: 'road-with-trees', name: 'Autumn road', how: 'Scene layout', alt: 'A wet road between rows of red trees, with leaves in the air' },
+]
+
 export const film = {
   id: '4lvplNIqsPE',
   name: 'Night street',
