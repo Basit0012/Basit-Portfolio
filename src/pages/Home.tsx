@@ -15,6 +15,7 @@ export const Home = ({ github }: { github: Github }) => (
           <a className="button" href="/projects">See my work</a>
           <a className="open" href={`mailto:${links.email}?subject=Internship`}>Open to internships</a>
         </p>
+        <Contacts />
       </div>
     </header>
   </>
