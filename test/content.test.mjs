@@ -186,3 +186,7 @@ test('a project’s number on its card is also in its case study', () => {
     if (p.fact) assert.ok(all.includes(p.fact[0]), `${p.slug}: ${p.fact[0]}`)
   }
 })
+
+test('every link to code goes to my own GitHub', () => {
+  for (const { code, name } of [...cases, ...games, ...more]) if (code) assert.ok(code.startsWith(`${links.github}/`), name)
+})
