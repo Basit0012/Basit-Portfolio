@@ -14,4 +14,5 @@ const accounts = [
   { name: 'LinkedIn', icon: <LinkedinIcon />, href: links.linkedin },
   { name: '@basitxek', says: '@basitxek on X', icon: <XIcon />, href: links.x },
   { name: 'YouTube', icon: <YoutubeIcon />, href: links.youtube },
+  ...(links.resume ? [{ name: 'Résumé', icon: <FileIcon />, href: links.resume }] : []),
 ]
