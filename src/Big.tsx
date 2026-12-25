@@ -97,6 +97,12 @@ function useLean<T extends HTMLElement>() {
     let frame = 0
     let last = 0
     let [x, y, toX, toY] = [0, 0, 0, 0]
+    const step = (now: number) => {
+      const part = 1 - Math.exp(-QUICK * Math.min(0.05, (now - last) / 1000))
+      last = now
+      x += (toX - x) * part
+      y += (toY - y) * part
+    }
   }, [])
   return box
 }
