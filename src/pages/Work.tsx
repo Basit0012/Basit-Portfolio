@@ -55,6 +55,13 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
             <div className={`panel is-${w.colour}`}><Flow chart={project.chart} /></div>
           </section>
         )}
+        <section className="split">
+          <h2>The hard part</h2>
+          <div className="prose is-large">
+            <h3>{hard.title}</h3>
+            {hard.text.map((t) => <p key={t}>{t}</p>)}
+          </div>
+        </section>
       </div>
     </article>
   )
