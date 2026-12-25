@@ -218,6 +218,11 @@ h1:focus { outline: none; }
   .is-flipped .tile-shot { order: 0; border-radius: 0 18px 0 0; }
   .is-flipped:hover .tile-shot { translate: -8px 8px; }
 }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.tile, .mini, .shelf > *) { animation: come linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
