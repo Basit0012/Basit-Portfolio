@@ -44,3 +44,12 @@ const hop = (el: Element) => {
   )
 }
 
+/** One of my Blender models, standing on a title. It hops when the pointer touches it. */
+export function Prop({ name, size: [width, height], late = 0, ...place }: Place & { name: string; size: [number, number]; late?: number }) {
+  return (
+    <span className="prop" style={placed(place)} onPointerEnter={(e) => hop(e.currentTarget.firstElementChild!)}>
+      <img src={`/media/${name}.webp`} alt="" width={width} height={height} style={{ '--late': `${late}s` } as CSSProperties} draggable={false} />
+    </span>
+  )
+}
+
