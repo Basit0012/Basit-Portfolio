@@ -38,9 +38,15 @@ export function Talk() {
     const press = (e: PointerEvent) => {
       if (!box.current!.contains(e.target as Node)) setOpen(false)
     }
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+    }
     addEventListener('pointerdown', press)
+    addEventListener('keydown', key)
     return () => {
       removeEventListener('pointerdown', press)
+      removeEventListener('keydown', key)
     }
   }, [open])
 
