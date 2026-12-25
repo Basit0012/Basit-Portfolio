@@ -9,3 +9,10 @@ const shape: Record<string, [wide: number, left: number, right: number]> = {
   T: [0.3955, 0.0098, 0.0098], U: [0.4736, 0.0278, 0.0278],
 }
 
+/**
+ * A title as wide as the page. Its size comes from the letters themselves, so the first and last one touch the edges exactly.
+ * Things can stand on, in front of and around the letters: `on` places them by letter.
+ */
+export function Big({ children, on = {}, turn }: { children: string; on?: Record<number, ReactNode>; /** Phones start a new line after this many letters. */ turn?: number }) {
+}
+
