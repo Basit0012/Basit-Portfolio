@@ -33,6 +33,14 @@ export const About = ({ github }: { github: Github }) => (
           <li><div><b>Lovely Professional University</b><p>B.Tech in Computer Science</p></div><span>Finishing May 2027</span></li>
         </ul>
       </section>
+      <section className="split">
+        <h2>Certificates</h2>
+        <ul className="rows">
+          {certificates.map((c) => (
+            <li key={c.name}><div>{c.href ? <Out href={c.href}>{c.name}</Out> : <b>{c.name}</b>}</div><span>{c.by}</span></li>
+          ))}
+        </ul>
+      </section>
     </div>
   </>
 )
