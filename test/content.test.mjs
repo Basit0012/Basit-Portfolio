@@ -90,3 +90,8 @@ test('every scene on the wall has its clip', () => {
 test('every scene on the wall has a still picture', () => {
   for (const s of scenes) there(`/media/sims/${s.file}.webp`)
 })
+
+test('no scene is on the wall twice', () => {
+  once(scenes.map((s) => s.file))
+  once(scenes.map((s) => s.name))
+})
