@@ -119,6 +119,31 @@ section[id] .ride-head h2 { margin: 0; }
   .ride .project-cards { --wide: 100vw; display: flex; gap: 12px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
   .ride .project { flex: 0 0 min(100vw - 64px, 400px); scroll-snap-align: start; }
 }
+/* Bigger screens: the page holds still while the cards slide past. One pixel down is one pixel sideways. */
+@media (min-width: 701px) and (min-height: 700px) and (prefers-reduced-motion: no-preference), (min-width: 1000px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  section#projects { padding-top: 0; }
+  .ride {
+    --card: min(560px, 78vw); --edge-gap: max(28px, (100vw - 1040px) / 2); --go: calc(var(--n) * var(--card) + (var(--n) - 1) * 16px + 2 * var(--edge-gap) - 100vw);
+    height: calc(100svh + var(--go)); width: 100vw; margin-left: calc(50% - 50vw); view-timeline: --ride block;
+  }
+  .ride-hold { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; padding: clamp(84px, 12svh, 128px) 0 24px; overflow: clip; }
+  .ride-head { flex: none; margin: 0 0 clamp(14px, 2.6svh, 24px) var(--edge-gap); }
+  section[id] .ride-head h2 { font-size: clamp(48px, 9svh, 72px); }
+  .ride .project-cards { flex: 0 1 720px; min-height: 0; display: flex; gap: 16px; width: max-content; margin: 0; padding: 0 var(--edge-gap); translate: calc(var(--go) * var(--done, 0) * -1) 0; will-change: translate; }
+  .ride .project { flex: none; width: var(--card); min-height: 0; transition: none; }
+  .ride .project:hover { translate: none; }
+  .ride .project > * { flex: none; }
+  .ride .project .flow { flex: 0 1 auto; min-height: 0; margin-block: auto; padding-block: 12px; }
+  .ride-line { display: block; flex: none; width: min(100vw - 56px, 1040px); height: 3px; margin: clamp(12px, 2.4svh, 22px) 0 0 var(--edge-gap); border-radius: 2px; background: var(--line); overflow: hidden; }
+  .ride-line i { display: block; height: 100%; border-radius: 2px; background: var(--ink); transform-origin: 0 50%; scale: calc(.12 + .88 * var(--done, 0)) 1; }
+  @supports (animation-timeline: view()) {
+    .ride .project-cards { animation: ride linear both; animation-timeline: --ride; animation-range: contain 0% contain 100%; }
+    .ride-line i { animation: ride-line linear both; animation-timeline: --ride; animation-range: contain 0% contain 100%; }
+  }
+}
+@keyframes ride { from { translate: 0 0; } to { translate: calc(var(--go) * -1) 0; } }
+@keyframes ride-line { from { scale: .12 1; } to { scale: 1 1; } }
+
 .flow { width: 100%; max-width: 448px; height: auto; margin: 26px auto 24px; overflow: visible; }
 .flow-line { fill: none; stroke: var(--on); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0.55; }
 .flow-dot { fill: var(--on); }
