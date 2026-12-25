@@ -280,8 +280,8 @@ section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-sp
   .ride .project { flex: none; width: var(--card); min-height: 0; transition: none; }
   .ride .project:hover { translate: none; }
   .ride .project > * { flex: none; }
-  .ride-line { display: block; flex: none; width: min(100vw - 56px, 1040px); height: 3px; margin: clamp(12px, 2.4svh, 22px) 0 0 var(--edge-gap); border-radius: 2px; background: var(--line); overflow: hidden; }
   .ride .project .flow { flex: 0 1 auto; max-width: none; min-height: 0; margin-block: auto; padding-block: 12px; }
+  .ride-line { display: block; flex: none; width: var(--wide); height: 3px; margin: clamp(12px, 2.4svh, 22px) 0 0 var(--edge-gap); border-radius: 2px; background: var(--line); overflow: hidden; }
   .ride-line i { display: block; height: 100%; border-radius: 2px; background: var(--ink); transform-origin: 0 50%; scale: calc(.12 + .88 * var(--done, 0)) 1; }
   @supports (animation-timeline: view()) {
     .ride .project-cards { animation: ride linear both; animation-timeline: --ride; animation-range: contain 0% contain 100%; }
