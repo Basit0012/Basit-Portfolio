@@ -238,7 +238,7 @@ h1:focus { outline: none; }
 .shelf-film:hover img { scale: 1.04; }
 .shelf-film:hover .film-play { scale: 1.1; }
 .shelf-words { padding: 24px 28px 30px; color: var(--soft); font-size: 17px; line-height: 1.45; }
-.shelf-words b { display: block; }
+.shelf-words b { display: block; margin-bottom: 6px; }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
