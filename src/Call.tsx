@@ -13,3 +13,10 @@ function weeks() {
   const first = new Date()
   first.setHours(12, 0, 0, 0)
   first.setDate(first.getDate() - ((first.getDay() + 6) % 7))
+  return Array.from({ length: AHEAD + 7 }, (_, i) => {
+    const day = new Date(first)
+    day.setDate(first.getDate() + i)
+    return day
+  })
+}
+
