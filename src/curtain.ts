@@ -36,4 +36,6 @@ export async function drawCurtain(path: string, change: () => void) {
   document.body.append(sheet)
   up = sheet
   root.dataset.curtain = '' // the next page's title waits to be seen before it moves
+  const finish = (a: Animation) => a.finished.catch(() => {})
+  await finish(sheet.animate({ transform: ['translateY(100%)', 'none'] }, { duration: 360, easing: ease }))
 }
