@@ -9,17 +9,37 @@ export const onlyFiles = import.meta.env.VITE_ONLY_FILES === '1'
 
 const copy = saved as unknown as Github
 
-/** Starts with the copy saved at the last build, then swaps in what GitHub says right now. */
+/** How often an open page asks again. The answer behind /api/github isn't made afresh more often than this either. */
+const EVERY = 5 * 60_000
+
+/** Starts with the copy saved at the last build, swaps in what GitHub says right now, and keeps up while the page is being looked at. */
 export function useGithub() {
   const [github, setGithub] = useState(copy)
   useEffect(() => {
     if (onlyFiles) return
     const stop = new AbortController()
-    fetch('/api/github', { signal: stop.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((now) => Array.isArray(now.days) && setGithub({ ...now, repos: now.repos ?? copy.repos }))
-      .catch(() => {}) // offline, or GitHub is down: the saved copy stays
-    return () => stop.abort()
+    let asked = 0
+    let seen = ''
+    const ask = () => {
+      if (document.hidden || Date.now() - asked < EVERY) return
+      asked = Date.now()
+      fetch('/api/github', { signal: stop.signal })
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+        .then((text) => {
+          if (text === seen) return // nothing new, so nothing on the page moves
+          seen = text
+          const now = JSON.parse(text)
+          if (Array.isArray(now.days)) setGithub({ ...now, repos: now.repos ?? copy.repos })
+        })
+        .catch(() => {}) // offline, or GitHub is down: the last numbers stay
+    }
+    ask()
+    const timer = setInterval(ask, 30_000)
+    document.addEventListener('visibilitychange', ask, { signal: stop.signal })
+    return () => {
+      stop.abort()
+      clearInterval(timer)
+    }
   }, [])
   return github
 }
