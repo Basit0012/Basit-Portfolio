@@ -37,6 +37,7 @@ export const Home = ({ github }: { github: Github }) => (
           <li key={p.slug}>
             <a className={`pick is-${p.colour}`} href={p.href} data-sheet aria-label={`${p.name}. ${p.what}`}>
               <span className="pick-text">
+                <span className="pick-kind">{p.kind}</span>
                 <b>{p.name}</b>
               </span>
             </a>
