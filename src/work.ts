@@ -136,6 +136,7 @@ export const stories: Record<string, Story> = {
       title: 'Knowing whether you can see it',
       text: [
         'The Observer walks only while you can’t see it, and vanishes when you look straight at it. That only works if the game really knows what’s on your screen.',
+        'It first checks if the Observer is inside the camera’s view, then casts rays to it, so one behind a wall doesn’t count as seen. It comes back only where you aren’t looking.',
       ],
     },
     choices: [],
