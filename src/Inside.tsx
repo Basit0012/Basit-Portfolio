@@ -88,7 +88,7 @@ export function IslandDemo() {
       }} />
       <div className="island3d-info">
         <div>
-          <h4>Relic Dash</h4>
+          <h3>{view.name}</h3>
           <p>{view.what}</p>
           <p className="card-links"><Source href={view.href}>{view.file}</Source></p>
         </div>
