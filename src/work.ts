@@ -25,6 +25,7 @@ export const stories: Record<string, Story> = {
       title: 'An officer must never approve their own inspection',
       text: [
         'Hiding the Approve button isn’t enough, because anyone who is signed in can call the API without the button. So the rule lives in the database. The function that records a decision locks the case, compares the approver with the officer who inspected it, and refuses if they’re the same person.',
+        'The API also talks to the database as the person who is signed in. PostgreSQL itself decides which rows they can see, so a mistake in the API can’t show one shop’s records to another.',
       ],
     },
     choices: [],
