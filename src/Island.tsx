@@ -71,7 +71,6 @@ export function Island() {
   return (
     <header ref={island} className={open ? 'island is-open' : 'island'} onPointerEnter={warmCurtain} onFocus={warmCurtain}>
       <a className="island-me" href="/" aria-label="Basit, home page" onClick={() => setOpen(false)}>
-        <img className="island-face" src="/media/me-small.webp" alt="" width="136" height="136" />
         <b>Basit</b>
       </a>
       <button type="button" className="island-menu" aria-expanded={open} aria-controls="menu" aria-label={current ? `Menu, now at ${here}` : 'Menu'} onClick={() => setOpen(!open)}>
