@@ -2,6 +2,7 @@ import { Contributions, Count } from '../Contributions'
 import { certificates, links } from '../data'
 import type { Github } from '../live'
 import { Band, Contacts, Out } from '../parts'
+import { Skills } from '../Skills'
 
 export const About = ({ github }: { github: Github }) => (
   <>
@@ -21,6 +22,10 @@ export const About = ({ github }: { github: Github }) => (
       <section className="github">
         <h2><Out href={links.github}><Count to={github.total} /> contributions</Out> on GitHub in the last year</h2>
         <Contributions days={github.days} total={github.total} />
+      </section>
+      <section>
+        <h2>What I work with</h2>
+        <Skills />
       </section>
     </div>
   </>
