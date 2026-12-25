@@ -90,3 +90,7 @@ test('every link that opens a new tab keeps this page to itself', () => {
     for (const a of tags(text, 'a')) if (of(a, 'target') === '_blank') assert.match(of(a, 'rel') ?? '', /noreferrer|noopener/, `${path}: ${a}`)
   })
 })
+
+test('every link out of the site is secure', () => {
+  each((text, path) => assert.doesNotMatch(text, /href="http:\/\//, path))
+})
