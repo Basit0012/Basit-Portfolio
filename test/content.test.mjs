@@ -112,3 +112,7 @@ test('the film has its pictures and both short loops', () => {
 test('the film’s YouTube id looks like one', () => {
   assert.match(film.id, /^[\w-]{11}$/)
 })
+
+test('every game has its cover', () => {
+  for (const g of games) there(g.image)
+})
