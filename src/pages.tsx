@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { games, projects } from './data'
 import type { Github } from './live'
+import { About } from './pages/About'
 import { Blender } from './pages/Blender'
 import { Games } from './pages/Games'
 import { Home } from './pages/Home'
@@ -39,5 +40,10 @@ export const pages: Page[] = [
     path: '/blender', title: 'Blender work by Basit',
     description: 'A short night scene made in Blender, and models you can turn in 3D on the page.',
     draw: () => <Blender />,
+  },
+  {
+    path: '/about', title: 'About Basit',
+    description: 'Basit is a final-year computer science student and software developer from Hyderabad, looking for an internship.',
+    draw: (github) => <About github={github} />,
   },
 ]
