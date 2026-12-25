@@ -22,3 +22,8 @@ export function noGraphicsCard() {
   }
   return drawnByProcessor
 }
+
+let scrolledAt = -1000
+if (typeof window !== 'undefined') addEventListener('scroll', () => (scrolledAt = performance.now()), { passive: true, capture: true })
+/** True while the page is moving. */
+export const scrolling = () => performance.now() - scrolledAt < 180
