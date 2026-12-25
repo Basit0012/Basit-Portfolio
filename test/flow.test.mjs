@@ -37,3 +37,9 @@ test('every diagram has one place to start', () => {
 test('no two boxes overlap', () => {
   each(({ steps }, name) => steps.forEach((a, i) => steps.slice(i + 1).forEach((b) => assert.ok(Math.abs(a.x - b.x) >= 100 || Math.abs(a.y - b.y) >= 44, `${name}: ${a.name} and ${b.name}`))))
 })
+
+test('every box fits inside its diagram', () => {
+  each(({ steps, height }, name) => {
+    for (const s of steps) assert.ok(s.x >= 0 && s.x + 100 <= 340 && s.y >= 0 && s.y + 44 <= height, `${name}: ${s.name}`)
+  })
+})
