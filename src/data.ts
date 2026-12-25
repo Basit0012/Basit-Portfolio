@@ -116,4 +116,33 @@ export const projects: Project[] = [
     tech: ['Node.js', 'MongoDB', 'LangChain', 'Mistral'],
     code: repo('Delvo-Conversational-AI-Research-Assistant'),
   },
+  {
+    name: 'Investment Research Agent',
+    kind: 'AI agent',
+    what: 'Type a company name. One AI argues for investing, another argues against, and a third weighs both and says invest or pass, with how sure it is.',
+    how: 'The two sides never see each other’s case, so neither can sway the other. They also work at the same time, which halved the wait. I built it for an internship assignment.',
+    colour: 'green',
+    chart: {
+      height: 186,
+      says: 'A company name goes to research. A bull case and a bear case are written at the same time, and a judge weighs both and gives a verdict with a confidence score.',
+      steps: [
+        { id: 'company', x: 0, y: 0, name: 'Company', note: 'any name' },
+        { id: 'research', x: 120, y: 0, name: 'Research', note: 'live web search', look: 'paper' },
+        { id: 'bull', x: 50, y: 71, name: 'Bull', note: 'why invest', look: 'solid' },
+        { id: 'bear', x: 190, y: 71, name: 'Bear', note: 'why not', look: 'solid' },
+        { id: 'judge', x: 120, y: 142, name: 'Judge', note: 'weighs both', look: 'paper' },
+        { id: 'verdict', x: 240, y: 142, name: 'Verdict', note: 'with confidence', look: 'end' },
+      ],
+      links: [
+        ['company', 'research', 'r', 'l'],
+        ['research', 'bull', 'b', 't'],
+        ['research', 'bear', 'b', 't'],
+        ['bull', 'judge', 'b', 't'],
+        ['bear', 'judge', 'b', 't'],
+        ['judge', 'verdict', 'r', 'l'],
+      ],
+    },
+    fact: ['6–8 s', 'a verdict, down from 12–15 s one step at a time'],
+    tech: ['Next.js', 'TypeScript', 'LangGraph'],
+  },
 ]
