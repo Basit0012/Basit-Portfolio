@@ -198,6 +198,10 @@ export function App() {
             I like the part where things go wrong: two people pressing the button at once, a certificate someone edited, an enemy
             that loses sight of you. I’ve solved more than 195 problems on LeetCode and GeeksforGeeks, mostly in C++.
           </p>
+          <h3 className="sub">Education</h3>
+          <ul className="rows">
+            <li><div><b>Lovely Professional University</b><p>B.Tech in Computer Science</p></div><span>Finishing May 2027</span></li>
+          </ul>
         </section>
       </main>
       <Player watch={watching} onClose={() => setWatching(null)} />
