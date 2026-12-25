@@ -207,7 +207,7 @@ export const games: Game[] = [
   {
     slug: 'hollow-loop',
     name: 'Hollow Loop',
-    colour: 'yellow',
+    colour: 'green',
     what: 'A short horror story told in Hinglish. A taxi drops you at a village that is on no map.',
     image: '/media/hollow-taxi.webp',
     alt: 'A yellow taxi stopped at a tall wooden village gate at night, its headlights lighting the gate and the pines around it',
