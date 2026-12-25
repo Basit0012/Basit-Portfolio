@@ -279,4 +279,22 @@ export const more: Small[] = [
     },
     code: repo('backroom-game-complete'),
   },
+  {
+    name: 'Data structures practice',
+    kind: 'Practice',
+    what: 'My LeetCode solutions, sorted by topic.',
+    made: 'C++, JavaScript',
+    colour: 'violet',
+    chart: {
+      height: 44,
+      says: 'A LeetCode problem gets a solution in C++ or JavaScript, and is filed under its topic.',
+      steps: [
+        { id: '1', x: 0, y: 0, name: 'Problem', note: 'from LeetCode' },
+        { id: '2', x: 120, y: 0, name: 'Solution', note: 'C++ or JS', look: 'paper' },
+        { id: '3', x: 240, y: 0, name: 'Topic', note: 'trees, arrays…', look: 'end' },
+      ],
+      links: round.slice(0, 2),
+    },
+    code: repo('CodeHelp-DSA'),
+  },
 ]
