@@ -63,6 +63,7 @@ h1:focus { outline: none; }
 .hero-say { margin-top: 8px; font-size: clamp(24px, 2.3vw, 32px); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; text-wrap: pretty; }
 .hero-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(18px, 2vw, 28px); margin-top: 20px; }
 .hero .links { margin-top: 12px; }
+.field .links a { color: inherit; }
 .open { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; text-decoration: none; }
 .open::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #22a565; box-shadow: 0 0 0 4px color-mix(in srgb, #22a565 25%, transparent); }
 .open:hover { text-decoration: underline; }
