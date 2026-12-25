@@ -133,7 +133,6 @@ h1:focus { outline: none; }
 .head h2 { margin: 0; }
 .head a { flex: none; padding: 8px 0; font-weight: 600; }
 
-.door-top :is(img, .clip) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--out), opacity 0.5s; }
 .door.is-green img { object-fit: contain; mask: linear-gradient(#000 70%, transparent 88%); }
 .door:hover :is(img, .clip) { scale: 1.04; }
 .door-count { padding: 0 10px; font-size: 17px; font-weight: 550; line-height: 1.35; }
