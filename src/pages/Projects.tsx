@@ -17,6 +17,7 @@ const Card = ({ project: p }: { project: Project }) => (
     <h3><a href={`/projects/${p.slug}`}>{p.name}</a></h3>
     <p>{p.what}</p>
     <Flow chart={p.chart} />
+    <p className="fact"><b>{p.fact[0]}</b> {p.fact[1]}</p>
   </li>
 )
 
