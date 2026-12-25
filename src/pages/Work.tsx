@@ -62,6 +62,12 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
             {hard.text.map((t) => <p key={t}>{t}</p>)}
           </div>
         </section>
+        <section className="split">
+          <h2>Choices I made</h2>
+          <dl className="choices">
+            {choices.map(([what, why]) => <div key={what}><dt>{what}</dt><dd>{why}</dd></div>)}
+          </dl>
+        </section>
       </div>
     </article>
   )
