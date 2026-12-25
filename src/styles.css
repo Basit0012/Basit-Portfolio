@@ -221,6 +221,7 @@ h1:focus { outline: none; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     :is(.tile, .mini, .shelf > *) { animation: come linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes come { from { transform: translateY(70px) scale(0.96); } }
   }
 }
 
