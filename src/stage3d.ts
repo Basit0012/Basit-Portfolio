@@ -69,6 +69,15 @@ function float(object: Object3D, { centre: [cx, cy, cz], reach, lift }: Floats, 
   return { floater, ride }
 }
 
+/** Plays the movement a model brings along in its own file, once. */
+function played(root: Object3D, clip: AnimationClip) {
+  const mixer = new AnimationMixer(root)
+  const action = mixer.clipAction(clip).setLoop(LoopOnce, 1)
+  action.clampWhenFinished = true
+  return {
+  }
+}
+
 /** Something that moves, played back from Blender's own simulation: the place of every point, saved a few times a second. */
 async function moving(motion: NonNullable<Model['motion']>) {
   const [data, picture] = await Promise.all([
