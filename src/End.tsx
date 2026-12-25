@@ -70,5 +70,17 @@ function Pushable() {
     push.current(i, (e.clientX < left + width / 2 ? 1 : -1) * (130 + Math.min(100, Math.abs(e.movementX) * 3)), 0)
   }
 
+  return (
+    <p ref={name} className="end-name" aria-hidden="true">
+      {letters.map(([letter, colour], i) => (
+        <span
+          key={letter}
+          style={{ '--lit': `var(--${colour})` } as React.CSSProperties}
+        >
+          {letter}
+        </span>
+      ))}
+    </p>
+  )
 }
 
