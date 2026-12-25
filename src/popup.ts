@@ -16,4 +16,12 @@ export function usePopup() {
   }
 
   useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(() => {
+    if (!open) return
+    addEventListener('pointerdown', press)
+    addEventListener('keydown', key)
+    return () => {
+    }
+  }, [open])
+
 }
