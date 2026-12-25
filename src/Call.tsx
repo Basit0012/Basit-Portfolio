@@ -80,6 +80,10 @@ export default function Call({ onClose }: { onClose: () => void }) {
 
   return (
     <dialog ref={dialog} className="call" aria-labelledby={title} onClose={onClose} onClick={(e) => e.target === dialog.current && dialog.current.close()}>
+      <div className="call-side">
+        <h2 id={title}>Book a call</h2>
+        <p>{kind ? `${kind.minutes} minutes on ${kind.where}. ` : ''}Bring a role, a project or a hard question.</p>
+      </div>
     </dialog>
   )
 }
