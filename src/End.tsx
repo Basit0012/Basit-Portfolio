@@ -6,3 +6,5 @@ import { useCall } from './parts'
 import { wantsLess } from './screen'
 import { shown } from './Tile'
 
+const letters = [['B', 'orange'], ['A', 'yellow'], ['S', 'red'], ['I', 'green'], ['T', 'blue']] as const
+
