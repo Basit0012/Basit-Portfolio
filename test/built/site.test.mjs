@@ -59,3 +59,11 @@ test('the page for a wrong address stays out of search results', () => {
   assert.match(read('404.html'), /<meta name="robots" content="noindex"/)
   for (const { text, path } of known) assert.doesNotMatch(text, /noindex/, path)
 })
+
+test('the picture for shared links is there', () => {
+  assert.ok(statSync(new URL('share.jpg', dist)).size > 10_000)
+})
+
+test('the site’s own code isn’t published a second time as source maps', () => {
+  assert.deepEqual(files.filter((f) => f.endsWith('.map')), [])
+})
