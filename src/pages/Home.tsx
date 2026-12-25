@@ -51,6 +51,7 @@ export const Home = ({ github }: { github: Github }) => (
           </li>
         ))}
       </ol>
+      <p className="picks-all"><a href="/projects">See all projects</a></p>
     </section>
   </>
 )
