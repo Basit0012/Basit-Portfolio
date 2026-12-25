@@ -1,3 +1,4 @@
+import { Clip } from '../Clip'
 import { games, type Game } from '../data'
 import { Band, useWatch } from '../parts'
 
@@ -6,6 +7,7 @@ function Card({ game: g }: { game: Game }) {
     <li className="game" data-sheet>
       <div className="shot">
         <img src={g.image} alt={g.alt} width="1200" height="750" loading="lazy" decoding="async" />
+        {g.clip && <Clip src={g.clip} />}
       </div>
       <div className="game-text">
         <h2><a href={`/games/${g.slug}`}>{g.name}</a></h2>
