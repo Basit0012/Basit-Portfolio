@@ -25,3 +25,8 @@ const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
 const ease = 'cubic-bezier(.7, 0, .2, 1)'
 let up: HTMLElement | undefined
 
+export async function drawCurtain(path: string, change: () => void) {
+  const { word, colour } = sheets[path]
+  const root = document.documentElement
+  const old = up
+}
