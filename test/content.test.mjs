@@ -219,3 +219,7 @@ test('no certificate file is online without being listed', () => {
 test('every certificate says who gave it and when', () => {
   for (const c of certificates) assert.match(c.by, /\w+.*20\d\d$/, c.name)
 })
+
+test('no phone number is written anywhere in the site’s words', () => {
+  assert.doesNotMatch(words, /(\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b/)
+})
