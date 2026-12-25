@@ -1,0 +1,17 @@
+/* My year on GitHub, across the whole page */
+main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96px) 0; background: var(--own); color: var(--on); }
+.year.is-plain { --own: var(--ink); --on: var(--bg); }
+.year :focus-visible { outline-color: currentColor; }
+.year-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px 64px; align-items: end; margin-bottom: 44px; }
+.is-plain .year-top { grid-template-columns: minmax(0, 1fr) auto; }
+.year-count { font-size: 18px; font-weight: 600; }
+.year-count b { display: block; margin-left: -0.02em; font: 400 clamp(96px, 17vw, 220px)/1.06 var(--display); font-variant-numeric: tabular-nums; }
+/* The rolling digits. Each place is a strip of ten that slides up behind its own edges */
+.digits { display: inline-flex; }
+.digit { position: relative; overflow: clip; }
+.digit > span:first-child { visibility: hidden; }
+.digit > span:last-child { position: absolute; inset: 0 auto auto 0; width: 100%; text-align: center; }
+.digit i { display: block; font-style: normal; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.year-say { margin-bottom: 14px; font-size: clamp(21px, 2vw, 27px); font-weight: 550; line-height: 1.38; letter-spacing: -0.012em; text-wrap: pretty; }
+.year a { display: inline-block; padding: 8px 0; font-weight: 600; }

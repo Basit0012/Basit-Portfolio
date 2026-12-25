@@ -1,0 +1,18 @@
+/* The film: a poster that opens YouTube, and a loop beside it. The words stand under the pictures: a gradient over a playing video makes the browser stop to prepare it. */
+.film { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 36px 16px; }
+.film-main { padding: 0; border: 0; border-radius: 18px; background: none; color: inherit; text-align: left; }
+.film-shot { position: relative; display: block; border-radius: 18px; overflow: hidden; }
+.film-main img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: scale 0.8s var(--out); }
+.film-main:hover img { scale: 1.03; }
+.film-play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--yellow); color: var(--black); translate: -50% -50%; transition: scale 0.35s var(--out); }
+.film-play svg { width: 30px; height: 30px; }
+.film-main:hover .film-play { scale: 1.1; }
+.film-name, .film-loop figcaption { display: block; margin-top: 14px; color: var(--soft); font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.film-name b { display: block; color: var(--ink); font: 400 34px/1.2 var(--display); text-transform: uppercase; }
+.film-loop { margin: 0; }
+/* As tall as the poster beside it */
+.film-loop .shot { aspect-ratio: 1 / 1.181; border-radius: 18px; }
+.film-loop .shot > * { object-position: 62% 50%; }
+.film-wide { grid-column: 1 / -1; }
+.film-wide .shot { aspect-ratio: 1280 / 600; }
+.film-wide .shot > * { object-position: 34% 50%; }

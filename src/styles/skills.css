@@ -1,0 +1,4 @@
+.skills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+.skills h3 { margin: 12px 0 2px; font-size: 16px; font-weight: 600; }
+.skills p { color: var(--soft); font-size: 14px; line-height: 1.5; }
+.figure { --hairline-plate: var(--card); aspect-ratio: 1; display: grid; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }

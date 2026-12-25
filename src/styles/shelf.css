@@ -1,0 +1,23 @@
+/* Blender on the home page */
+.shelf { display: grid; grid-template-columns: minmax(0, 2.02fr) minmax(0, 1fr); gap: 24px; }
+.stage.shelf-stage { display: flex; flex-direction: column; border-radius: 28px; }
+.shelf-picture { display: grid; flex: 1; place-items: center; min-height: 0; }
+.shelf-picture { overflow: hidden; border-radius: 28px 28px 0 0; }
+.shelf-picture > div { grid-area: 1 / 1; width: 100%; }
+.shelf-picture img { width: 100%; height: auto; }
+.shelf-film { display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 28px; background: var(--card); color: inherit; text-align: left; overflow: hidden; }
+:root:not([data-theme='dark']) .shelf-film { background: var(--shade); }
+.shelf-shot { position: relative; flex: 1; min-height: 300px; overflow: hidden; }
+.shelf-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; transition: scale 0.8s var(--out); }
+.shelf-film:hover img { scale: 1.04; }
+.shelf-film:hover .film-play { scale: 1.1; }
+.shelf-words { padding: 24px 28px 30px; color: var(--soft); font-size: 17px; line-height: 1.45; }
+.shelf-words b { display: block; margin-bottom: 6px; color: var(--ink); font: 400 clamp(32px, 3vw, 40px)/1.15 var(--display); text-transform: uppercase; }
+
+.minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.mini { position: relative; border-radius: 20px; }
+.mini .shot { border-radius: 20px; }
+.mini .shot img { transition: scale 0.8s var(--out); }
+.mini:hover .shot img { scale: 1.04; }
+.mini h3 { margin: 18px 0 4px; font: 400 clamp(30px, 3vw, 40px)/1.15 var(--display); letter-spacing: 0; text-transform: uppercase; }
+.mini p { max-width: 38ch; color: var(--soft); font-size: 17px; line-height: 1.45; }

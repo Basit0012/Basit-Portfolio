@@ -1,0 +1,10 @@
+.circled { position: relative; display: inline-block; margin-inline: 9px; white-space: nowrap; }
+.circled svg { position: absolute; inset: -6px -13px; width: calc(100% + 26px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
+.circled path { fill: none; stroke: var(--pen); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; animation: ring 0.9s cubic-bezier(.5, 0, .3, 1) 0.6s backwards; }
+@keyframes ring { from { stroke-dashoffset: 1; } }
+.links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--soft); font-size: 15px; text-decoration: none; }
+.links a:hover { color: var(--ink); }
+
+main section { padding-top: clamp(80px, 10vw, 136px); }
+h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }

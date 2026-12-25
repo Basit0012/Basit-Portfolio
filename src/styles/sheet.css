@@ -1,0 +1,31 @@
+/* The top of a section's page */
+.band { padding: 116px 0 clamp(36px, 4.4vw, 60px); }
+.band > .wrap { container-type: inline-size; }
+.band-foot { display: flex; align-items: start; justify-content: space-between; gap: 24px 56px; margin-top: 30px; }
+.band-foot > p:first-child { max-width: 44ch; font-size: clamp(19px, 2vw, 28px); font-weight: 550; line-height: 1.36; letter-spacing: -0.012em; text-wrap: pretty; }
+.band-count { flex: none; font-weight: 600; line-height: 1.3; text-align: right; }
+.band-count b { display: block; font: 400 clamp(56px, 6.6vw, 92px)/1 var(--display); }
+
+/* A project's own page: its card, opened */
+.sheet { padding: 120px 0 clamp(120px, 16vw, 260px); background: var(--own); color: var(--on); }
+.sheet-place { display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; }
+.sheet-place a { padding: 10px 0; margin-block: -10px; }
+.sheet .title { margin: 20px 0 28px; font-size: clamp(60px, 11.6vw, 176px); line-height: 1.04; }
+.sheet .title.is-long { font-size: clamp(50px, 9vw, 132px); }
+.sheet-lead { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px 72px; }
+.sheet-lead > p { max-width: 40ch; font-size: clamp(20px, 2vw, 27px); font-weight: 500; line-height: 1.4; letter-spacing: -0.012em; text-wrap: pretty; }
+.sheet-do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.sheet .button { padding-inline: 22px; }
+.numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; margin-top: clamp(44px, 6vw, 80px); }
+.numbers div { padding-top: 14px; border-top: 2px solid var(--on); }
+.numbers dt { font: 400 clamp(48px, 6.4vw, 96px)/1.1 var(--display); white-space: nowrap; }
+.numbers dd { max-width: 26ch; font-size: 17px; font-weight: 500; line-height: 1.4; }
+.lead-shot { position: relative; margin: calc(clamp(120px, 16vw, 260px) * -1 + 56px) 0 0; border-radius: 18px; background: var(--black); overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14), 0 30px 60px -30px rgb(0 0 0 / 0.45); }
+.lead-shot img { width: 100%; height: auto; }
+.lead-shot.is-game { aspect-ratio: 16 / 9; }
+.lead-shot.is-game img { height: 100%; object-fit: cover; }
+
+/* A heading on the left that stays while its text goes by */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px 56px; align-items: start; }
+.split > h2 { position: sticky; top: 104px; margin: 0; }
+.me h2 { margin: 0 0 18px; }

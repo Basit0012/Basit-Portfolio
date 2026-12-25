@@ -1,0 +1,40 @@
+footer { padding-top: clamp(72px, 10vw, 128px); overflow: clip; }
+.end-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(540px, 48vw, 620px)); gap: 40px clamp(32px, 5vw, 80px); align-items: start; }
+.end-ask { container-type: inline-size; }
+.footer-ask { max-width: 4.6em; margin-top: -0.12em; font: 400 min(134px, 24cqw)/1.04 var(--display); text-transform: uppercase; } /* sized by its own column, so it can't reach the rows */
+.footer-do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+footer .facts > div { min-height: 58px; padding: 8px 0; grid-template-columns: 116px minmax(0, 1fr); font-size: 17px; }
+footer .facts .links { gap: 0 22px; }
+footer .facts .links a { min-height: 40px; color: inherit; font-size: 17px; }
+footer .facts .links a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* My name, rising out of the bottom edge of the page. The letters are outlines until someone touches them. */
+.end-stand { container-type: inline-size; margin-top: clamp(72px, 10vw, 136px); }
+.end-name { position: relative; display: flex; height: 0.705em; /* 82% of a letter */ margin-left: -0.034em; font: 400 49.3cqw/1 var(--display); user-select: none; -webkit-user-select: none; }
+.end-name span { flex: none; height: 1em; margin-top: -0.062em; color: var(--bg); -webkit-text-stroke: 1.5px var(--soft); transform-origin: 50% 0.92em; transition: color 0.9s ease-out, -webkit-text-stroke-color 0.9s ease-out; cursor: default; }
+.end-king { position: absolute; right: -0.012em; bottom: calc(100% - 0.012em); width: 0.575em; font-size: 1em; pointer-events: none; transform-origin: 60% 100%; }
+.end-king img { width: 100%; height: auto; rotate: -3deg; transform-origin: 100% 100%; }
+.end-name .is-lit { color: var(--lit); -webkit-text-stroke-color: var(--lit); transition-duration: 0.08s; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .end-name { animation: end-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+  }
+}
+@media (max-width: 1000px) {
+  .end-top { grid-template-columns: minmax(0, 1fr); }
+  .footer-ask { max-width: none; font-size: clamp(64px, 9.4vw, 134px); }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  footer .facts > div, footer .facts .links a { font-size: 16px; }
+  footer .facts > div { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
+  footer .facts .links { gap: 0 14px; }
+}
+/* Short laptop screens: the whole ending fits under the menu */
+@media (min-width: 1001px) and (max-height: 820px) {
+  .footer-ask { font-size: min(118px, 24cqw); }
+  footer .facts > div { min-height: 50px; padding: 4px 0; }
+}
+@keyframes end-rise { from { translate: 0 34%; } }
+:root[data-theme='dark'] footer .button.is-quiet { background: none; color: inherit; }
+:root[data-theme='dark'] footer .button.is-quiet:hover { background: var(--shade); }
+article + footer { padding-top: 72px; }

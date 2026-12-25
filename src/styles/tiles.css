@@ -1,0 +1,38 @@
+/* Coloured cards, one across the page or two side by side */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.first { padding-top: clamp(48px, 6vw, 88px); }
+.tile { position: relative; display: flex; flex-direction: column; border-radius: 28px; background: var(--own); color: var(--on); overflow: hidden; }
+.tile-shot { position: relative; aspect-ratio: 16 / 9.6; margin-left: clamp(20px, 3.4vw, 44px); border-radius: 0 0 0 18px; background: var(--black); overflow: hidden; transition: translate 0.5s var(--out); }
+.tile-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.tile:hover .tile-shot { translate: 8px -8px; }
+.tile-text { display: flex; flex: 1; flex-direction: column; padding: clamp(20px, 2.6vw, 34px) clamp(20px, 3.4vw, 44px) clamp(24px, 3vw, 40px); }
+.tile-kind { font-weight: 600; }
+.tile :is(h2, h3) { margin: 4px 0 12px; font: 400 clamp(42px, 5.2vw, 72px)/1.05 var(--display); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
+.tile :is(h2, h3) a, .mini h3 a { text-decoration: none; }
+.tile :is(h2, h3) a::after, .mini h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.tile :is(h2, h3) a:focus-visible, .mini h3 a:focus-visible { outline: none; }
+.tile:has(:is(h2, h3) a:focus-visible), .mini:has(h3 a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; }
+.tile-text > p:not(.tile-kind) { max-width: 42ch; font-size: 18px; font-weight: 480; line-height: 1.45; text-wrap: pretty; }
+.tile-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-top: auto; padding-top: 28px; }
+.tile-number { display: flex; align-items: end; gap: 12px; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.tile-number b { flex: none; margin-bottom: -0.08em; font: 400 clamp(56px, 5.6vw, 80px)/1 var(--display); }
+.tile .watch { background: var(--on); color: var(--off); }
+.tile .watch:hover { background: color-mix(in srgb, var(--on) 84%, var(--off)); }
+@media (min-width: 861px) {
+  .tile.is-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); min-height: min(600px, 78svh); }
+  .is-wide .tile-shot { order: 1; aspect-ratio: auto; min-height: 100%; margin: clamp(24px, 5vw, 64px) 0 0; border-radius: 18px 0 0; }
+  .is-wide .tile-shot :is(img, video) { position: absolute; inset: 0; }
+  .is-wide:hover .tile-shot { translate: 8px 8px; }
+  .is-wide .tile-text { padding: 40px clamp(24px, 3.4vw, 44px); }
+  .is-wide .tile-number { display: block; }
+  .is-wide .tile-number b { display: block; margin: 0; font-size: clamp(72px, 7.4vw, 104px); }
+  .is-wide.is-flipped { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); }
+  .is-flipped .tile-shot { order: 0; border-radius: 0 18px 0 0; }
+  .is-flipped:hover .tile-shot { translate: -8px 8px; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.tile, .mini, .shelf > *) { animation: come linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes come { from { transform: translateY(70px) scale(0.96); } }
+  }
+}

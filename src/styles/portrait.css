@@ -1,0 +1,60 @@
+/* A design canvas: dotted grid, and my cursor dragging the picture out from corner to corner */
+@property --drawn-wide { syntax: '<integer>'; inherits: true; initial-value: 440; }
+@property --drawn-high { syntax: '<integer>'; inherits: true; initial-value: 480; }
+.canvas { position: relative; display: grid; place-items: center; width: 272px; height: 236px; border-radius: 20px; background: radial-gradient(circle, #b9b9c2 1.1px, transparent 1.4px) 50% 50% / 16px 16px #f0f0f2; overflow: hidden; }
+.canvas-pick { position: relative; width: 138px; margin-top: -14px; }
+.canvas-pick img { display: block; width: 100%; height: auto; }
+.canvas-frame { position: absolute; inset: 0; outline: 1.5px solid var(--blue); }
+.canvas-frame i { position: absolute; width: 9px; height: 9px; border: 1.5px solid var(--blue); background: #fff; translate: -50% -50%; }
+.canvas-frame i:nth-of-type(1) { top: 0; left: 0; } .canvas-frame i:nth-of-type(2) { top: 0; left: 100%; } .canvas-frame i:nth-of-type(3) { top: 100%; left: 0; } .canvas-frame i:nth-of-type(4) { top: 100%; left: 100%; }
+.canvas-size { position: absolute; top: calc(100% + 9px); left: 50%; padding: 2px 7px; border-radius: 4px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; translate: -50%; counter-reset: wide var(--drawn-wide) high var(--drawn-high); }
+.canvas-size::before { content: counter(wide) ' × ' counter(high); }
+/* A box as big as the picture whose top left is the tip of the arrow, so 100% is one whole picture */
+.canvas-cursor { position: absolute; top: 100%; left: 100%; width: 100%; height: 100%; color: var(--orange); }
+/* The ring a click sends out */
+.canvas-cursor::before { content: ''; position: absolute; top: -24px; left: -24px; width: 48px; height: 48px; border: 2.5px solid var(--orange); border-radius: 50%; opacity: 0; }
+.canvas-cursor svg { position: relative; display: block; margin: -2px 0 0 -2px; transform-origin: 2px 2px; }
+.canvas-cursor b { position: absolute; top: 15px; left: 11px; padding: 2px 8px; border-radius: 4px 10px 10px; background: var(--orange); color: var(--black); font-size: 13px; font-weight: 650; line-height: 1.4; transform-origin: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-waiting .canvas-pick { visibility: hidden; }
+  .is-drawing .canvas-pick img { animation: drag-picture 6s linear 0.2s both; }
+  .is-drawing .canvas-frame { animation: drag-frame 6s linear 0.2s both; }
+  .is-drawing .canvas-cursor { animation: drag-cursor 6s linear 0.2s both; }
+  .is-drawing .canvas-cursor::before { animation: click 6s linear 0.2s both; }
+  .is-drawing .canvas-cursor b { animation: name 6s linear 0.2s both; }
+  .is-drawing .canvas-cursor svg { animation: press 6s linear 0.2s both; }
+}
+/* In to the middle, where it swells up, clicks and says my name. Then to the corner and the drag, which all of them share from 68% to 90%. */
+@keyframes drag-cursor {
+  0% { translate: 70% 45%; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  15%, 54% { translate: -50% -50%; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  65%, 68% { translate: -100% -100%; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  90%, 100% { translate: 0 0; }
+}
+@keyframes press {
+  0%, 13% { scale: 1; animation-timing-function: cubic-bezier(0.3, 1.7, 0.5, 1); }
+  19%, 32% { scale: 2; animation-timing-function: ease-in; }
+  35% { scale: 1.25; animation-timing-function: cubic-bezier(0.3, 1.7, 0.5, 1); }
+  40%, 50% { scale: 2; animation-timing-function: ease-in-out; }
+  55%, 65%, 93%, 100% { scale: 1; }
+  68%, 90% { scale: 0.82; }
+}
+@keyframes click {
+  0%, 34.9% { scale: 0.2; opacity: 0; }
+  35% { scale: 0.2; opacity: 1; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  47%, 100% { scale: 1.7; opacity: 0; }
+}
+@keyframes name {
+  0%, 35.5% { scale: 0; translate: 11px 14px; animation-timing-function: cubic-bezier(0.3, 1.7, 0.5, 1); }
+  41%, 50% { scale: 1.15; translate: 11px 14px; animation-timing-function: ease-in-out; }
+  55%, 100% { scale: 1; translate: 0 0; }
+}
+@keyframes drag-frame {
+  0%, 67.9% { inset: 0 100% 100% 0; opacity: 0; --drawn-wide: 0; --drawn-high: 0; }
+  68% { inset: 0 100% 100% 0; opacity: 1; --drawn-wide: 0; --drawn-high: 0; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  90%, 100% { inset: 0; opacity: 1; --drawn-wide: 440; --drawn-high: 480; }
+}
+@keyframes drag-picture {
+  0%, 68% { clip-path: inset(0 100% 100% 0); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  90%, 100% { clip-path: inset(0); }
+}
