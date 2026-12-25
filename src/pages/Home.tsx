@@ -24,10 +24,10 @@ export const Home = ({ github }: { github: Github }) => (
       <div className="hero-text">
         <p className="hero-who">Software developer, from Hyderabad</p>
         <p className="hero-say">I build <Circled>web systems</Circled> that hold up when someone pushes on them, and games in Unity.</p>
-        <p className="hero-do">
+        <div className="hero-do">
           <a className="button" href="/projects">See my work</a>
           <a className="open" href={`mailto:${links.email}?subject=Internship`}>Open to internships</a>
-        </p>
+        </div>
         <Contacts />
       </div>
     </header>
