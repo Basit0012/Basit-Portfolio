@@ -107,3 +107,8 @@ test('with nobody near, the guardian walks its patrol', () => {
   assert.equal(g.tick(far, 1 / 60), 'patrol')
   assert.equal(g.moving, true)
 })
+
+test('the guardian notices you within eight metres', () => {
+  const g = new Guardian()
+  assert.equal(g.tick({ x: g.x + rules.detect - 0.1, z: g.z }, 1 / 60), 'chase')
+})
