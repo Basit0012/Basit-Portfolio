@@ -223,3 +223,8 @@ test('every certificate says who gave it and when', () => {
 test('no phone number is written anywhere in the site’s words', () => {
   assert.doesNotMatch(words, /(\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b/)
 })
+
+test('the only email address on the site is the one for work', () => {
+  const found = new Set(words.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi))
+  assert.deepEqual([...found], [links.email])
+})
