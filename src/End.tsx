@@ -111,6 +111,7 @@ export function End() {
           <Fact name="Elsewhere"><Accounts /></Fact>
         </Facts>
       </div>
+      <div className="wrap end-stand"><Pushable /></div>
     </footer>
   )
 }
