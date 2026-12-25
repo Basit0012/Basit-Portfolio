@@ -31,3 +31,8 @@ test('every page has its own description, long enough to say something', () => {
   assert.equal(new Set(pages.map((p) => p.description)).size, pages.length)
   for (const p of pages) assert.ok(p.description.length >= 50, `${p.path}: ${p.description.length}`)
 })
+
+test('an unknown address gets the page that says so', () => {
+  assert.equal(pageAt('/nothing-here'), missing)
+  assert.equal(pageAt('/about').path, '/about')
+})
