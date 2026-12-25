@@ -743,6 +743,7 @@ article + footer { padding-top: 72px; }
 .call-zone { font-size: 15px; }
 h2 + p + .call-zone { margin-top: auto; }
 .call-main { position: relative; min-height: 580px; padding: 28px; }
+.call-close { position: absolute; top: 20px; right: 20px; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
 .player::backdrop { background: rgb(0 0 0 / 0.75); }
