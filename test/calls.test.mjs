@@ -26,3 +26,13 @@ test('the half-hour call is offered first', async () => {
   says([type({ slug: 'long', lengthInMinutes: 60 }), type({ slug: 'half' })])
   assert.equal((await readKind()).slug, 'half')
 })
+
+test('without a half-hour call, the first one is offered', async () => {
+  says([type({ slug: 'short', lengthInMinutes: 15 }), type({ slug: 'long', lengthInMinutes: 60 })])
+  assert.deepEqual(await readKind(), { slug: 'short', minutes: 15, where: 'video' })
+})
+
+test('a hidden kind of call stays hidden', async () => {
+  says([type({ slug: 'private', hidden: true }), type({ slug: 'open', lengthInMinutes: 15 })])
+  assert.equal((await readKind()).slug, 'open')
+})
