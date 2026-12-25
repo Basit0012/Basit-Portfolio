@@ -78,3 +78,9 @@ export async function readFree(kind: Kind): Promise<Free> {
   return free
 }
 
+export async function book(kind: Kind, start: string, { name, email, about }: Guest): Promise<Booked> {
+  if (practice) {
+    await new Promise((r) => setTimeout(r, 700))
+    return { start, end: new Date(+new Date(start) + kind.minutes * 60_000).toISOString(), link: '', waits: false }
+  }
+}
