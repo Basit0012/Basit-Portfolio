@@ -254,6 +254,10 @@ export const models: Model[] = [
     motion: { file: '/media/3d/pillow.bin', picture: '/media/3d/pillow-face.webp', pictureOn: 'Material', stand: 1.25, again: 'Puff it up again' }, space: [[-1, -0.95, -0.4], [1, 1.2, 1.5]], from: 0.35, height: 0.2, room: 0.9, cruise: 0,
   },
   { id: 'cubes', name: 'Rubik’s cubes', alt: 'Three Rubik’s cubes on a wooden board', file: '/media/3d/cubes.glb', poster: '/media/3d/cubes.webp', colour: 'orange', from: 0.45, height: 0.42, room: 0.88 },
+  {
+    id: 'table', name: 'Table and chairs', alt: 'A walnut dining table set for two with stoneware plates, and two chairs with linen seats', file: '/media/3d/table.glb', poster: '/media/3d/table.webp',
+    baked: { light: '/media/3d/table-light.webp', shadow: '/media/3d/table-shadow.webp' }, colour: 'green', from: 0.9, height: 0.45, room: 0.7, cruise: 0.16,
+  },
 ]
 
 export const film = {
