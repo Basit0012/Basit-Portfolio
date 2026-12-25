@@ -275,8 +275,7 @@ section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-sp
     height: calc(100svh + var(--go)); width: 100vw; margin-left: calc(50% - 50vw); view-timeline: --ride block;
   }
   .ride-hold { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; padding: clamp(84px, 12svh, 128px) 0 24px; overflow: clip; }
-  .ride-head { flex: none; margin: 0 0 clamp(14px, 2.6svh, 24px) var(--edge-gap); }
-  section[id] .ride-head h2 { font-size: clamp(48px, 9svh, 72px); }
+  .ride-head { flex: none; width: var(--wide); margin: 0 0 clamp(14px, 2.6svh, 24px) var(--edge-gap); }
   .ride .project-cards { flex: 0 1 720px; min-height: 0; display: flex; gap: 16px; width: max-content; margin: 0; padding: 0 var(--edge-gap); translate: calc(var(--go) * var(--done, 0) * -1) 0; will-change: translate; }
   .ride .project { flex: none; width: var(--card); min-height: 0; transition: none; }
   .ride .project:hover { translate: none; }
