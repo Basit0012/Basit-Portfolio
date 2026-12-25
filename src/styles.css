@@ -37,6 +37,12 @@ main, footer { width: min(100% - 40px, 680px); margin-inline: auto; }
 .open a::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #22a565; box-shadow: 0 0 0 4px color-mix(in srgb, #22a565 22%, transparent); }
 .open a:hover { text-decoration: underline; }
 
+/* My photo: the circle opens, then I come up out of it. After that I lean toward the pointer. */
+.photo { --x: 0; --y: 0; position: relative; width: 208px; aspect-ratio: 440 / 480; border-radius: 0 0 104px 104px; overflow: hidden; }
+.photo::before { content: ''; position: absolute; inset: auto 0 0; aspect-ratio: 1; border-radius: 50%; background: var(--avatar); animation: circle 0.7s var(--out) backwards; }
+.photo img { position: relative; width: 100%; height: auto; transform-origin: 50% 90%; transform: perspective(700px) translate(calc(var(--x) * 15px), calc(var(--y) * 8px + 4px)) rotate(calc(var(--x) * 6deg)) rotateY(calc(var(--x) * 13deg)) rotateX(calc(var(--y) * -8deg)) scale(1.05); animation: rise 0.9s cubic-bezier(.2, 1.15, .35, 1) 0.18s backwards; }
+@keyframes circle { from { scale: 0; } }
+@keyframes rise { from { translate: 0 100%; } }
 .bio, .links { grid-column: 1 / -1; }
 .bio { max-width: 60ch; }
 @media (prefers-reduced-motion: reduce) {

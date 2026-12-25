@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react'
 import { links } from './data'
 import { useSmoothScroll } from './hooks'
+import { Photo } from './Photo'
 
 const Out = ({ href, children, label }: { href: string; children: ReactNode; label?: string }) => (
   <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
@@ -22,6 +23,7 @@ export function App() {
             <p>Software developer, from Hyderabad</p>
             <p className="open"><a href={`mailto:${links.email}?subject=Internship`}>Open to internships</a></p>
           </div>
+          <Photo />
         </section>
       </main>
     </>
