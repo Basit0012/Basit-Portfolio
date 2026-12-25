@@ -449,7 +449,6 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 
 .project .card-links span { margin-left: auto; padding: 4px 0; font-weight: 600; }
 
-.github h2 { margin-bottom: 20px; font: 550 20px/1.3 'Host Grotesk Variable', system-ui, sans-serif; text-transform: none; }
 .github h2 a { display: inline-block; padding: 8px 0; text-decoration: none; }
 .github h2 a:hover { text-decoration: underline; }
 .github h2 b { margin-right: 4px; font: 400 48px/1 var(--display); letter-spacing: 0; font-variant-numeric: tabular-nums; }
