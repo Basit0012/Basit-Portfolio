@@ -104,6 +104,9 @@ export function End() {
           <Fact name="Status"><span className="live">Open to internships</span></Fact>
           <Fact name="Based in"><Clock says /></Fact>
           <Fact name="I build">Web systems, AI agents, Unity games, Blender scenes</Fact>
+          <Fact name="Start with">
+            <ul className="links">{['metriverify', 'hostel-allocation', 'the-endless-hallway'].map(shown).map((t) => <li key={t.name}><a href={t.href}>{t.name}</a></li>)}</ul>
+          </Fact>
         </Facts>
       </div>
     </footer>
