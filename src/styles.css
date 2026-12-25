@@ -46,7 +46,8 @@ h1:focus { outline: none; }
 .is-orange { --own: var(--orange); } .is-yellow { --own: var(--yellow); } .is-violet { --own: var(--violet); } .is-green { --own: var(--green); } .is-blue { --own: var(--blue); }
 .is-orange { --own: var(--orange); } .is-yellow { --own: var(--yellow); } .is-red { --own: var(--red); } .is-green { --own: var(--green); } .is-blue { --own: var(--blue); }
 /* The top of each section. In light it is a field of colour with dark letters; in dark, coloured letters on the dark page. */
-.field { background: var(--own); color: #17171a; }
+/* The top of each page: a full field of its colour, in light and in dark */
+.field { --pen: var(--red); background: var(--own); color: var(--on); }
 :root[data-theme='dark'] .field { background: none; color: var(--ink); }
 :root[data-theme='dark'] .field .title { color: var(--own); }
 .field :focus-visible, .sheet :focus-visible { outline-color: currentColor; }
