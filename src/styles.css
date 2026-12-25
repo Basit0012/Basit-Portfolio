@@ -116,8 +116,6 @@ h1:focus { outline: none; }
 .door > span:last-child { font-size: 16px; line-height: 1.4; }
 .door > span > b:only-of-type { display: block; }
 .door > span:last-child b { font: 400 clamp(40px, 4.4vw, 64px)/1.1 var(--display); text-transform: uppercase; }
-.door-count { font-size: 17px; font-weight: 550; line-height: 1.35; }
-.door-count b { font: 400 clamp(72px, 8.4vw, 124px)/1 var(--display); }
 .doors { padding-top: clamp(72px, 9vw, 112px); }
 .doors h2 { margin-bottom: 24px; }
 .doors > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -126,6 +124,8 @@ h1:focus { outline: none; }
 .door-top :is(img, .clip) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--out), opacity 0.5s; }
 .door.is-green img { object-fit: contain; mask: linear-gradient(#000 70%, transparent 88%); }
 .door:hover :is(img, .clip) { scale: 1.04; }
+.door-count { padding: 0 10px; font-size: 17px; font-weight: 550; line-height: 1.35; }
+.door-count b { display: block; font: 400 clamp(72px, 8.4vw, 124px)/1.2 var(--display); }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
