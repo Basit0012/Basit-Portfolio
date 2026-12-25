@@ -141,7 +141,7 @@ export const route: MakeSketch = (pen, say) => {
         pen.moveTo(0, 0)
         pen.lineTo(Math.cos(a) * car.wheel * m * 0.62, Math.sin(a) * car.wheel * m * 0.62)
       }
-      pen.strokeStyle = '#ff9d5c'
+      pen.strokeStyle = '#ff6b00'
       pen.stroke()
       pen.restore()
       pen.strokeStyle = INK
