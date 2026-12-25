@@ -56,6 +56,8 @@ export function Stage() {
 
   return (
     <div ref={near} className={`stage is-${model.colour}${live ? ' is-live' : ''}`}>
+      {/* So /blender#waves opens on the waves */}
+      {models.map((m) => <i key={m.id} id={m.id} className="stage-anchor" />)}
       <div className="stage-view" ref={seen}>
         <img key={model.id} src={model.poster} alt={model.alt} width="1040" height="560" loading="lazy" />
         <div ref={canvas} className="stage-canvas" tabIndex={live ? 0 : -1} role="group" aria-label={`${model.name} in 3D. Drag it, or use the arrow keys, to turn it`} onKeyDown={turn} />
