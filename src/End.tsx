@@ -59,6 +59,8 @@ function Pushable() {
   const light = (el: HTMLElement, touch: boolean) => {
     el.classList.add('is-lit')
     clearTimeout(Number(el.dataset.off))
+    // A finger has no hover, so a tapped letter goes out by itself
+    if (touch) el.dataset.off = String(setTimeout(() => el.classList.remove('is-lit'), 700))
   }
 }
 
