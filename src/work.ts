@@ -58,7 +58,9 @@ export const stories: Record<string, Story> = {
         'There’s a second guard behind it. The database refuses two active allotments for one bed, and two beds for one student. The tests try to break both rules.',
       ],
     },
-    choices: [],
+    choices: [
+      ['No AI in the matching', 'Seven answers and seven fixed weights, with sleep counting most at 22%. The same two students always get the same score, and it can be explained.'],
+    ],
     shots: [],
     missing: [],
   },
