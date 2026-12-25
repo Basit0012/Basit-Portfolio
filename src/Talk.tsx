@@ -28,6 +28,7 @@ export function Talk() {
       <div className="talk-card" id="talk" role="group" aria-label="Ways to reach me">
         <div className="talk-top">
           <b>Go on, say hi</b>
+          {canBook && <button type="button" onClick={() => { close(); call() }}><CallIcon />Book a call</button>}
         </div>
         <p>I finish my degree in May 2027. Smart teams won’t wait that long.</p>
         <ul>
