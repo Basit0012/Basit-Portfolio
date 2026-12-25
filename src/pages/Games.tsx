@@ -1,9 +1,11 @@
 import { Clip } from '../Clip'
 import { games, type Game } from '../data'
+import { PlayIcon } from '../icons'
 import { Band, useWatch } from '../parts'
 import { stories } from '../work'
 
 function Card({ game: g }: { game: Game }) {
+  const watch = useWatch()
   return (
     <li className="game" data-sheet>
       <div className="shot">
@@ -15,6 +17,7 @@ function Card({ game: g }: { game: Game }) {
         <p>{g.what}</p>
         <p className="game-foot">
           <span><b>{stories[g.slug].numbers[0][0]}</b> {stories[g.slug].numbers[0][1]}</span>
+          {g.video && <button type="button" className="watch" onClick={() => watch(g)} aria-label={`Watch ${g.name} gameplay`}><PlayIcon /> Watch gameplay</button>}
         </p>
       </div>
     </li>
