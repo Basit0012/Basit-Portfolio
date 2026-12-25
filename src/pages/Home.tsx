@@ -39,6 +39,7 @@ export const Home = ({ github }: { github: Github }) => (
               <span className="pick-text">
                 <span className="pick-kind">{p.kind}</span>
                 <b>{p.name}</b>
+                <span className="pick-what">{p.what}</span>
               </span>
             </a>
           </li>
