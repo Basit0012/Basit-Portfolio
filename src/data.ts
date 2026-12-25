@@ -89,7 +89,7 @@ export const projects: Project[] = [
     kind: 'Web app',
     what: 'Students at my university answer questions about sleep, noise and food, see who they would live well with, and apply for a room as a group.',
     how: 'The hard part was two people wanting the same bed at the same second. The database locks the beds while it allots them, so only one gets it. I wrote most of the code, with one teammate.',
-    colour: 'yellow',
+    colour: 'blue',
     chart: {
       height: 126,
       says: 'Seven habits become a match score, matched students form a group, the database locks the beds, and the group gets its beds in one room together.',
