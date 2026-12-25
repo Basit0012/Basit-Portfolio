@@ -96,6 +96,7 @@ h1:focus { outline: none; }
 .door:hover img, .door:hover .clip { scale: 1.04; }
 .door:not(.is-plain)::before { content: ''; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(0 0 0 / 0.82)); }
 .door > span:last-child { font-size: 16px; line-height: 1.4; }
+.door > span > b:only-of-type { display: block; }
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
 .band-title { display: flex; align-items: start; }
