@@ -16,7 +16,9 @@ const shot = (name: string, alt: string, says: string): Shot => ({ src: `/media/
 export const stories: Record<string, Story> = {
   metriverify: {
     role: 'Final-year team capstone',
-    numbers: [],
+    numbers: [
+      ['259', 'automated tests, 224 of them on the API'],
+    ],
     hard: {
       title: 'An officer must never approve their own inspection',
       text: [],
