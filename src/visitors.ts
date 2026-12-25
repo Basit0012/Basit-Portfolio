@@ -7,3 +7,13 @@ const listeners = new Set<() => void>()
 let traffic: Traffic | null = null
 let opened = true // this visit still has to be counted
 
+export const useTraffic = () =>
+  useSyncExternalStore(
+    (changed) => {
+      listeners.add(changed)
+      return () => void listeners.delete(changed)
+    },
+    () => traffic,
+    () => null,
+  )
+
