@@ -43,7 +43,6 @@ h1:focus { outline: none; }
 /* Each colour brings the ink that reads best on it, and that ink's opposite */
 .is-orange, .is-yellow, .is-green { --on: var(--black); --off: #fff; }
 .is-red, .is-blue { --on: #fff; --off: var(--black); }
-.is-orange { --own: var(--orange); } .is-yellow { --own: var(--yellow); } .is-violet { --own: var(--violet); } .is-green { --own: var(--green); } .is-blue { --own: var(--blue); }
 .is-orange { --own: var(--orange); } .is-yellow { --own: var(--yellow); } .is-red { --own: var(--red); } .is-green { --own: var(--green); } .is-blue { --own: var(--blue); }
 /* The top of each section. In light it is a field of colour with dark letters; in dark, coloured letters on the dark page. */
 /* The top of each page: a full field of its colour, in light and in dark */
@@ -913,6 +912,7 @@ h2 + p + .call-zone { margin-top: auto; }
   .hero-tile { height: 38cqw; }
   .hero-say { font-size: 22px; }
 }
+/* Very narrow phones: my email stays inside the card */
 @media (max-width: 350px) {
   .talk-card { left: -8px; right: -8px; }
   .talk-card a { gap: 8px; }
