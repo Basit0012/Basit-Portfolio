@@ -14,7 +14,7 @@ export const links = {
 
 export const repo = (name: string) => `${links.github}/${name}`
 
-export type Colour = 'orange' | 'yellow' | 'violet' | 'green' | 'blue'
+export type Colour = 'orange' | 'yellow' | 'red' | 'green' | 'blue'
 
 export type Project = {
   /** The end of its page’s address, and its key in work.ts. */
