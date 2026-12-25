@@ -796,7 +796,7 @@ h2 + p + .call-zone { margin-top: auto; }
 }
 
 /* The sheet between two pages */
-.curtain { position: fixed; inset: 0; z-index: 90; }
+.curtain { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 /* From page to page: the next one slides up like a sheet, or the card you chose grows into its page. The menu stays put. */
 [data-nav] .island { view-transition-name: menu; }
