@@ -1,11 +1,13 @@
+import { Big, Cube, Prop, Ring } from '../Big'
 import { Clip } from '../Clip'
-import { Count } from '../Contributions'
-import { games, projects, type Colour } from '../data'
+import { Contributions, Count } from '../Contributions'
+import { games } from '../data'
+import { Clock, Fact, Facts, Icons, Visitors } from '../Facts'
 import type { Github } from '../live'
-import { Circled, Contacts, Title } from '../parts'
-import { Photo } from '../Photo'
+import { Circled } from '../parts'
+import { Shelf } from '../Shelf'
 import { Talk } from '../Talk'
-import { stories } from '../work'
+import { shown, Tile, Tiles } from '../Tile'
 
 /** The three things to see first. */
 const pick = (slug: string) => {
