@@ -57,4 +57,9 @@ export default function Call({ onClose }: { onClose: () => void }) {
     if (time || booked) step.current?.focus()
   }, [time, booked])
 
+  const send = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (!kind || busy) return
+  }
+
 }
