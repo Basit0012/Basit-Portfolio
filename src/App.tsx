@@ -6,6 +6,8 @@ import { useGithub } from './live'
 import { pageAt } from './pages'
 import { CallContext, WatchContext, type Watch } from './parts'
 import { startRouter, usePath } from './route'
+import { countMe } from './visitors'
+
 const Call = lazy(() => import('./Call'))
 
 function Player({ watch, onClose }: { watch: Watch | null; onClose: () => void }) {
@@ -33,6 +35,7 @@ function Player({ watch, onClose }: { watch: Watch | null; onClose: () => void }
 export function App() {
   useSmoothScroll()
   useEffect(startRouter, [])
+  useEffect(countMe, [])
   const github = useGithub()
   const page = pageAt(usePath())
   const [watching, setWatching] = useState<Watch | null>(null)
