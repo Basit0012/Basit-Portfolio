@@ -31,6 +31,7 @@ export function Tile({ of: t, shape, watch, heading: H = 'h3' }: { of: Shown; sh
         <p>{t.what}</p>
         <div className="tile-foot">
           <p className="tile-number"><b>{t.number[0]}</b> {t.number[1]}</p>
+          {watch && t.game?.video && <button type="button" className="watch" onClick={() => play(t.game!)} aria-label={`Watch ${t.name} gameplay`}><PlayIcon /> Watch gameplay</button>}
         </div>
       </div>
     </li>
