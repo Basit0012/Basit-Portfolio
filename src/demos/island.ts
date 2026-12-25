@@ -1,4 +1,4 @@
-import { Color, ShaderMaterial, SRGBColorSpace, Vector3 } from 'three'
+import { CanvasTexture, Color, ShaderMaterial, SRGBColorSpace, Vector3 } from 'three'
 import { relics, type Branch } from './relic'
 
 export type View = 'ground' | 'guardian' | 'water' | 'relics'
@@ -60,3 +60,52 @@ const water = () =>
         ${finish}
       }`,
   })
+
+/** RelicPulsingShader.shader, from HLSL to GLSL, with the numbers saved in its material. */
+const relicGlow = () =>
+  new ShaderMaterial({
+    uniforms: {
+      _Time: { value: 0 },
+      _BaseColor: { value: srgb(0.08, 0.02, 0.12) }, _EmissionColor: { value: new Color(0.1, 2.5, 3.8) }, _RimColor: { value: new Color(0.4, 0.8, 1) },
+      _PulseSpeed: { value: 2.4 }, _PulseMin: { value: 1.8 }, _PulseMax: { value: 5.2 }, _RimPower: { value: 2.8 },
+      lightDir: { value: MOON }, lightColor: { value: moonlight },
+      /** The game's camera is brighter than this page. This is the exposure that lets the pulse show. */
+      exposure: { value: 0.042 },
+    },
+    vertexShader: /* glsl */ `
+      ${place}
+      void main() {
+        vec4 p = modelMatrix * vec4(position, 1.0);
+        vPlace = p.xyz;
+        vNormalW = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * viewMatrix * p;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform float _Time, _PulseSpeed, _PulseMin, _PulseMax, _RimPower, exposure;
+      uniform vec3 _BaseColor, _EmissionColor, _RimColor, lightDir, lightColor;
+      ${place}
+      void main() {
+        vec3 n = normalize(vNormalW);
+        vec3 viewDir = normalize(cameraPosition - vPlace);
+        vec3 light = lightColor * clamp(dot(n, lightDir), 0.0, 1.0) + vec3(0.12, 0.15, 0.2);
+        float pulse = 0.5 + 0.5 * sin(_Time * _PulseSpeed);
+        vec3 emission = _EmissionColor * mix(_PulseMin, _PulseMax, pulse);
+        float fresnel = pow(1.0 - clamp(dot(n, viewDir), 0.0, 1.0), _RimPower);
+        vec3 rim = _RimColor * fresnel * 2.0;
+        gl_FragColor = vec4(_BaseColor * light + emission * exposure + rim, 1.0);
+        ${finish}
+      }`,
+  })
+
+function glowPicture() {
+  const c = document.createElement('canvas')
+  c.width = c.height = 64
+  const x = c.getContext('2d')!
+  const g = x.createRadialGradient(32, 32, 4, 32, 32, 32)
+  g.addColorStop(0, 'rgba(255,255,255,.55)')
+  g.addColorStop(0.4, 'rgba(255,255,255,.14)')
+  g.addColorStop(1, 'rgba(255,255,255,0)')
+  x.fillStyle = g
+  x.fillRect(0, 0, 64, 64)
+  return new CanvasTexture(c)
+}
