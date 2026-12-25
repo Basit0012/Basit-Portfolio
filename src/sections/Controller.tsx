@@ -1,167 +1,131 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { Alignment, Fit, Layout, Rive, RuntimeLoader, type StateMachineInput } from '@rive-app/canvas-lite'
-import wasm from '@rive-app/canvas-lite/rive.wasm?url'
-import { spots } from './spots'
-import { wantsLess } from '../lib/screen'
-
-RuntimeLoader.setWasmUrl(wasm) // from this site, not from a CDN
-Rive.suppressDeprecationWarnings = ['state-machine-inputs']
+import { useOnScreen, wantsLess } from '../lib/screen'
+import { openController, type Controller3D } from './controller3d'
 
 /** The buttons of a standard gamepad, in the order browsers report them. */
-const order = ['a', 'b', 'x', 'y', 'lb', 'rb', 'lt', 'rt', 'back', 'start', 'ls', 'rs', 'up', 'down', 'left', 'right']
+const order = ['a', 'b', 'x', 'y', 'lb', 'rb', 'lt', 'rt', 'back', 'start', 'ls', 'rs', 'up', 'down', 'left', 'right', 'home', 'touch']
 const keys: Record<string, string> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', a: 'a', b: 'b', x: 'x', y: 'y', q: 'lb', e: 'rb', Enter: 'start' }
 /** An old secret. */
 const code = 'up up down down left right left right b a'
-const [WIDE, TALL] = [800, 480]
-const middle = [400, 232]
 
 const firstSay = () => (matchMedia('(hover: hover)').matches ? 'Nothing plugged in. Your mouse and keyboard will do.' : 'Nothing plugged in. A thumb will do.')
 
 /**
- * A controller drawn in Rive (scripts/controller.mjs). It copies a real one that is plugged in.
- * Without one the sticks follow the mouse, and a click, a tap or the keyboard presses its buttons.
+ * Plays the 3D controller. It copies a real one that is plugged in.
+ * Without one it leans towards the mouse, a click or the keyboard presses its buttons, and dragging turns it round.
  */
 export default function Controller() {
-  const canvas = useRef<HTMLCanvasElement>(null)
+  const pad = useRef<Controller3D | null>(null)
   const [ready, setReady] = useState(false)
   const [says, setSays] = useState(firstSay)
-  const goal = useRef<Record<string, number>>({})
-  const wake = useRef(() => {})
   const last = useRef<string[]>([])
-  const spin = useRef(0)
+  const drag = useRef<[x: number, y: number] | null>(null)
+  const onScreen = useRef(false)
+  const canvas = useOnScreen<HTMLCanvasElement>((on) => {
+    onScreen.current = on
+    pad.current?.visible(on)
+  })
 
-  const press = (name: string, on: boolean) => {
-    goal.current[name] = on ? 1 : 0
-    wake.current()
+  const press = (name: string, on: boolean, how = 1) => {
+    if (!pad.current) return
+    pad.current.goal[name] = on ? how : 0
+    pad.current.wake()
     if (!on) return
     last.current = [...last.current, name].slice(-10)
     if (last.current.join(' ') !== code) return
     last.current = []
-    spin.current++
+    pad.current.cheer()
     setSays('Thirty extra lives. None of my games accept them.')
   }
 
   useEffect(() => {
-    const el = canvas.current!
-    let inputs = new Map<string, StateMachineInput>()
+    let gone = false
     let frame = 0
-    let before = 0
-    let still = 0
-    let seen = true
-    let turned = 0
-    let plugged = false
     const held = new Set<string>()
+    openController(canvas.current!, wantsLess()).then((made) => {
+      if (gone) return made.close()
+      pad.current = made
+      made.visible(onScreen.current)
+      setReady(true)
+    }, () => {}) // no 3D on this device: the picture stays
 
-    const rive = new Rive({
-      src: '/media/controller.riv', canvas: el, stateMachine: 'Play', autoplay: true,
-      layout: new Layout({ fit: Fit.Contain, alignment: Alignment.Center }),
-      onLoad: () => {
-        rive.resizeDrawingSurfaceToCanvas()
-        inputs = new Map(rive.stateMachineInputs('Play')?.map((i) => [i.name, i]))
-        setReady(true)
-        wake.current()
-      },
-    })
-
-    const step = (now: number) => {
-      const dt = Math.min(0.05, (now - before) / 1000)
-      before = now
-      const pad = plugged ? navigator.getGamepads().find((g) => g?.connected) : null
-      if (pad) {
-        ;['lx', 'ly', 'rx', 'ry'].forEach((axis, i) => (goal.current[axis] = Math.abs(pad.axes[i] ?? 0) < 0.08 ? 0 : pad.axes[i]))
-        order.forEach((name, i) => {
-          const value = pad.buttons[i]?.value ?? 0
-          goal.current[name] = value
-          if (value > 0.5 && !held.has(name)) {
-            held.add(name)
-            press(name, true)
-          } else if (value < 0.3) held.delete(name)
-        })
-      }
-      let moving = !!pad
-      for (const [name, input] of inputs) {
-        const to = name === 'turn' ? 0 : (goal.current[name] ?? 0)
-        const value = input.value as number
-        const next = value + (to - value) * (1 - Math.exp(-dt * (/^[lr][xy]$/.test(name) ? 16 : 26)))
-        if (Math.abs(to - next) > 0.002) moving = true
-        input.value = Math.abs(to - next) > 0.002 ? next : to
-      }
-      if (turned !== spin.current) {
-        turned = spin.current
-        inputs.get('turn')!.value = 1 // a full turn, which then unwinds
-      }
-      still = moving ? 0 : still + 1
-      // Drawing stops when nothing has moved for a moment
-      if (still < 6 && seen) frame = requestAnimationFrame(step)
-      else {
-        frame = 0
-        rive.pause()
-      }
+    /** Copies the real controller, for as long as one is plugged in. */
+    const read = () => {
+      const real = navigator.getGamepads().find((g) => g?.connected)
+      frame = real ? requestAnimationFrame(read) : 0
+      const made = pad.current
+      if (!real || !made || !onScreen.current) return
+      ;['lx', 'ly', 'rx', 'ry'].forEach((axis, i) => (made.goal[axis] = Math.abs(real.axes[i] ?? 0) < 0.08 ? 0 : real.axes[i]))
+      order.forEach((name, i) => {
+        const value = real.buttons[i]?.value ?? 0
+        if (value > 0.5 && !held.has(name)) {
+          held.add(name)
+          press(name, true, value)
+        } else if (value < 0.3) held.delete(name)
+        made.goal[name] = value
+      })
+      made.lean(((made.goal.lx ?? 0) + (made.goal.rx ?? 0)) * 0.4, ((made.goal.ly ?? 0) + (made.goal.ry ?? 0)) * 0.4)
     }
-    wake.current = () => {
-      still = 0
-      if (frame || !seen || !inputs.size) return
-      rive.play()
-      before = performance.now()
-      frame = requestAnimationFrame(step)
-    }
-
     const plug = (e: GamepadEvent) => {
-      plugged = e.type === 'gamepadconnected' || navigator.getGamepads().some((g) => g?.connected)
+      const plugged = e.type === 'gamepadconnected' || navigator.getGamepads().some((g) => g?.connected)
       setSays(plugged ? 'Controller found. Go on, press something.' : 'Unplugged. Back to the mouse.')
-      if (!plugged) goal.current = {}
-      wake.current()
+      if (!plugged) rest()
+      else if (!frame) read()
     }
-    const size = new ResizeObserver(() => {
-      if (!inputs.size) return
-      rive.resizeDrawingSurfaceToCanvas()
-      wake.current()
-    })
-    const watch = new IntersectionObserver(([on]) => {
-      seen = on.isIntersecting
-      wake.current()
-    })
-    size.observe(el)
-    watch.observe(el)
     addEventListener('gamepadconnected', plug)
     addEventListener('gamepaddisconnected', plug)
     return () => {
+      gone = true
       cancelAnimationFrame(frame)
-      size.disconnect()
-      watch.disconnect()
       removeEventListener('gamepadconnected', plug)
       removeEventListener('gamepaddisconnected', plug)
-      wake.current = () => {}
-      rive.cleanup()
+      pad.current?.close()
+      pad.current = null
     }
+    // It is opened once
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  /** The pointer in the drawing's own measure, from the middle of the controller. */
-  const at = (e: PointerEvent) => {
-    const box = canvas.current!.getBoundingClientRect()
-    const scale = Math.min(box.width / WIDE, box.height / TALL)
-    return [(e.clientX - box.left - box.width / 2) / scale + WIDE / 2 - middle[0], (e.clientY - box.top - box.height / 2) / scale + TALL / 2 - middle[1]]
+  const rest = () => {
+    if (!pad.current) return
+    for (const name in pad.current.goal) pad.current.goal[name] = 0
+    pad.current.lean(0, 0)
   }
-  const lean = (e: PointerEvent) => {
-    if (wantsLess()) return
-    const [x, y] = at(e)
-    for (const [stick, [sx, sy]] of [['l', spots.ls], ['r', spots.rs]] as const) {
-      const far = Math.hypot(x - sx, y - sy)
-      const reach = Math.min(1, far / 170) / (far || 1)
-      goal.current[`${stick}x`] = (x - sx) * reach
-      goal.current[`${stick}y`] = (y - sy) * reach
+  const letGo = () => {
+    if (drag.current) pad.current?.hold(false)
+    drag.current = null
+    if (pad.current) for (const name of order) pad.current.goal[name] = 0
+    pad.current?.wake()
+  }
+  const move = (e: PointerEvent) => {
+    const made = pad.current
+    if (!made) return
+    if (drag.current) {
+      made.drag((e.clientX - drag.current[0]) * 0.009, (e.clientY - drag.current[1]) * 0.006)
+      drag.current = [e.clientX, e.clientY]
+      return
     }
-    wake.current()
+    const box = canvas.current!.getBoundingClientRect()
+    const [x, y] = [((e.clientX - box.left) / box.width) * 2 - 1, ((e.clientY - box.top) / box.height) * 2 - 1]
+    if (!wantsLess()) for (const [stick, sx] of [['l', -0.24], ['r', 0.24]] as const) {
+      const far = Math.hypot(x - sx, y - 0.1)
+      const push = Math.min(1, far * 2.4) / (far || 1)
+      made.goal[`${stick}x`] = (x - sx) * push
+      made.goal[`${stick}y`] = (y - 0.1) * push
+    }
+    made.lean(x, y)
   }
   const down = (e: PointerEvent) => {
-    const [x, y] = at(e)
-    const [name, far] = Object.entries(spots).filter(([n]) => n !== 'cross').map(([n, [sx, sy]]) => [n, Math.hypot(x - sx, y - sy)] as const).sort((a, b) => a[1] - b[1])[0]
-    if (far < 60) press(name, true)
-    lean(e)
-  }
-  const rest = () => {
-    goal.current = {}
-    wake.current()
+    if (e.button || !pad.current) return
+    const name = pad.current.at(e.clientX, e.clientY)
+    if (name) press(name, true)
+    else if (e.pointerType === 'mouse') {
+      drag.current = [e.clientX, e.clientY]
+      pad.current.hold(true)
+      canvas.current!.setPointerCapture(e.pointerId)
+      return
+    }
+    move(e)
   }
   const key = (on: boolean) => (e: KeyboardEvent) => {
     const name = keys[e.key.length === 1 ? e.key.toLowerCase() : e.key]
@@ -174,9 +138,9 @@ export default function Controller() {
     <>
       <canvas
         ref={canvas} className={ready ? 'is-ready' : undefined} tabIndex={0} role="application"
-        aria-label="A game controller. Arrow keys, A, B, X and Y press its buttons."
-        onPointerMove={lean} onPointerLeave={rest} onPointerCancel={rest}
-        onPointerDown={down} onPointerUp={(e) => { for (const name of order) goal.current[name] = 0; if (e.pointerType !== 'mouse') rest(); wake.current() }}
+        aria-label="A game controller in 3D. Arrow keys, A, B, X and Y press its buttons."
+        onPointerMove={move} onPointerLeave={() => !drag.current && rest()} onPointerCancel={() => { letGo(); rest() }}
+        onPointerDown={down} onPointerUp={(e) => { letGo(); if (e.pointerType !== 'mouse') rest() }}
         onKeyDown={key(true)} onKeyUp={key(false)} onBlur={rest}
       />
       <p className="pad-says" role="status">{says}</p>
