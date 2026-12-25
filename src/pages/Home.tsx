@@ -63,6 +63,7 @@ export const Home = ({ github }: { github: Github }) => (
     </section>
 
     <nav className="doors wrap" aria-labelledby="doors">
+      <h2 id="doors">More to see</h2>
       <div>
         <a className="door is-violet" href="/games">
           <span className="door-top"><img src="/media/magma-reel.webp" alt="" width="854" height="480" loading="lazy" decoding="async" /><Clip src="/media/magma-reel.mp4" /></span>
