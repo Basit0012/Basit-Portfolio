@@ -825,6 +825,7 @@ h2 + p + .call-zone { margin-top: auto; }
 @media (max-width: 860px) {
   .sheet-lead, .split, .tiles, .shelf, .hero-foot, .year-top { grid-template-columns: minmax(0, 1fr); }
   .hero-foot { gap: 28px; }
+  .hero .big { --size: min(100cqw / var(--wide), (100svh - 330px) / 0.86); }
   .split > h2 { position: static; }
   .doors > div { grid-template-columns: 1fr; }
   .hero-grid { row-gap: 20px; }
