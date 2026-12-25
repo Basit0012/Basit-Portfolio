@@ -36,3 +36,11 @@ export function Big({ children, on = {}, turn }: { children: string; on?: Record
 type Place = { /** How tall it is, and where its left and bottom edges are from the letter's, in parts of the letter size. */ tall: number; x: number; y?: number; /** How far it leans with the pointer. */ deep?: number }
 const placed = ({ tall, x, y = 0, deep = 1 }: Place) => ({ '--tall': tall, '--at-x': x, '--at-y': y, '--deep': deep }) as CSSProperties
 
+const hop = (el: Element) => {
+  if (wantsLess() || el.getAnimations().some((a) => a.id === 'hop')) return
+  el.animate(
+    [{ transform: 'none' }, { transform: 'translateY(-16%) rotate(-7deg)', offset: 0.35, easing: 'ease-in' }, { transform: 'none', offset: 0.7 }, { transform: 'translateY(-3%)', offset: 0.84 }, { transform: 'none' }],
+    { duration: 620, easing: 'ease-out', id: 'hop' },
+  )
+}
+
