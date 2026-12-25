@@ -205,6 +205,13 @@ section.github { padding-top: 96px; }
 .card .card-links, .card-links { color: var(--ink); font-size: 14px; font-weight: 600; }
 .card-links a { padding: 4px 0; }
 
+/* Gameplay under the introduction */
+.reel { --wide: min(100vw - 56px, 1040px); width: var(--wide); margin: 56px 0 0 calc((100% - var(--wide)) / 2); }
+.reel ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.reel .film-main { width: 100%; }
+.reel .film-name { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 16px; }
+.reel-watch { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px 0 10px; border-radius: 18px; background: #fff; color: #17171a; font-size: 14px; font-weight: 600; }
+
 .card .fact { margin-top: 4px; color: var(--ink); }
 .card .fact b { margin-right: 4px; font: 400 28px/1.2 var(--display); }
 

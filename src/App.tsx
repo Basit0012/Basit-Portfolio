@@ -8,6 +8,7 @@ import { lockScroll, useSmoothScroll } from './hooks'
 import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, PlayIcon, TechList, XIcon } from './icons'
 import { Island } from './Island'
 import { Photo } from './Photo'
+import { Reel } from './Reel'
 import { Ride } from './Ride'
 
 const Out = ({ href, children, label }: { href: string; children: ReactNode; label?: string }) => (
@@ -127,6 +128,8 @@ export function App() {
             {links.resume && <li><Out href={links.resume}><FileIcon />Résumé</Out></li>}
           </ul>
         </section>
+
+        <Reel onWatch={setWatching} />
 
         <section id="projects">
           <Ride title="Projects" count={projects.length}>
