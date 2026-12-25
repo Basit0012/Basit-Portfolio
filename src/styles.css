@@ -658,7 +658,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .preview :focus-visible { outline-color: var(--on); }
 
 /* The 3D stage */
-.stage { position: relative; border-radius: 28px; color: #17171a; overflow: hidden; background: var(--green); transition: background-color 0.6s; }
+.stage { position: relative; border-radius: 28px; color: var(--on); overflow: hidden; background: var(--own); transition: background-color 0.6s; }
 .stage.is-yellow { background: var(--yellow); } .stage.is-violet { background: var(--violet); } .stage.is-orange { background: var(--orange); } .stage.is-blue { background: var(--blue); }
 .stage-view { position: relative; aspect-ratio: 1040 / 540; }
 .stage-view > img, .stage-canvas, .stage-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
