@@ -25,4 +25,6 @@ export default function Call({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const step = useRef<HTMLHeadingElement>(null)
   const title = useId()
+  const [kind, setKind] = useState<Kind | null>(null)
+  const [free, setFree] = useState<Free | null>(null)
 }
