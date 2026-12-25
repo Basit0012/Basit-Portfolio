@@ -23,3 +23,5 @@ export function warmCurtain() {
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
 const ease = 'cubic-bezier(.7, 0, .2, 1)'
+let up: HTMLElement | undefined
+
