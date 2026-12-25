@@ -314,6 +314,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
   .is-waiting .canvas-pick { visibility: hidden; }
   .is-drawing .canvas-pick img { animation: drag-picture 6s linear 0.2s both; }
   .is-drawing .canvas-frame { animation: drag-frame 6s linear 0.2s both; }
+  .is-drawing .canvas-cursor { animation: drag-cursor 6s linear 0.2s both; }
 }
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
