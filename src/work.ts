@@ -152,4 +152,16 @@ export const stories: Record<string, Story> = {
     ],
     missing: ['There’s no download yet. You need Unity to play it.', 'Some models, animations and sounds are by other people. They’re listed in the repo.'],
   },
+
+  'magma-ridge': {
+    role: 'University project, with AI coding help',
+    numbers: [],
+    hard: {
+      title: 'Keeping a tall 4×4 on its wheels',
+      text: [],
+    },
+    choices: [],
+    shots: [],
+    missing: [],
+  },
 }
