@@ -39,5 +39,7 @@ export function Clock({ says }: { says?: boolean }) {
     return () => clearInterval(timer)
   }, [])
   if (!now) return <>Hyderabad</>
+  const time = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' })
+  const hour = Number(time.slice(0, 2))
 }
 
