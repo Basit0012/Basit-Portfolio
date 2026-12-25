@@ -19,6 +19,7 @@ A short home page, and a page of its own for each section, project and game. Bui
 - The project cards that slide sideways as you scroll: `src/Ride.tsx`
 - The floating menu: `src/Island.tsx`. My picture on the About page: `public/media/me.webp`
 - The 3D section: `src/Stage.tsx` and `src/stage3d.ts`, files in `public/media/3d/`. The table's light and shadow were worked out in Blender and saved as pictures (`baked` in `src/data.ts`)
+- Book a call: write my cal.com name in `links.call` in `src/data.ts`. Until then the buttons stay hidden online, and `npm run dev` shows a practice calendar that sends nothing. The code is in `src/calls.ts` and `src/Call.tsx`
 - The tab icon frames: `src/favicon/`
 - "Try it here", the game systems running in the browser: `src/Inside.tsx` and `src/demos/`. `relic.ts` holds the rules moved from the C# code
 - To add a résumé, put the PDF in `public/` and set `links.resume` in `src/data.ts`
