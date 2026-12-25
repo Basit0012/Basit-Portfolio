@@ -81,7 +81,6 @@ h1:focus { outline: none; }
 /* The first screen. On short screens it gets narrower as a whole, so the name, the words and the facts always line up and fit. */
 .hero { padding: 112px 0 clamp(28px, 3.4vw, 44px); }
 .hero > .wrap { container-type: inline-size; }
-:root[data-theme='dark'] .hero-tile { background: var(--own); }
 .hero .photo { position: absolute; left: 50%; bottom: 0; height: 84%; translate: -50% 0; }
 .hero-text { position: relative; width: 0; min-width: 100%; } /* as wide as the name, never wider */
 @media (min-width: 861px) { .hero > .wrap { width: max(720px, min(100% - 56px, var(--page), (100svh - 344px) * 2.36)); } }
