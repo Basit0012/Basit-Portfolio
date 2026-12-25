@@ -84,6 +84,7 @@ export const stories: Record<string, Story> = {
       title: 'Sources that can’t be made up',
       text: [
         'A language model will happily write “[4]” when there were only three sources. So the model doesn’t get the last word. Each page or passage it finds gets a number for that answer, and the same page found twice keeps one number.',
+        'When the answer is finished, every number in the text is checked against that list. The ones that point to nothing are taken out, and the rest are renumbered in the order you read them.',
       ],
     },
     choices: [],
