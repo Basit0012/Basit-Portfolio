@@ -128,3 +128,20 @@ test('the online counter turns the database’s list into names', async () => {
   mock.method(globalThis, 'fetch', async () => Response.json({ result: [73, 4, 90, 120] }))
   assert.deepEqual(await countOnline(visit(one), database), { you: 73, here: 4, people: 90, views: 120 })
 })
+
+test('the database’s key travels in the header, never in the address', async () => {
+  const asked = mock.method(globalThis, 'fetch', async () => Response.json({ result: [1, 1, 1, 1] }))
+  await countOnline(visit(one), database)
+  const [url, { headers, body }] = asked.mock.calls[0].arguments
+  assert.equal(headers.Authorization, 'Bearer secret-token')
+  assert.ok(!url.includes('secret-token') && !body.includes('secret-token'))
+})
+
+test('a visitor’s id is handed over as a value, never written into the script', async () => {
+  const asked = mock.method(globalThis, 'fetch', async () => Response.json({ result: [1, 1, 1, 1] }))
+  await countOnline(visit(one), database)
+  const [command, script, keys, ...rest] = JSON.parse(asked.mock.calls[0].arguments[1].body)
+  assert.equal(command, 'EVAL')
+  assert.ok(!script.includes(one))
+  assert.equal(rest[keys], one)
+})
