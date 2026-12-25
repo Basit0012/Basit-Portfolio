@@ -36,3 +36,21 @@ test('a hidden kind of call stays hidden', async () => {
   says([type({ slug: 'private', hidden: true }), type({ slug: 'open', lengthInMinutes: 15 })])
   assert.equal((await readKind()).slug, 'open')
 })
+
+test('with nothing to book, it says so', async () => {
+  says([])
+  await assert.rejects(readKind(), /No kind of call/)
+})
+
+test('the place of the call is named in plain words', async () => {
+  for (const [location, name] of [[{ type: 'integration', integration: 'google-meet' }, 'Google Meet'], [{ type: 'phone' }, 'the phone'], [{ type: 'integration', integration: 'new-thing' }, 'video']]) {
+    says([type({ locations: [location] })])
+    assert.equal((await readKind()).where, name)
+    mock.restoreAll()
+  }
+})
+
+test('days are written the same way all year', () => {
+  assert.equal(dayOf(new Date(2027, 0, 4, 9)), '2027-01-04')
+  assert.equal(dayOf(new Date(2027, 10, 23, 23, 59)), '2027-11-23')
+})
