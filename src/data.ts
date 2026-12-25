@@ -239,6 +239,10 @@ export type Model = {
   cruise?: number
 }
 
+export const models: Model[] = [
+  { id: 'chess', name: 'Chess set', alt: 'A chess set in its starting position', file: '/media/3d/chess.glb', poster: '/media/3d/chess.webp', colour: 'green', from: 0.7, height: 0.5, room: 0.86 },
+]
+
 export const film = {
   id: '4lvplNIqsPE',
   name: 'Night street',

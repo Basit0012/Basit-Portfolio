@@ -12,6 +12,7 @@ import { Photo } from './Photo'
 import { ProjectList } from './ProjectList'
 import { Reel } from './Reel'
 import { Ride } from './Ride'
+import { Stage } from './Stage'
 
 const Out = ({ href, children, label }: { href: string; children: ReactNode; label?: string }) => (
   <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
@@ -184,6 +185,7 @@ export function App() {
         <section id="blender">
           <h2>Blender</h2>
           <Film onWatch={setWatching} />
+          <Stage />
         </section>
 
       </main>
