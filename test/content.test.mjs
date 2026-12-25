@@ -43,3 +43,10 @@ test('no two models share an id, or their buttons and links would mix up', () =>
 test('a model’s id can stand in an address', () => {
   for (const m of models) assert.match(m.id, /^[a-z]+$/)
 })
+
+test('every 3D file is a whole GLB, not one cut short', () => {
+  for (const m of turnable) {
+    const { mark, version, length, size } = glb(m.file)
+    assert.deepEqual([mark, version, length], ['glTF', 2, size], m.file)
+  }
+})
