@@ -188,13 +188,25 @@ section.github { padding-top: 96px; }
 .shade-0 { fill: var(--none); } .shade-1 { fill: var(--a); } .shade-2 { fill: var(--b); } .shade-3 { fill: var(--c); } .shade-4 { fill: var(--d); }
 .graph rect:hover { stroke: var(--ink); stroke-width: 1.5; }
 
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 18px; background: var(--card); overflow: hidden; }
+.shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--shade); border-bottom: 1px solid var(--line); }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s; }
 .clip.is-playing { opacity: 1; }
+.watch { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px 0 10px; border: 0; border-radius: 18px; background: #fff; color: #18181b; font-size: 14px; font-weight: 600; }
+.watch:hover { background: #ececef; }
+.card-body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 20px 24px; }
+.card h3 { font: 400 28px/1.15 var(--display); letter-spacing: 0; text-transform: uppercase; }
+.card p { color: var(--soft); font-size: 15px; line-height: 1.55; }
 .tech { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; padding-top: 8px; color: var(--soft); font-size: 13px; }
 .tech li { display: inline-flex; align-items: center; gap: 5px; }
 .card-links { display: flex; gap: 18px; }
 .card .card-links, .card-links { color: var(--ink); font-size: 14px; font-weight: 600; }
 .card-links a { padding: 4px 0; }
+
+.card .fact { margin-top: 4px; color: var(--ink); }
+.card .fact b { margin-right: 4px; font: 400 28px/1.2 var(--display); }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
 .player::backdrop { background: rgb(0 0 0 / 0.75); }

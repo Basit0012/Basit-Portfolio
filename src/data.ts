@@ -29,6 +29,23 @@ export type Project = {
   code?: string
 }
 
+export type Game = {
+  name: string
+  what: string
+  image?: string
+  alt?: string
+  /** A short silent clip that plays over the picture. */
+  clip?: string
+  /** Another moment of the game, for the top of the page. */
+  reel?: { image: string; clip: string }
+  /** What is technically interesting about it. */
+  how: string
+  fact?: [value: string, meaning: string]
+  tech: Tech[]
+  code: string
+  video?: string
+}
+
 export const projects: Project[] = [
   {
     name: 'MetriVerify',

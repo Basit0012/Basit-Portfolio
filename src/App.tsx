@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Clip } from './Clip'
 import { Contributions, Count } from './Contributions'
-import { links, projects, type Project } from './data'
+import { links, projects, type Game, type Project } from './data'
 import { Flow } from './Flow'
 import { useGithub } from './live'
 import { lockScroll, useSmoothScroll } from './hooks'
-import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, TechList, XIcon } from './icons'
+import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, PlayIcon, TechList, XIcon } from './icons'
 import { Island } from './Island'
 import { Photo } from './Photo'
 import { Ride } from './Ride'
@@ -49,6 +50,30 @@ function ProjectCard({ project: p, updated }: { project: Project; updated?: stri
 
 /** What the dialog plays: a file from this site, or a YouTube video. */
 type Watch = { name: string; video?: string; youtube?: string }
+
+function GameCard({ game: g, onWatch }: { game: Game; onWatch: (w: Watch) => void }) {
+  return (
+    <li className="card">
+      <div className={`shot${g.clip ? '' : ' is-still'}`}>
+        {g.image && <img src={g.image} alt={g.alt} width="1200" height="750" loading="lazy" />}
+        {g.clip && <Clip src={g.clip} />}
+        {g.video && (
+          <button type="button" className="watch" onClick={() => onWatch(g)} aria-label={`Watch ${g.name} gameplay`}>
+            <PlayIcon /> Watch
+          </button>
+        )}
+      </div>
+      <div className="card-body">
+        <h3>{g.name}</h3>
+        <p>{g.what}</p>
+        <p>{g.how}</p>
+        {g.fact && <p className="fact"><b>{g.fact[0]}</b> {g.fact[1]}</p>}
+        <TechList of={g.tech} />
+        <p className="card-links"><Out href={g.code} label={`${g.name} code`}>Code</Out></p>
+      </div>
+    </li>
+  )
+}
 
 function Player({ watch, onClose }: { watch: Watch | null; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
