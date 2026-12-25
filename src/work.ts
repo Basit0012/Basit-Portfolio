@@ -104,6 +104,7 @@ export const stories: Record<string, Story> = {
     problem: ['A chatbot sounds just as sure when it’s wrong. To trust an answer, you need to see where each fact came from and open that page yourself.'],
     built: [
       ['An agent with a choice', 'It decides whether to answer from memory, search the web or read your files.'],
+      ['Search by meaning', 'It finds the passage about your question, even when the file uses other words.'],
     ],
     hard: {
       title: 'Sources that can’t be made up',
