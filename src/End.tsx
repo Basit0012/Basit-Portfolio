@@ -33,6 +33,12 @@ function Pushable() {
           l.up += l.rise * dt
         }
       }
+      for (const l of all) {
+        const still = Math.abs(l.lean) < 0.03 && Math.abs(l.turn) < 0.5 && Math.abs(l.up) < 0.0005 && Math.abs(l.rise) < 0.01
+        if (still) l.lean = l.turn = l.up = l.rise = 0
+        else moving = true
+        l.el.style.transform = still ? '' : `translateY(${(-l.up).toFixed(4)}em) rotate(${l.lean.toFixed(2)}deg)`
+      }
     }
   }, [])
 
