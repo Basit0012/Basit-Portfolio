@@ -19,7 +19,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
   const place = all.indexOf(w)
   const next = all[(place + 1) % all.length]
   const home = game ? '/games' : '/projects'
-  const { role, numbers, hard, choices, shots: [first, ...shots], missing } = stories[w.slug]
+  const { role, numbers, problem, built, hard, choices, shots: [first, ...shots], result, missing } = stories[w.slug]
   const Demo = demos[w.slug]
   const updated = github.repos.find((r) => w.code?.split('/')[4] === r.name)?.pushed
 
