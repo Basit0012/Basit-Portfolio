@@ -57,3 +57,9 @@ test('no id is used twice on a page', () => {
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], path)
   })
 })
+
+test('every picture says what it shows, or that it is only for looks', () => {
+  each((text, path) => {
+    for (const img of tags(text, 'img')) assert.ok(of(img, 'alt') !== undefined, `${path}: ${img}`)
+  })
+})
