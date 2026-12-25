@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
 import { links } from './data'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { lockScroll, useSmoothScroll } from './hooks'
 import { Island } from './Island'
 import { useGithub } from './live'
 import { pageAt } from './pages'
 import { Contacts, WatchContext, type Watch } from './parts'
 import { startRouter, usePath } from './route'
+const Call = lazy(() => import('./Call'))
 
 function Player({ watch, onClose }: { watch: Watch | null; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
