@@ -21,3 +21,12 @@ export const Accounts = () => (
     {accounts.map((a) => <li key={a.name}><Out href={a.href} label={a.says}>{a.icon}{a.name}</Out></li>)}
   </ul>
 )
+/** The same, and email, as icons only. */
+export const Icons = () => (
+  <ul className="icon-links">
+    {[{ name: 'Email me', icon: <MailIcon />, href: `mailto:${links.email}`, says: '' }, ...accounts].map((a) => (
+      <li key={a.name}><a href={a.href} aria-label={a.says || a.name} title={a.says || a.name} {...(!a.href.startsWith('mailto:') && { target: '_blank', rel: 'noreferrer' })}>{a.icon}</a></li>
+    ))}
+  </ul>
+)
+
