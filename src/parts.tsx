@@ -43,6 +43,7 @@ export const Band = ({ title, count, colour, children }: { title: string; count?
     <div className="wrap">
       <div className="band-title">
         <Title>{title}</Title>
+        {count !== undefined && <span className="band-count">{count}</span>}
       </div>
       <p>{children}</p>
     </div>
