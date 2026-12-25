@@ -129,8 +129,6 @@ h1:focus { outline: none; }
 .visit-card dt { color: var(--soft); }
 .visit-card dd { font-weight: 650; font-variant-numeric: tabular-nums; }
 
-/* The three to see first. Each one slides over the one before it. */
-.picks.wrap { padding-top: clamp(56px, 7vw, 88px); }
 .picks-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
 .picks-head h2 { margin: 0; }
 .picks-head a { flex: none; padding: 8px 0; font-weight: 600; }
