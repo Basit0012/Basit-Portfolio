@@ -18,5 +18,9 @@ export function Big({ children, on = {}, turn }: { children: string; on?: Record
   const letters = [...children.toUpperCase()].map((l) => shape[l])
   const start = letters[0][1]
   const wide = letters.reduce((sum, l) => sum + l[0], 0) - start - letters[letters.length - 1][2]
+  return (
+    <h1 ref={title} className="big" tabIndex={-1} aria-label={children} style={{ '--wide': wide.toFixed(4), '--start': start } as CSSProperties}>
+    </h1>
+  )
 }
 
