@@ -26,3 +26,14 @@ test('every group of skills a CV asks for exists', () => {
     for (const key of skills) assert.ok(cv.skills[key], `${name}: ${key}`)
   })
 })
+
+test('every course a CV asks for exists', () => {
+  each(({ training }, name) => {
+    for (const key of training) assert.ok(cv.training[key], `${name}: ${key}`)
+  })
+})
+
+test('the CVs and the site give the same email address', async () => {
+  const { load } = await import('./load.mjs')
+  assert.equal(cv.me.email, (await load('/src/content/data.ts')).links.email)
+})
