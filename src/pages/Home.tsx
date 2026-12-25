@@ -62,19 +62,21 @@ export const Home = ({ github }: { github: Github }) => (
       </ol>
     </section>
 
-    <nav className="doors wrap" aria-label="More">
-      <a className="door" href="/games">
-        <img src="/media/magma-reel.webp" alt="" width="854" height="480" loading="lazy" decoding="async" /><Clip src="/media/magma-reel.mp4" />
-        <span><b>Games</b>{games.length} made in Unity, with parts you can try here</span>
-      </a>
-      <a className="door is-green" href="/blender">
-        <img src="/media/3d/table.webp" alt="" width="1040" height="560" loading="lazy" decoding="async" />
-        <span><b>Blender</b>A short film, and models you can turn</span>
-      </a>
-      <a className="door is-plain" href="/about">
-        <span className="door-count"><Count to={github.total} /> contributions on GitHub in the last year</span>
-        <span><b>About</b>What I like, what I know, and where I study</span>
-      </a>
+    <nav className="doors wrap" aria-labelledby="doors">
+      <div>
+        <a className="door is-violet" href="/games">
+          <span className="door-top"><img src="/media/magma-reel.webp" alt="" width="854" height="480" loading="lazy" decoding="async" /><Clip src="/media/magma-reel.mp4" /></span>
+          <span className="door-name"><b>Games</b>{games.length} made in Unity, with parts you can try here</span>
+        </a>
+        <a className="door is-green" href="/blender">
+          <span className="door-top"><img src="/media/3d/table.webp" alt="" width="1040" height="560" loading="lazy" decoding="async" /></span>
+          <span className="door-name"><b>Blender</b>A short film, and models you can turn</span>
+        </a>
+        <a className="door is-blue" href="/about">
+          <span className="door-top"><span className="door-count"><Count to={github.total} /> contributions on GitHub in the last year</span></span>
+          <span className="door-name"><b>About</b>What I like, what I know, and where I study</span>
+        </a>
+      </div>
     </nav>
   </>
 )
