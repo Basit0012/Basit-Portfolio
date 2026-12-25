@@ -1,6 +1,7 @@
 import { hiddenRepos, games, more, projects, type Project } from '../data'
 import type { Github } from '../live'
 import { Band, useWatch } from '../parts'
+import { Ride } from '../Ride'
 
 const repoName = (href?: string) => href?.split('/')[4] // https://github.com/me/NAME/…
 
@@ -10,6 +11,13 @@ function newRepos({ repos }: Github) {
   return repos.filter((r) => r.about && r.language && !shown.has(r.name)).sort((a, b) => b.created.localeCompare(a.created)).slice(0, 4)
 }
 
+const Card = ({ project: p }: { project: Project }) => (
+  <li className={`project is-${p.colour}`} data-sheet>
+    <h3><a href={`/projects/${p.slug}`}>{p.name}</a></h3>
+    <p>{p.what}</p>
+  </li>
+)
+
 export function Projects({ github }: { github: Github }) {
   const fresh = newRepos(github)
   return (
@@ -18,6 +26,9 @@ export function Projects({ github }: { github: Github }) {
         Four have their own story: what they do, the part that was hard, and what’s still missing. The rest are in the list below.
       </Band>
       <div className="wrap">
+        <Ride title="The main four" count={projects.length}>
+          {projects.map((p) => <Card key={p.slug} project={p} />)}
+        </Ride>
       </div>
     </>
   )
