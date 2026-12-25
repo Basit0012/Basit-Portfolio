@@ -42,30 +42,11 @@ export const Home = ({ github }: { github: Github }) => (
       </div>
     </header>
 
-    <section className="picks wrap" aria-labelledby="picks">
-      <div className="picks-head">
-        <h2 id="picks">Start with these</h2>
-        <a href="/projects">See all projects</a>
-      </div>
-      <ol>
-        {picks.map((p) => (
-          <li key={p.slug}>
-            <a className={`pick is-${p.colour}`} href={p.href} data-sheet aria-label={`${p.name}. ${p.what}`}>
-              <span className="pick-text">
-                <span className="pick-kind">{p.kind}</span>
-                <b>{p.name}</b>
-                <span className="pick-what">{p.what}</span>
-                <span className="pick-number"><b>{p.number[0]}</b> {p.number[1]}</span>
-              </span>
-              <span className="pick-shot">
-                <img src={p.shot.src} alt="" width="1440" height="900" loading="lazy" decoding="async" />
-                {p.clip && <Clip src={p.clip} />}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </section>
+    <div className="wrap">
+      <section>
+        <div className="head"><h2>Start with these</h2><a href="/projects">See all projects</a></div>
+        <Tiles>{first.map((t, i) => <Tile key={t.name} of={t} shape={i ? 'half' : 'wide'} />)}</Tiles>
+      </section>
 
     <nav className="doors wrap" aria-labelledby="doors">
       <h2 id="doors">More to see</h2>
