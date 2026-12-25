@@ -40,4 +40,7 @@ export async function drawCurtain(path: string, change: () => void) {
   await finish(sheet.animate({ transform: ['translateY(100%)', 'none'] }, { duration: 360, easing: ease }))
   old?.remove()
   if (up !== sheet) return
+  change()
+  await wait(300)
+  if (up !== sheet) return
 }
