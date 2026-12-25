@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { canBook } from './calls'
 import { links } from './data'
-import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon, YoutubeIcon } from './icons'
+import { CallIcon, FileIcon, GithubIcon, LinkedinIcon, MailIcon, XIcon, YoutubeIcon } from './icons'
+import { useCall } from './parts'
+import { usePopup } from './popup'
 
 /** An address without its https. Small phones show only my name at the end of it. */
 const short = (href: string) => {
