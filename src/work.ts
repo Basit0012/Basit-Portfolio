@@ -222,7 +222,9 @@ export const stories: Record<string, Story> = {
         'After that it asks the same questions every frame, in the same order. Close enough to catch you? Close enough to chase you? If not, it goes back to its patrol.',
       ],
     },
-    choices: [],
+    choices: [
+      ['One place for every number', 'Speeds, distances and the number of relics sit in a single settings file, so the game can be tuned without touching code.'],
+    ],
     shots: [],
     missing: [],
   },
