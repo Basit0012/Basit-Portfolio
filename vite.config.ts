@@ -35,5 +35,10 @@ function visitors(): Plugin {
   } catch {
     // The first visit
   }
+  const answer: Connect.NextHandleFunction = (req, res) => {
+    let text = ''
+    req.on('data', (part) => (text += part)).on('end', () => {
+    })
+  }
 }
 
