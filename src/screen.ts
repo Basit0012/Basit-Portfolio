@@ -71,3 +71,22 @@ export function useOnScreen<T extends Element>(callback: (on: boolean, el: T) =>
   }, [])
   return ref
 }
+
+/** Holds an element back until it is first scrolled to, then lets it arrive. Without scripts, or with less motion, it is simply there. */
+export function useArrival<T extends Element>(onArrive?: (el: T) => void) {
+  const ref = useOnScreen<T>(
+    (on, el) => {
+      if (!on || el.classList.contains('arrived')) return
+      const held = el.classList.contains('waiting')
+      el.classList.remove('waiting')
+      el.classList.add('arrived')
+      if (held) onArrive?.(el)
+    },
+    { threshold: 0.25 },
+  )
+  useEffect(() => {
+    const el = ref.current!
+    if (!wantsLess() && !el.classList.contains('arrived') && el.getBoundingClientRect().top > innerHeight) el.classList.add('waiting')
+  }, [ref])
+  return ref
+}
