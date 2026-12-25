@@ -45,3 +45,15 @@ test('looking around long enough makes the Observer vanish and come back elsewhe
   for (const words of ['It vanishes', 'It is choosing a new spot']) assert.ok(said.includes(words), words)
   assert.equal(said[said.indexOf('It is choosing a new spot') + 1], 'It is moving')
 })
+
+test('the Observer never says the same thing twice in a row', () => {
+  const { said } = run(sight, 40)
+  said.forEach((words, i) => i && assert.notEqual(words, said[i - 1]))
+})
+
+test('the arrow keys turn your view, and other keys are left alone', () => {
+  const { sketch } = run(sight, 1)
+  assert.equal(sketch.key('ArrowLeft'), true)
+  assert.equal(sketch.key('ArrowRight'), true)
+  assert.equal(sketch.key('Tab'), false)
+})
