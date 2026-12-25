@@ -42,3 +42,7 @@ async function ask<T>(path: string, version: string, body?: object): Promise<T> 
 const places: Record<string, string> = { 'google-meet': 'Google Meet', zoom: 'Zoom', 'cal-video': 'Cal Video', daily: 'Cal Video', msteams: 'Microsoft Teams' }
 type CalKind = { slug: string; lengthInMinutes: number; hidden?: boolean; locations?: { type: string; integration?: string }[] }
 
+export async function readKind(): Promise<Kind> {
+  if (practice) return { slug: '30min', minutes: 30, where: 'Google Meet' }
+}
+
