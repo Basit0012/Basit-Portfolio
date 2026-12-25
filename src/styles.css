@@ -212,6 +212,7 @@ h1:focus { outline: none; }
   .is-wide .tile-shot :is(img, video) { position: absolute; inset: 0; }
   .is-wide:hover .tile-shot { translate: 8px 8px; }
   .is-wide .tile-text { padding: 40px clamp(24px, 3.4vw, 44px); }
+  .is-wide .tile-number { display: block; }
 }
 
 /* The top of a section's page */
