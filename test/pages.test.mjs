@@ -84,3 +84,9 @@ test('every link inside the site leads to a page or a file', () => {
     }
   })
 })
+
+test('every link that opens a new tab keeps this page to itself', () => {
+  each((text, path) => {
+    for (const a of tags(text, 'a')) if (of(a, 'target') === '_blank') assert.match(of(a, 'rel') ?? '', /noreferrer|noopener/, `${path}: ${a}`)
+  })
+})
