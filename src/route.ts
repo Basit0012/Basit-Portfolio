@@ -8,6 +8,8 @@ const listeners = new Set<() => void>()
 const tidy = (path: string) => path.replace(/\/+$/, '').replace(/\.html$/, '') || '/'
 let current = typeof window === 'undefined' ? '/' : tidy(location.pathname)
 
+/** Used while the pages are being written at build time. */
+export const startAt = (path: string) => void (current = path)
 
 export const usePath = () =>
   useSyncExternalStore(
