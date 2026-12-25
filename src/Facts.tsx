@@ -42,5 +42,6 @@ export function Clock({ says }: { says?: boolean }) {
   const time = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' })
   const hour = Number(time.slice(0, 2))
   if (!says) return <>Hyderabad, where it’s {time}</>
+  return <>Hyderabad, {time}. {hour >= 1 && hour < 7 ? 'I’m asleep. The website isn’t.' : 'Good time to write.'}</>
 }
 
