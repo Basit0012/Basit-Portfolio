@@ -299,5 +299,10 @@ export const stories: Record<string, Story> = {
 
   'vehicle-renting-system': {
     role: 'A C++ learning project',
+    numbers: [
+      ['8', 'classes, with car, bike and truck built on one'],
+      ['1,500', 'lines of C++17, and no outside libraries'],
+      ['3', 'text files that remember everything'],
+    ],
   },
 }
