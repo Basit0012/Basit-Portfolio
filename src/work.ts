@@ -320,6 +320,7 @@ export const stories: Record<string, Story> = {
     choices: [
       ['One list for every kind', 'Cars, bikes and trucks share one parent class and live in one list, so searching, saving and showing them is written once.'],
       ['Nothing to clean up by hand', 'Vehicles are held by smart pointers. When one leaves the list, its memory goes with it.'],
+      ['Files you can read', 'Each record is one line with | between its parts. The program refuses that character when you type, so a name can’t break the file.'],
     ],
   },
 }
