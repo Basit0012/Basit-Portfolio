@@ -213,6 +213,9 @@ export const games: Game[] = [
   },
 ]
 
+/** Repos that are already on the page under another name, or don't belong on it. Any other public repo with a description shows up by itself. */
+export const hiddenRepos = ['Basit0012', 'basit0012.github.io', 'Portfolio', 'Basit-Portfolio', 'Capstone', 'The-Endless-Hallway', 'BACKROOMS-GAME', 'blender-3d-models']
+
 export type Small = Pick<Project, 'name' | 'kind' | 'what' | 'colour' | 'chart'> & { made: string; code: string }
 
 /** The two-row path most diagrams follow: right along the top, down, and back along the bottom. */

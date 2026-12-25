@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Clip } from './Clip'
 import { Contributions, Count } from './Contributions'
-import { games, links, projects, type Game, type Project } from './data'
+import { games, hiddenRepos, links, more, projects, type Game, type Project } from './data'
 import { Flow } from './Flow'
-import { useGithub } from './live'
+import { useGithub, type Github } from './live'
 import { lockScroll, useSmoothScroll } from './hooks'
 import { FileIcon, GithubIcon, LinkedinIcon, MailIcon, PlayIcon, TechList, XIcon } from './icons'
 import { Inside } from './Inside'
@@ -30,6 +30,13 @@ const Circled = ({ children }: { children: ReactNode }) => (
 
 const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 const repoName = (href?: string) => href?.split('/')[4] // https://github.com/me/NAME/…
+
+/** Public repos that aren't on the page yet, newest first. */
+function newRepos({ repos }: Github) {
+  const shown = new Set([...hiddenRepos, ...[...projects.map((p) => p.code), ...games.map((g) => g.code), ...more.map((m) => m.code)].map(repoName)])
+  return repos.filter((r) => r.about && r.language && !shown.has(r.name)).sort((a, b) => b.created.localeCompare(a.created)).slice(0, 4)
+}
+
 function ProjectCard({ project: p, updated }: { project: Project; updated?: string }) {
   return (
     <li className={`project is-${p.colour}`}>
@@ -102,6 +109,7 @@ function Player({ watch, onClose }: { watch: Watch | null; onClose: () => void }
 export function App() {
   useSmoothScroll()
   const github = useGithub()
+  const fresh = newRepos(github)
   const [watching, setWatching] = useState<Watch | null>(null)
 
   return (
