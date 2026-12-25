@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Prop } from '../Big'
-import { Contributions, Count } from '../Contributions'
-import { certificates, cvs, links } from '../data'
-import type { Github } from '../live'
-import { Band, Contacts, Out } from '../parts'
-import { Skills } from '../Skills'
-import { Tools } from '../Tools'
+import { Prop } from '../ui/Big'
+import { Contributions, Count } from '../sections/Contributions'
+import { certificates, cvs, links } from '../content/data'
+import type { Github } from '../lib/live'
+import { Band, Contacts, Out } from '../ui/parts'
+import { Skills } from '../sections/Skills'
+import { Tools } from '../sections/Tools'
 
 const things = { 3: <Prop name="3d/table" size={[1040, 541]} tall={0.52} x={-0.08} y={-0.05} deep={1.4} /> }
 

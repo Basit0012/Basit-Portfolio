@@ -1,10 +1,10 @@
-import { Prop, Ring } from '../Big'
-import { Clip } from '../Clip'
-import { film, links, models, repo, scenes } from '../data'
-import { PlayIcon } from '../icons'
-import { Band, Out, useWatch } from '../parts'
-import { Ride } from '../Ride'
-import { Stage } from '../Stage'
+import { Prop, Ring } from '../ui/Big'
+import { Clip } from '../ui/Clip'
+import { film, links, models, repo, scenes } from '../content/data'
+import { PlayIcon } from '../ui/icons'
+import { Band, Out, useWatch } from '../ui/parts'
+import { Ride } from '../sections/Ride'
+import { Stage } from '../sections/Stage'
 
 /** My animated scene. YouTube itself loads only when someone presses play. */
 function Film() {

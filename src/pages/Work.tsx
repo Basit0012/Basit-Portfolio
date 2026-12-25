@@ -1,12 +1,12 @@
-import { Clip } from '../Clip'
-import { cases, games, type Game, type Project } from '../data'
-import { Flow } from '../Flow'
-import { PlayIcon, TechList } from '../icons'
-import { HallwayDemo, IslandDemo, MagmaDemo } from '../Inside'
-import { Lit } from '../Lit'
-import type { Github } from '../live'
-import { Out, Title, useWatch } from '../parts'
-import { stories } from '../work'
+import { Clip } from '../ui/Clip'
+import { cases, games, type Game, type Project } from '../content/data'
+import { Flow } from '../sections/Flow'
+import { PlayIcon, TechList } from '../ui/icons'
+import { HallwayDemo, IslandDemo, MagmaDemo } from '../sections/Inside'
+import { Lit } from '../ui/Lit'
+import type { Github } from '../lib/live'
+import { Out, Title, useWatch } from '../ui/parts'
+import { stories } from '../content/work'
 
 const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 const demos: Record<string, () => React.ReactNode> = { 'the-endless-hallway': HallwayDemo, 'magma-ridge': MagmaDemo, 'relic-dash': IslandDemo }

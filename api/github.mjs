@@ -1,4 +1,4 @@
-import { readGithub } from '../lib/github.mjs'
+import { readGithub } from '../server/github.mjs'
 
 // Vercel runs this when the page asks for /api/github. The answer is kept for an hour, so GitHub is asked at most hourly.
 export async function GET() {

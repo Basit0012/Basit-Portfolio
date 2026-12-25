@@ -7,7 +7,7 @@ import 'lenis/dist/lenis.css'
 import './styles.css'
 import { App } from './App'
 import { animateFavicon } from './favicon'
-import { returnToPlace } from './route'
+import { returnToPlace } from './lib/route'
 
 const root = document.getElementById('root')!
 const page = (

@@ -2,7 +2,7 @@
 // Rive files are normally drawn in Rive's own editor. This writes the same format by hand, from
 // https://github.com/rive-app/rive-runtime (MIT), so every number of the drawing can be read and changed here.
 import { writeFileSync } from 'node:fs'
-import { spots } from '../src/spots.ts'
+import { spots } from '../src/sections/spots.ts'
 
 const type = {
   backboard: 23, artboard: 1, node: 2, shape: 3, ellipse: 4, rectangle: 7, path: 16, corner: 5, bend: 6, fill: 20, stroke: 24, colour: 18,

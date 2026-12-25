@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 // @ts-expect-error plain JavaScript, shared with the live site
 import { GET } from './api/github.mjs'
 // @ts-expect-error plain JavaScript, shared with the live site
-import { countHere, readVisit } from './lib/visitors.mjs'
+import { countHere, readVisit } from './server/visitors.mjs'
 
 /** Answers /api/github on this computer the way Vercel does online. */
 function api(): Plugin {

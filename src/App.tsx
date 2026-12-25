@@ -1,14 +1,14 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { End } from './End'
-import { lockScroll, useSmoothScroll } from './hooks'
-import { Island } from './Island'
-import { useGithub } from './live'
+import { End } from './layout/End'
+import { lockScroll, useSmoothScroll } from './lib/hooks'
+import { Island } from './layout/Island'
+import { useGithub } from './lib/live'
 import { pageAt } from './pages'
-import { CallContext, WatchContext, type Watch } from './parts'
-import { startRouter, usePath } from './route'
-import { countMe } from './visitors'
+import { CallContext, WatchContext, type Watch } from './ui/parts'
+import { startRouter, usePath } from './lib/route'
+import { countMe } from './lib/visitors'
 
-const Call = lazy(() => import('./Call'))
+const Call = lazy(() => import('./layout/Call'))
 
 function Player({ watch, onClose }: { watch: Watch | null; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)

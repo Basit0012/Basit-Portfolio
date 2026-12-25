@@ -1,11 +1,11 @@
-import { Cube } from '../Big'
-import { cases, hiddenRepos, games, more, projects, type Project } from '../data'
-import { Flow } from '../Flow'
-import { TechList } from '../icons'
-import type { Github } from '../live'
-import { Band, useWatch } from '../parts'
-import { ProjectList } from '../ProjectList'
-import { Ride } from '../Ride'
+import { Cube } from '../ui/Big'
+import { cases, hiddenRepos, games, more, projects, type Project } from '../content/data'
+import { Flow } from '../sections/Flow'
+import { TechList } from '../ui/icons'
+import type { Github } from '../lib/live'
+import { Band, useWatch } from '../ui/parts'
+import { ProjectList } from '../sections/ProjectList'
+import { Ride } from '../sections/Ride'
 
 const repoName = (href?: string) => href?.split('/')[4] // https://github.com/me/NAME/…
 

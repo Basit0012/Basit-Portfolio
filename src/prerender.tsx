@@ -1,9 +1,9 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { App } from './App'
-import { cases, games, links } from './data'
+import { cases, games, links } from './content/data'
 import { missing, pages, type Page } from './pages'
-import { startAt } from './route'
+import { startAt } from './lib/route'
 
 export { missing, pages }
 

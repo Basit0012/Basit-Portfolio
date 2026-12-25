@@ -1,8 +1,8 @@
-import { Prop } from '../Big'
-import { games } from '../data'
-import { Pad } from '../Pad'
-import { Band } from '../parts'
-import { shown, Tile, Tiles } from '../Tile'
+import { Prop } from '../ui/Big'
+import { games } from '../content/data'
+import { Pad } from '../sections/Pad'
+import { Band } from '../ui/parts'
+import { shown, Tile, Tiles } from '../ui/Tile'
 
 const things = {
   1: <Prop name="props/black-knight" size={[321, 600]} tall={0.52} x={0.1} late={0.05} deep={1} />,
