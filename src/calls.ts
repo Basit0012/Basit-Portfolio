@@ -15,3 +15,4 @@ export type Booked = { start: string; end: string; link: string; waits: boolean 
 export const practice = import.meta.env.DEV && !links.call
 export const canBook = practice || !!links.call
 
+const SERVICE = import.meta.env.VITE_CAL ?? 'https://api.cal.com/v2'
