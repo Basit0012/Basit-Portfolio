@@ -533,6 +533,7 @@ article + footer { padding-top: 72px; }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); }
   .hero { --name: 45vw; grid-template-rows: auto auto 1fr; padding: 76px 20px 0; }
+  .hero .photo { position: relative; right: auto; justify-self: end; width: 80vw; margin: -13vw -20px 0 0; }
   .project { padding: 20px 16px; }
   .project h3 { font-size: 28px; }
   .list li > button { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 10px 0; }
