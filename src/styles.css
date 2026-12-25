@@ -351,6 +351,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 }
 @keyframes drag-picture {
   0%, 68% { clip-path: inset(0 100% 100% 0); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  90%, 100% { clip-path: inset(0); }
 }
 .panel { --on: #17171a; padding: clamp(20px, 4vw, 56px); border-radius: 18px; background: var(--own); }
 .panel .flow { max-width: none; margin: 0; }
