@@ -108,7 +108,9 @@ export const stories: Record<string, Story> = {
     ],
     hard: {
       title: 'Keeping the two sides from swaying each other',
-      text: [],
+      text: [
+        'If the side against could read the side for, it would start replying to it. So the work splits after the research. Both sides get the same facts at the same time, and neither sees what the other wrote. The judge waits for both.',
+      ],
     },
     choices: [],
     shots: [],
