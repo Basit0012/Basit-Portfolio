@@ -115,3 +115,9 @@ test('every main page of the menu has its coloured sheet', () => {
   for (const path of ['/', '/projects', '/games', '/blender', '/about']) assert.ok(hasCurtain(path), path)
   assert.equal(hasCurtain('/projects/delvo'), false)
 })
+
+test('the home page tells search engines who I am, with my real accounts', () => {
+  const said = facts(pages[0], site)
+  assert.equal(said['@type'], 'ProfilePage')
+  assert.deepEqual(said.mainEntity.sameAs, [links.github, links.linkedin, links.x, links.youtube])
+})
