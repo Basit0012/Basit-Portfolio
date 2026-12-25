@@ -48,6 +48,11 @@ export const Home = ({ github }: { github: Github }) => (
         <Tiles>{first.map((t, i) => <Tile key={t.name} of={t} shape={i ? 'half' : 'wide'} />)}</Tiles>
       </section>
 
+      <section>
+        <div className="head"><h2>Made in Blender</h2><a href="/blender">Everything in 3D</a></div>
+        <Shelf />
+      </section>
+
     <nav className="doors wrap" aria-labelledby="doors">
       <h2 id="doors">More to see</h2>
       <div>
