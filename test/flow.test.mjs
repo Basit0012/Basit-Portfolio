@@ -61,3 +61,10 @@ test('nothing leads away from an end', () => {
 test('every diagram is told in words for screen readers', () => {
   each(({ says }, name) => assert.ok(says.length > 40, name))
 })
+
+test('the dot reaches a box only after the ones before it', () => {
+  each((chart, name) => {
+    const turn = turns(chart)
+    for (const [from, to] of chart.links) assert.ok(turn.get(to) > turn.get(from), `${name}: ${from} to ${to}`)
+  })
+})
