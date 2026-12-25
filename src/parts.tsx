@@ -46,9 +46,7 @@ export function Title({ children, className }: { children: string; className?: s
 export const Band = ({ title, count, colour, on, children }: { title: string; count?: [number, string]; colour: Colour; on?: Record<number, ReactNode>; children: ReactNode }) => (
   <header className={`band field is-${colour}`}>
     <div className="wrap">
-      <div className="band-title">
-        <Title>{title}</Title>
-        {count !== undefined && <span className="band-count">{count}</span>}
+      <Big on={on}>{title}</Big>
       </div>
       <p>{children}</p>
     </div>
