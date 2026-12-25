@@ -66,3 +66,10 @@ test('no part of the island goes below the sea', () => {
 test('without noise the middle of the island is a plain two metres high', () => {
   assert.equal(terrain(5, [false, false, false])[middle], 2)
 })
+
+test('every layer of noise adds height', () => {
+  const sum = (layers) => terrain(4, layers).reduce((a, b) => a + b, 0)
+  assert.ok(sum([false, false, false]) < sum([true, false, false]))
+  assert.ok(sum([true, false, false]) < sum([true, true, false]))
+  assert.ok(sum([true, true, false]) < sum(all))
+})
