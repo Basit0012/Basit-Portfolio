@@ -43,4 +43,8 @@ export async function drawCurtain(path: string, change: () => void) {
   change()
   await wait(300)
   if (up !== sheet) return
+  delete root.dataset.curtain
+  await finish(sheet.animate({ transform: ['none', 'translateY(-100%)'] }, { duration: 400, easing: ease, fill: 'forwards' }))
+  sheet.remove()
+  if (up === sheet) up = undefined
 }
