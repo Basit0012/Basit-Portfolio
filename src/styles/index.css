@@ -24,6 +24,6 @@
 @import './footer.css'; /* The end of every page */
 @import './call.css'; /* Book a call */
 @import './player.css'; /* The video dialog */
-@import './moving.css'; /* Pictures arriving, and going from page to page */
+@import './moving.css'; /* Going from page to page */
 @import './small-screens.css'; /* Tablets and phones */
 @import './less-motion.css'; /* For visitors who ask for less motion */

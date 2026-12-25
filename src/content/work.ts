@@ -1,6 +1,6 @@
 /** The case study of each project and game, for its own page. Every fact here comes from that project's code or README. */
-export type Shot = { src: string; alt: string; says: string }
-export type Story = {
+type Shot = { src: string; alt: string; says: string }
+type Story = {
   /** Whose work it is. */
   role: string
   numbers: [value: string, meaning: string][]

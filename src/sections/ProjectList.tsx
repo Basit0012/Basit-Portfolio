@@ -1,5 +1,5 @@
 import type { AnimationController } from '@formkit/auto-animate'
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Clip } from '../ui/Clip'
 import { extra, games, more, projects, repo, type Colour, type Game, type Project } from '../content/data'
 import { BEAT, Flow, turns, type FlowChart } from './Flow'
@@ -104,7 +104,7 @@ export function ProjectList({ fresh, onWatch }: { fresh: Repo[]; onWatch: (g: Ga
         {lines.map((e, i) => {
           const on = e.name === open
           return (
-            <li key={e.name} className={`is-${e.colour}${on ? ' is-open' : ''}`} style={{ '--row': i } as CSSProperties}>
+            <li key={e.name} className={`is-${e.colour}${on ? ' is-open' : ''}`}>
               <button
                 type="button"
                 data-sound="none"

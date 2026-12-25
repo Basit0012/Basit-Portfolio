@@ -7,7 +7,7 @@ const H = 44
 export const BEAT = 0.85
 const REST = 1.3
 
-export type Step = {
+type Step = {
   id: string
   x: number
   y: number
@@ -18,7 +18,7 @@ export type Step = {
 }
 type Side = 'l' | 'r' | 't' | 'b'
 /** From, to, and which side of each box the line leaves and enters. */
-export type Link = [from: string, to: string, out: Side, into: Side]
+type Link = [from: string, to: string, out: Side, into: Side]
 export type FlowChart = { steps: Step[]; links: Link[]; height: number; says: string }
 
 const point = (s: Step, side: Side): [number, number] =>

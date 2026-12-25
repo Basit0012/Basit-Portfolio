@@ -1,7 +1,7 @@
 import { noGraphicsCard, scrolling } from '../../lib/screen'
 
 /** What a flat demo gives back: how to draw a frame, and what to do with the pointer. Places are in CSS pixels. */
-export type Sketch = {
+type Sketch = {
   frame: (seconds: number, width: number, height: number) => void
   move?: (x: number, y: number) => void
   down?: (x: number, y: number) => boolean

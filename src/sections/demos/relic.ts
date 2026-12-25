@@ -4,7 +4,7 @@
 export const rules = { move: 6, patrol: 3.2, chase: 5.2, detect: 8, caught: 1.4, wait: 1.5, bob: 0.35, bobSpeed: 2 }
 
 export type Spot = { x: number; z: number }
-export const waypoints: Spot[] = [{ x: -15, z: 15 }, { x: 18, z: 22 }, { x: 20, z: -12 }, { x: -18, z: -15 }]
+const waypoints: Spot[] = [{ x: -15, z: 15 }, { x: 18, z: 22 }, { x: 20, z: -12 }, { x: -18, z: -15 }]
 export const relics: Spot[] = [{ x: -24, z: 20 }, { x: 26, z: 16 }, { x: -6, z: -22 }]
 export const pond = { x: -10, z: -4, radius: 5.6 }
 export const trees: Spot[] = (
