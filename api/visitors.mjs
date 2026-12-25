@@ -8,4 +8,9 @@ export async function POST(request) {
   if (!url || !token) return say({ error: 'No counter is connected' }, 503)
   const visit = readVisit(await request.json().catch(() => null))
   if (!visit) return say({ error: 'Not a visit' }, 400)
+  try {
+    return say(await countOnline(visit, { url, token }), 200)
+  } catch {
+    return say({ error: 'The counter is not answering' }, 502)
+  }
 }
