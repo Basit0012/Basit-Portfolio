@@ -346,8 +346,8 @@ export const more: Small[] = [
     made: 'Laravel, Tailwind CSS',
     colour: 'orange',
     chart: {
-      height: 126,
-      says: 'A student searches the directory, finds an alumnus and asks for mentorship. The alumnus says yes or no, an email goes out, and the mentorship starts.',
+      height: 44,
+      says: 'A member signs in, reads and writes in the feed, and finds alumni in the directory by name or year.',
       steps: [
         { id: '1', x: 0, y: 0, name: 'Student', note: 'signs in' },
         { id: '2', x: 120, y: 0, name: 'Directory', note: 'company or year', look: 'paper' },
@@ -356,7 +356,7 @@ export const more: Small[] = [
         { id: '5', x: 120, y: 82, name: 'Email', note: 'sent by itself', look: 'solid' },
         { id: '6', x: 0, y: 82, name: 'Mentor', note: 'found', look: 'end' },
       ],
-      links: round,
+      links: round.slice(0, 2),
     },
     code: repo('alumni-platform'),
   },
