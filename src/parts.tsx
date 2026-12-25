@@ -6,3 +6,8 @@ export const Out = ({ href, children, label, className }: { href: string; childr
     {children}
   </a>
 )
+
+/** What the dialog plays: a file from this site, or a YouTube video. */
+export type Watch = { name: string; video?: string; youtube?: string }
+export const WatchContext = createContext<(w: Watch) => void>(() => {})
+export const useWatch = () => useContext(WatchContext)
