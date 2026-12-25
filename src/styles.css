@@ -134,7 +134,7 @@ h1:focus { outline: none; }
 .talk-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 0 6px 0 12px; }
 .talk-top button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-block: -7px; padding: 0 16px 0 13px; border: 0; border-radius: 22px; background: var(--yellow); color: var(--black); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 0.2s; }
 .talk-top button:hover { background: #ffe04d; }
-.talk-top b { display: block; }
+.talk-top b { display: block; font: 400 30px/1.1 var(--display); text-transform: uppercase; }
 .talk-card > p { padding: 6px 12px 12px; color: var(--soft); font-size: 15px; line-height: 1.4; }
 .talk-card li + li { border-top: 1px solid var(--line); }
 .talk-card a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; font-size: 16px; font-weight: 600; text-decoration: none; }
