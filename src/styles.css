@@ -325,7 +325,6 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .next b { display: block; margin-top: 6px; font: 400 clamp(48px, 9.4vw, 148px)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; transition: translate 0.5s var(--out); }
 .next:hover b { translate: 24px 0; }
 .next:focus-visible { outline-offset: -6px; outline-color: currentColor; }
-.game .shot img { transition: scale 0.8s var(--out); }
 .game:hover .shot img { scale: 1.03; }
 .game-text { padding-top: 18px; }
 .game h2 { margin: 0; }
