@@ -476,6 +476,7 @@ article + footer { padding-top: 72px; }
 [data-nav='go']::view-transition-new(root) { animation: page-in 0.55s cubic-bezier(.3, .9, .25, 1); }
 [data-nav='go']::view-transition-old(root) { animation: page-under 0.55s cubic-bezier(.3, .9, .25, 1) forwards; }
 [data-nav='back']::view-transition-new(root) { animation: fade 0.25s ease-out; }
+[data-opened] .sheet { view-transition-name: sheet; }
 @keyframes page-in { from { transform: translateY(100vh); } }
 @keyframes page-under { to { transform: translateY(-12vh); filter: brightness(0.6); } }
 @keyframes fade { from { opacity: 0; } }
