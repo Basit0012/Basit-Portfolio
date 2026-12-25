@@ -23,7 +23,9 @@ export const stories: Record<string, Story> = {
     ],
     hard: {
       title: 'An officer must never approve their own inspection',
-      text: [],
+      text: [
+        'Hiding the Approve button isn’t enough, because anyone who is signed in can call the API without the button. So the rule lives in the database. The function that records a decision locks the case, compares the approver with the officer who inspected it, and refuses if they’re the same person.',
+      ],
     },
     choices: [],
     shots: [],
