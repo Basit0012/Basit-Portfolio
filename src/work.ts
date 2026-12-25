@@ -293,6 +293,7 @@ export const stories: Record<string, Story> = {
     shots: [
       { src: '/media/relic-chase.webp', alt: 'The player running for a glowing blue relic at night, with the eyepatched guardian close behind', says: 'The guardian, a few steps behind' },
     ],
+    result: ['It plays from start to finish: the three relics, the gate and the ending, or the guardian and a game over.'],
     missing: ['You can walk through trees and rocks. The guardian goes around them.', 'The characters, trees, ruins and sounds are by other people.', 'There’s no download yet.'],
   },
 }
