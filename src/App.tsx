@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react'
 import { links } from './data'
 import { useSmoothScroll } from './hooks'
+import { FileIcon, GithubIcon, LinkedinIcon, MailIcon } from './icons'
 import { Photo } from './Photo'
 
 const Out = ({ href, children, label }: { href: string; children: ReactNode; label?: string }) => (
@@ -38,6 +39,12 @@ export function App() {
             I build <Circled>web systems</Circled> that hold up when someone pushes on them, and games in Unity. I’m in my final year of computer
             science.
           </p>
+          <ul className="links">
+            <li><Out href={links.github}><GithubIcon />GitHub</Out></li>
+            <li><Out href={links.linkedin}><LinkedinIcon />LinkedIn</Out></li>
+            <li><a href={`mailto:${links.email}`}><MailIcon />{links.email}</a></li>
+            {links.resume && <li><Out href={links.resume}><FileIcon />Résumé</Out></li>}
+          </ul>
         </section>
       </main>
     </>
