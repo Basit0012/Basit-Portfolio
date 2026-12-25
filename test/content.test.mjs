@@ -241,3 +241,7 @@ test('no two lines in the project list have the same name', () => {
 test('every skill group names at least three things', () => {
   for (const [name, list] of skills) assert.ok(list.split(', ').length >= 3, name)
 })
+
+test('no skill is listed twice', () => {
+  once(skills.flatMap(([, list]) => list.split(', ')))
+})
