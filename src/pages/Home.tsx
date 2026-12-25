@@ -1,4 +1,5 @@
 import { Clip } from '../Clip'
+import { Count } from '../Contributions'
 import { games, links, projects, type Colour } from '../data'
 import type { Github } from '../live'
 import { Circled, Contacts, Title } from '../parts'
@@ -62,6 +63,10 @@ export const Home = ({ github }: { github: Github }) => (
       <a className="door is-green" href="/blender">
         <img src="/media/3d/table.webp" alt="" width="1040" height="560" loading="lazy" decoding="async" />
         <span><b>Blender</b>A short film, and models you can turn</span>
+      </a>
+      <a className="door is-plain" href="/about">
+        <span className="door-count"><Count to={github.total} /> contributions on GitHub in the last year</span>
+        <span><b>About</b>What I like, what I know, and where I study</span>
       </a>
     </nav>
   </>
