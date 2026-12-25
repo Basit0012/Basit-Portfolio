@@ -27,7 +27,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
     <article>
       <header className={`sheet is-${w.colour}`}>
         <div className="wrap">
-          <p className="sheet-place"><a href={home}>{game ? 'All games' : 'All projects'}</a><span>{place + 1} of {all.length}</span></p>
+          <p className="sheet-place"><a href={home}>{game ? 'All games' : 'All projects'}</a><span>Case study {place + 1} of {all.length}</span></p>
           <Title className={w.name.length > 20 ? 'is-long' : undefined}>{w.name}</Title>
           <div className="sheet-lead">
             <p>{w.what}</p>
