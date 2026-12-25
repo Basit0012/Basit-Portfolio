@@ -88,3 +88,12 @@ export function Cube(place: Place) {
 /** How fast things catch up with the pointer. Higher is quicker. */
 const QUICK = 9
 
+/** Sets --x and --y, from -1 to 1, following the pointer while the top of the page is in view. */
+function useLean<T extends HTMLElement>() {
+  const box = useRef<T>(null)
+  useEffect(() => {
+    if (wantsLess() || !matchMedia('(hover: hover)').matches || !box.current!.querySelector('.prop')) return
+    const el = box.current!
+  }, [])
+  return box
+}
