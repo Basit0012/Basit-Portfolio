@@ -72,3 +72,8 @@ test('the dot reaches a box only after the ones before it', () => {
 test('the walk starts at the first box', () => {
   each((chart, name) => assert.equal(Math.min(...turns(chart).values()), 0, name))
 })
+
+test('two boxes that happen together light up together', () => {
+  const chart = { steps: [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }], links: [['a', 'b'], ['a', 'c'], ['b', 'd'], ['c', 'd']] }
+  assert.deepEqual([...turns(chart).values()], [0, 1, 1, 2])
+})
