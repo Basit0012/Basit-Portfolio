@@ -671,7 +671,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .is-live .stage-canvas { opacity: 1; }
 .stage-hint, .stage-again { position: absolute; top: 20px; right: 24px; font-size: 14px; font-weight: 550; }
 .stage-hint { pointer-events: none; }
-.stage-again { top: 14px; right: 14px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 20px; background: #17171a; color: #fff; }
+.stage-again { top: 14px; right: 14px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 20px; background: var(--black); color: #fff; }
 .stage-again:hover { background: #333338; }
 .stage-picks { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; width: fit-content; max-width: calc(100% - 24px); margin: 0 auto 20px; padding: 4px; border-radius: 26px; background: #17171a; }
 .stage-picks button { position: relative; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: none; color: #c9c9d0; font-size: 15px; font-weight: 500; transition: color 0.2s; }
