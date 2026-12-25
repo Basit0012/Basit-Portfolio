@@ -72,6 +72,7 @@ h1:focus { outline: none; }
 
 /* Every way to reach me, in a card that rises from "Open to internships" */
 .talk { position: relative; }
+.talk-card { position: absolute; bottom: calc(100% + 6px); left: -18px; z-index: 2; width: min(410px, 100vw - 40px); padding: 20px 10px 10px; }
 /* The three to see first. Each one slides over the one before it. */
 .picks ol { display: grid; gap: 20px; }
 .pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); min-height: min(560px, 72svh); border-radius: 24px; background: var(--own); color: #17171a; text-decoration: none; overflow: hidden; }
