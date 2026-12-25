@@ -2,4 +2,6 @@ import { countOnline, readVisit } from '../lib/visitors.mjs'
 
 // Vercel runs this when the page says someone is here. Until a database is connected it answers 503, and the page hides the counter.
 export async function POST(request) {
+  const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL
+  const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN
 }
