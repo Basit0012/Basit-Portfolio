@@ -77,6 +77,7 @@ h1:focus { outline: none; }
 .talk.is-open .talk-card { visibility: visible; opacity: 1; transform: none; transition: transform 0.35s var(--out), opacity 0.2s ease-out, visibility 0s; }
 .talk-card > b { display: block; padding: 0 12px; font: 400 30px/1.1 var(--display); text-transform: uppercase; }
 .talk-card > p { padding: 6px 12px 12px; color: var(--soft); font-size: 15px; line-height: 1.4; }
+.talk-card li + li { border-top: 1px solid var(--line); }
 /* The three to see first. Each one slides over the one before it. */
 .picks ol { display: grid; gap: 20px; }
 .pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); min-height: min(560px, 72svh); border-radius: 24px; background: var(--own); color: #17171a; text-decoration: none; overflow: hidden; }
