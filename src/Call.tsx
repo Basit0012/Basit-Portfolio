@@ -64,6 +64,12 @@ export default function Call({ onClose }: { onClose: () => void }) {
     const field = (name: string) => String(form.get(name) ?? '').trim()
     setBusy(true)
     setWrong('')
+    try {
+      setBooked(await book(kind, time, { name: field('name'), email: field('email'), about: field('about') }))
+    } catch (error) {
+      setWrong(error instanceof Refused ? error.message : 'That didn’t go through. Check your connection and try again.')
+      void read(kind)
+    }
   }
 
 }
