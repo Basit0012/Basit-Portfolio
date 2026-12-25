@@ -68,6 +68,16 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
             {choices.map(([what, why]) => <div key={what}><dt>{what}</dt><dd>{why}</dd></div>)}
           </dl>
         </section>
+        {shots.length > 0 && (
+          <section>
+            <h2>{game ? 'In the game' : 'On screen'}</h2>
+            <ul className={`shots has-${shots.length}`}>
+              {shots.map((s) => (
+                <li key={s.src}><figure><img src={s.src} alt={s.alt} width="1440" height={game ? 810 : 900} loading="lazy" decoding="async" /><figcaption>{s.says}</figcaption></figure></li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </article>
   )
