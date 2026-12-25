@@ -259,6 +259,7 @@ section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-sp
 
 .ride-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; --wide: min(100vw - 56px, 1040px); width: var(--wide); margin: 0 0 24px calc((100% - var(--wide)) / 2); }
 section[id] .ride-head h2 { margin: 0; }
+.ride { margin-top: 72px; }
 .ride-head a { padding: 8px 0; font-size: 15px; font-weight: 600; }
 .ride-line { display: none; }
 /* Phones: a row to swipe, with the next card peeking in */
