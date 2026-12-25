@@ -165,3 +165,10 @@ test('every case study says whose work it is', () => {
 test('every case study admits what is still missing', () => {
   for (const [slug, s] of Object.entries(stories)) assert.ok(s.missing.length > 0, slug)
 })
+
+test('every case study explains a choice with a reason', () => {
+  for (const [slug, s] of Object.entries(stories)) {
+    assert.ok(s.choices.length > 0, slug)
+    for (const [what, why] of s.choices) assert.ok(what && why.length > 20, `${slug}: ${what}`)
+  }
+})
