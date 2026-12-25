@@ -310,5 +310,11 @@ export const stories: Record<string, Story> = {
       ['For the admin', 'Add, change and remove vehicles, and see which are out.'],
       ['Records', 'Vehicles, customers and rentals are saved after every change, and read again at the next start.'],
     ],
+    hard: {
+      title: 'A vehicle you’re not allowed to delete',
+      text: [
+        'A rental doesn’t copy the car into itself. It only remembers the car’s ID, and the receipt looks up the rest. Delete the car and every old receipt loses its make, model and rate.',
+      ],
+    },
   },
 }
