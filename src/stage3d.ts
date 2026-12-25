@@ -260,7 +260,7 @@ export function openStage(box: HTMLElement, { still, onReady }: { still: boolean
     if (!shown) {
       shown = (async () => {
         const root = new Group()
-        const [solid, motion] = await Promise.all([model.file ? loader.loadAsync(model.file) : null, model.motion ? moving(model.motion) : null])
+        const [solid, motion] = await Promise.all([model.file ? loader.loadAsync(model.file) : null, model.motion?.file ? moving({ ...model.motion, file: model.motion.file }) : null])
         if (solid && model.baked) await lit(solid.scene, model.baked, easy)
         const floats = model.motion?.floats
         if (solid) root.add(motion && floats ? motion.carry(solid.scene, floats) : solid.scene)
