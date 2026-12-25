@@ -7,3 +7,5 @@ import { useTraffic } from './visitors'
 
 /** Labelled lines with a thin rule above each. */
 export const Facts = ({ children, className = '' }: { children: ReactNode; className?: string }) => <dl className={`facts ${className}`}>{children}</dl>
+export const Fact = ({ name, children, className }: { name: string; children: ReactNode; className?: string }) => <div className={className}><dt>{name}</dt><dd>{children}</dd></div>
+
