@@ -809,11 +809,6 @@ h2 + p + .call-zone { margin-top: auto; }
   .rows li { flex-direction: column; gap: 2px; }
   .rows span { max-width: none; text-align: left; }
 }
-/* Short and very narrow phones: the buttons stay on the first screen, and my email stays inside the card */
-@media (max-width: 600px) and (max-height: 700px) {
-  .hero-tile { height: 38cqw; }
-  .hero-say { font-size: 22px; }
-}
 /* Very narrow phones: my email stays inside the card */
 @media (max-width: 350px) {
   .talk-card { left: -8px; right: -8px; }
