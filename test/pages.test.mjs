@@ -26,3 +26,8 @@ test('no two pages share a title', () => {
 test('every title fits in a search result', () => {
   for (const p of pages) assert.ok(p.title.length >= 10 && p.title.length <= 65, `${p.path}: ${p.title.length}`)
 })
+
+test('every page has its own description, long enough to say something', () => {
+  assert.equal(new Set(pages.map((p) => p.description)).size, pages.length)
+  for (const p of pages) assert.ok(p.description.length >= 50, `${p.path}: ${p.description.length}`)
+})
