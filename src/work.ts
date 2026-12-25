@@ -113,7 +113,9 @@ export const stories: Record<string, Story> = {
         'Splitting it also halved the wait, because the two slowest steps now run together.',
       ],
     },
-    choices: [],
+    choices: [
+      ['Server-sent events', 'Progress only travels one way, from the server to the page. That needs no WebSocket and no server that stays on all day.'],
+    ],
     shots: [],
     missing: [],
   },
