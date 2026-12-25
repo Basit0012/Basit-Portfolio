@@ -40,3 +40,13 @@ test('an unknown address gets the page that says so', () => {
 test('every page has exactly one main title', () => {
   each((text, path) => assert.equal(tags(text, 'h1').length, 1, path))
 })
+
+test('headings go down one step at a time', () => {
+  each((text, path) => {
+    let last = 0
+    for (const [, level] of text.matchAll(/<h([1-6])\b/g)) {
+      assert.ok(level - last <= 1, `${path}: h${level} after h${last}`)
+      last = Number(level)
+    }
+  })
+})
