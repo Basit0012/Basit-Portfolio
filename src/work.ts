@@ -26,6 +26,7 @@ export const stories: Record<string, Story> = {
       ['5', 'roles, each with its own rights'],
       ['3', 'reminders before a certificate runs out'],
     ],
+    problem: ['A shop’s weighing scale has to be inspected, and the proof is a certificate. On paper, that proof is weak. The customer at the counter can’t tell whether it’s real, still in date, or meant for that scale.'],
     hard: {
       title: 'An officer must never approve their own inspection',
       text: [
