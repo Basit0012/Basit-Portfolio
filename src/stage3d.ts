@@ -90,7 +90,7 @@ function played(root: Object3D, clip: AnimationClip) {
 }
 
 /** Something that moves, played back from Blender's own simulation: the place of every point, saved a few times a second. */
-async function moving(motion: NonNullable<Model['motion']>) {
+async function moving(motion: Motion & { file: string }) {
   const [data, picture] = await Promise.all([
     fetch(motion.file).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(motion.file)))),
     motion.picture ? new TextureLoader().loadAsync(motion.picture) : null,
