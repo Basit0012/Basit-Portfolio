@@ -705,7 +705,7 @@ footer .facts .links a:hover { text-decoration: underline; text-underline-offset
 /* My name, rising out of the bottom edge of the page. The letters are outlines until someone touches them. */
 .end-stand { container-type: inline-size; margin-top: clamp(72px, 10vw, 136px); }
 .end-name { position: relative; display: flex; height: 0.705em; /* 82% of a letter */ margin-left: -0.034em; font: 400 49.3cqw/1 var(--display); user-select: none; -webkit-user-select: none; }
-.end-name span { flex: none; height: 1em; margin-top: -0.062em; color: var(--bg); -webkit-text-stroke: 1.5px var(--soft); transform-origin: 50% 0.92em; transition: color 0.9s ease-out, -webkit-text-stroke-color 0.9s ease-out; }
+.end-name span { flex: none; height: 1em; margin-top: -0.062em; color: var(--bg); -webkit-text-stroke: 1.5px var(--soft); transform-origin: 50% 0.92em; transition: color 0.9s ease-out, -webkit-text-stroke-color 0.9s ease-out; cursor: default; }
 article + footer { padding-top: 72px; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
