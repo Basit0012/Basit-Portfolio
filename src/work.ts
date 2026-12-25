@@ -120,6 +120,7 @@ export const stories: Record<string, Story> = {
     ],
     shots: [
       shot('agent-home', 'The agent’s page, with a box for a company name and its five steps below', 'Type a company name to start'),
+      shot('agent-steps', 'The steps drawn as a chart, with two sample verdicts under it', 'The steps, and two sample verdicts'),
     ],
     missing: [],
   },
