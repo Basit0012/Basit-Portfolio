@@ -57,3 +57,9 @@ test('anything else sent with a visit is dropped', () => {
 test('the first visitor is number one', () => {
   assert.equal(countHere(visit(one), empty()).you, 1)
 })
+
+test('the next visitor gets the next number', () => {
+  const book = empty()
+  countHere(visit(one), book)
+  assert.equal(countHere(visit(two), book).you, 2)
+})
