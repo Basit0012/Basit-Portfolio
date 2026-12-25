@@ -1,6 +1,6 @@
 import {
-  BufferAttribute, BufferGeometry, Color, Group, Mesh, MeshStandardMaterial, Quaternion, SRGBColorSpace,
-  TextureLoader, Vector3, type Object3D,
+  BufferAttribute, BufferGeometry, Color, Group, ImageBitmapLoader, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  Quaternion, SRGBColorSpace, Texture, TextureLoader, Vector3, type Object3D,
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
@@ -147,4 +147,33 @@ async function moving(motion: NonNullable<Model['motion']>) {
       show()
     },
   }
+}
+
+/**
+ * Puts light that was worked out in Blender on a model. The browser only adds the reflections, which move as you turn it.
+ * The pictures are unpacked in the background. Without a graphics card they are half the size and the reflections are left out.
+ */
+async function lit(root: Object3D, { light, shadow }: NonNullable<Model['baked']>, easy: boolean) {
+  const picture = async (file: string, size: number) => {
+    const loader = new ImageBitmapLoader().setOptions({ colorSpaceConversion: 'none', premultiplyAlpha: 'none', ...(easy && { resizeWidth: size, resizeHeight: size, resizeQuality: 'high' }) })
+    return Object.assign(new Texture(await loader.loadAsync(file)), { colorSpace: SRGBColorSpace, flipY: false, anisotropy: easy ? 1 : 8, needsUpdate: true })
+  }
+  const [glow, dark] = await Promise.all([picture(light, 1024), picture(shadow, 512)])
+  root.traverse((o) => {
+    if (!(o instanceof Mesh)) return
+    if (o.material.name === 'shadow') {
+      o.material = new MeshBasicMaterial({ map: dark, transparent: true, depthWrite: false })
+      o.name = 'shadow'
+    } else if (easy) o.material = new MeshBasicMaterial({ map: glow })
+    else o.material = new MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: glow, roughness: o.material.roughness })
+  })
+}
+
+/** Every picture a model wears. */
+function pictures(root: Object3D) {
+  const all = new Set<Texture>()
+  root.traverse((o) => {
+    if (o instanceof Mesh) for (const m of [o.material].flat()) for (const worn of [m.map, m.emissiveMap, m.normalMap, m.roughnessMap]) if (worn) all.add(worn)
+  })
+  return all
 }
