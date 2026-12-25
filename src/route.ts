@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 import { jumpTo, travelTo } from './hooks'
+import { noGraphicsCard, wantsLess } from './screen'
 
 /**
  * Moves between the site's pages without loading them again. Every page is also a real HTML file (scripts/prerender.mjs),
@@ -40,8 +41,16 @@ function show(path: string, way: Way, y: number, hash = '', card?: HTMLElement) 
     // Screen readers and the Tab key carry on from the new page's title
     if (!hash) document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true })
   }
+  if (!document.startViewTransition || wantsLess() || noGraphicsCard()) {
     draw()
     return arrive()
+  }
+  // A card grows into the page it opens. Anything else slides the next page up like a sheet.
+  root.dataset.nav = way
+  const move = document.startViewTransition(() => {
+    draw()
+  })
+  void move.updateCallbackDone.then(arrive, () => {})
 }
 
 export function navigate(to: string, card?: HTMLElement) {
