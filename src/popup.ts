@@ -37,5 +37,12 @@ export function usePopup() {
   return {
     open,
     close: () => setOpen(false),
+    /** For the element around both the button and the card. */
+    around: {
+      ref: box,
+      onPointerEnter: point(true),
+      onPointerLeave: point(false),
+      onBlur: (e: FocusEvent) => void (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node) && !pointed.current && setOpen(false)),
+    },
   }
 }
