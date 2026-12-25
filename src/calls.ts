@@ -90,4 +90,5 @@ export async function book(kind: Kind, start: string, { name, email, about }: Gu
     attendee: { name, email, timeZone: zone(), language: 'en' },
     ...(about && { bookingFieldsResponses: { notes: about } }),
   })
+  return { start: made.start, end: made.end, link: /^https:/.test(made.location ?? '') ? made.location! : '', waits: made.status === 'pending' }
 }
