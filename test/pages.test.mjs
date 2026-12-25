@@ -22,3 +22,7 @@ test('no two pages share an address', () => {
 test('no two pages share a title', () => {
   assert.equal(new Set(pages.map((p) => p.title)).size, pages.length)
 })
+
+test('every title fits in a search result', () => {
+  for (const p of pages) assert.ok(p.title.length >= 10 && p.title.length <= 65, `${p.path}: ${p.title.length}`)
+})
