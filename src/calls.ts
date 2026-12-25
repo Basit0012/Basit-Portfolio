@@ -83,4 +83,10 @@ export async function book(kind: Kind, start: string, { name, email, about }: Gu
     await new Promise((r) => setTimeout(r, 700))
     return { start, end: new Date(+new Date(start) + kind.minutes * 60_000).toISOString(), link: '', waits: false }
   }
+  const made = await ask<{ start: string; end: string; status: string; location?: string }>('/bookings', '2024-08-13', {
+    start: new Date(start).toISOString(),
+    eventTypeSlug: kind.slug,
+    username: links.call,
+    attendee: { name, email, timeZone: zone(), language: 'en' },
+  })
 }
