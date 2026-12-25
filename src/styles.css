@@ -200,7 +200,7 @@ h1:focus { outline: none; }
 .tile :is(h2, h3) a::after, .mini h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .tile :is(h2, h3) a:focus-visible, .mini h3 a:focus-visible { outline: none; }
 .tile:has(:is(h2, h3) a:focus-visible), .mini:has(h3 a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; }
-.tile-text > p:not(.tile-kind) { max-width: 42ch; }
+.tile-text > p:not(.tile-kind) { max-width: 42ch; font-size: 18px; font-weight: 480; line-height: 1.45; text-wrap: pretty; }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
