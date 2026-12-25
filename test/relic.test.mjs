@@ -45,3 +45,7 @@ test('the grid runs from one shore to the other', () => {
 test('one seed always makes the same island', () => {
   assert.deepEqual(terrain(7, all), terrain(7, all))
 })
+
+test('another seed makes another island', () => {
+  assert.notDeepEqual(terrain(7, all), terrain(8, all))
+})
