@@ -106,6 +106,7 @@ function Preview({ id, entry: e, onWatch }: { id: string; entry: Entry; onWatch:
         {e.chart && <Flow chart={e.chart} />}
         <p>{e.what}</p>
         <p className="card-links">
+          {e.page && <a href={e.page} aria-label={`${e.name}, the full story`}>Full story</a>}
           {g?.video && <button type="button" onClick={() => onWatch(g)}><PlayIcon /> Watch</button>}
           {e.live && <a href={e.live} target="_blank" rel="noreferrer" aria-label={`${e.name} website`}>Website</a>}
           {e.code && <a href={e.code} target="_blank" rel="noreferrer" aria-label={`${e.name} code`}>Code</a>}
