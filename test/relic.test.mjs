@@ -130,3 +130,13 @@ test('a chase brings the guardian closer to someone who stands still', () => {
   live(g, you, 2)
   assert.equal(g.branch, 'catch')
 })
+
+test('the guardian chases faster than it patrols', () => {
+  const gone = (you) => {
+    const g = new Guardian()
+    const from = { x: g.x, z: g.z }
+    g.tick(you(g), 0.1)
+    return apart(from, g)
+  }
+  assert.ok(gone((g) => ({ x: g.x + 6, z: g.z })) > gone(() => far))
+})
