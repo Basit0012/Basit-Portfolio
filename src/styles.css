@@ -777,6 +777,7 @@ h2 + p + .call-zone { margin-top: auto; }
   .call-side h2 { font-size: 44px; }
   .call-main { min-height: 0; padding: 20px; }
   .call-close { top: 14px; right: 14px; }
+  .call-days button { height: 44px; }
 }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
