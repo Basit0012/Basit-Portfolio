@@ -1,6 +1,21 @@
 import { film, links, repo } from '../data'
+import { PlayIcon } from '../icons'
 import { Band, Out, useWatch } from '../parts'
 import { Stage } from '../Stage'
+
+/** My animated scene. YouTube itself loads only when someone presses play. */
+function Film() {
+  const watch = useWatch()
+  return (
+    <div className="film">
+      <button type="button" className="film-main" onClick={() => watch({ name: film.name, youtube: film.id })} aria-label={`Watch ${film.name}`}>
+        <img src={film.poster} alt="" width="1280" height="720" />
+        <span className="film-play"><PlayIcon /></span>
+        <span className="film-name"><b>{film.name}</b>{film.what}</span>
+      </button>
+    </div>
+  )
+}
 
 export const Blender = () => (
   <>
@@ -10,6 +25,10 @@ export const Blender = () => (
         <h2>Pick one and turn it</h2>
         <Stage />
         <p className="card-links"><Out href={repo('blender-3d-models')}>All models on GitHub</Out></p>
+      </section>
+      <section>
+        <h2>One street, three nights</h2>
+        <Film />
       </section>
     </div>
   </>
