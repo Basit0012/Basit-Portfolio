@@ -79,3 +79,9 @@ test('a view is counted when the page opens, not at every heartbeat', () => {
   countHere(visit(one), book)
   assert.equal(countHere(visit(one), book).views, 1)
 })
+
+test('two people on the page are both here', () => {
+  const book = empty()
+  countHere(visit(one), book, 1000)
+  assert.equal(countHere(visit(two), book, 2000).here, 2)
+})
