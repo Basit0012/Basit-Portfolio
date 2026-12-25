@@ -90,6 +90,18 @@ h2 { margin-bottom: 20px; font-size: 22px; font-weight: 650; }
 .sub { margin: 36px 0 4px; font-size: 16px; font-weight: 600; }
 
 section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-spacing: 0; text-transform: uppercase; }
+.flow { width: 100%; max-width: 448px; height: auto; margin: 26px auto 24px; overflow: visible; }
+.flow-line { fill: none; stroke: var(--on); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0.55; }
+.flow-dot { fill: var(--on); }
+.flow-box { fill: none; stroke: var(--on); stroke-width: 1.4; }
+.flow-ring { fill: none; stroke: var(--on); stroke-width: 2.4; }
+.flow-step { transform-box: fill-box; transform-origin: center; }
+.flow-step text { fill: var(--on); font: 700 11.5px 'Commit Mono', ui-monospace, monospace; text-anchor: middle; }
+.flow-step .flow-note { font: 500 11.5px 'Host Grotesk Variable', system-ui, sans-serif; }
+.is-paper .flow-box { fill: #fff; }
+.is-check .flow-box { stroke-dasharray: 4 3; }
+.is-solid .flow-box, .is-end .flow-box { fill: var(--on); }
+.is-solid text, .is-end text { fill: #fff; }
 section.github { padding-top: 96px; }
 .github h2 { margin-bottom: 16px; font-size: 20px; font-weight: 550; }
 .github h2 a { text-decoration: none; }
