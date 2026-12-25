@@ -57,6 +57,9 @@ export function navigate(to: string, card?: HTMLElement) {
   show(path, card ? 'open' : 'go', 0, hash, card)
 }
 
+/** Old links to parts of the single page this site used to be. */
+const moved: Record<string, string> = { '#projects': '/projects', '#all-projects': '/projects', '#games': '/games', '#inside': '/games', '#blender': '/blender', '#about': '/about' }
+
 /** Going back, or reloading, returns to the same place on the page. Runs before anything is drawn. */
 export function returnToPlace() {
   history.scrollRestoration = 'manual'
@@ -67,6 +70,11 @@ let started = false
 export function startRouter() {
   if (started) return
   started = true
+  const now = current === '/' && moved[location.hash]
+  if (now) {
+    history.replaceState(null, '', now)
+    setTimeout(() => show(now, 'back', 0)) // once React has finished taking over the page
+  }
   document.addEventListener('click', (e) => {
     const link = (e.target as Element).closest('a')
     if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
