@@ -73,3 +73,11 @@ test('every layer of noise adds height', () => {
   assert.ok(sum([true, false, false]) < sum([true, true, false]))
   assert.ok(sum([true, true, false]) < sum(all))
 })
+
+test('the ground dips where the pond is', () => {
+  const ground = terrain(2, [false, false, false])
+  const line = (metres) => Math.round((metres / SPAN + 0.5) * (GRID - 1))
+  const inside = ground[line(pond.z) * GRID + line(pond.x)]
+  const mirrored = ground[line(-pond.z) * GRID + line(-pond.x)] // as far from the middle, on dry land
+  assert.ok(inside < mirrored - 0.5)
+})
