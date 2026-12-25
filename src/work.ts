@@ -18,6 +18,7 @@ export const stories: Record<string, Story> = {
     role: 'Final-year team capstone',
     numbers: [
       ['259', 'automated tests, 224 of them on the API'],
+      ['5', 'roles, each with its own rights'],
     ],
     hard: {
       title: 'An officer must never approve their own inspection',
