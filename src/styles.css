@@ -98,6 +98,7 @@ h1:focus { outline: none; }
 .door > span:last-child { font-size: 16px; line-height: 1.4; }
 .door > span > b:only-of-type { display: block; }
 .door > span:last-child b { font: 400 clamp(40px, 4.4vw, 64px)/1.1 var(--display); text-transform: uppercase; }
+.door.is-green { background: var(--green); color: #17171a; }
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
 .band-title { display: flex; align-items: start; }
