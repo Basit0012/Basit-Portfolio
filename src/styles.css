@@ -862,7 +862,7 @@ h2 + p + .call-zone { margin-top: auto; }
   .wrap { width: calc(100% - 40px); }
   .hero { padding: 92px 0 36px; }
   /* My name on two lines, as large as the phone allows */
-  .hero .big { --size: min(94.9cqw, (100svh - 306px) / 1.76); width: auto; height: auto; }
+  .hero .big { --size: min(94.9cqw, (100svh - 306px) / 1.76); flex-wrap: wrap; width: auto; height: auto; row-gap: 0.02em; }
   .hero .button { padding-inline: 20px; }
   .hero-say { font-size: 25px; }
   .hero-do { position: relative; column-gap: 12px; }
