@@ -32,6 +32,7 @@ export function Talk() {
     timer.current = window.setTimeout(() => setOpen(inside), inside ? 60 : 220)
   }
 
+  useEffect(() => () => clearTimeout(timer.current), [])
 
   return (
     <div
