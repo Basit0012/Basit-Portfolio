@@ -228,3 +228,8 @@ test('the only email address on the site is the one for work', () => {
   const found = new Set(words.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi))
   assert.deepEqual([...found], [links.email])
 })
+
+test('repos already on the page don’t show up again as new ones', () => {
+  once(hiddenRepos)
+  for (const name of ['Basit0012', 'Basit-Portfolio', 'basit0012.github.io']) assert.ok(hiddenRepos.includes(name), name)
+})
