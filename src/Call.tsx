@@ -116,6 +116,11 @@ export default function Call({ onClose }: { onClose: () => void }) {
               <button type="button" className="button is-quiet" onClick={() => { setTime(''); setWrong('') }}>Change time</button>
             </div>
           </form>
+        ) : (
+          <div className="call-pick" aria-busy={!free}>
+            <h3>Pick a day</h3>
+          </div>
+        )}
       </div>
     </dialog>
   )
