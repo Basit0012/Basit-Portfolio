@@ -8,3 +8,13 @@ const listeners = new Set<() => void>()
 const tidy = (path: string) => path.replace(/\/+$/, '').replace(/\.html$/, '') || '/'
 let current = typeof window === 'undefined' ? '/' : tidy(location.pathname)
 
+
+export const usePath = () =>
+  useSyncExternalStore(
+    (changed) => {
+      listeners.add(changed)
+      return () => void listeners.delete(changed)
+    },
+    () => current,
+    () => current,
+  )
