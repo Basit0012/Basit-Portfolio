@@ -197,6 +197,7 @@ export const stories: Record<string, Story> = {
     },
     choices: [
       ['Messages that set themselves up', 'The script that shows text builds its own screen if a scene doesn’t have one, so it works in every scene.'],
+      ['An ending that can’t get stuck', 'The last scene plays a video. If it isn’t ready within 10 seconds, the story goes on without it.'],
     ],
     shots: [],
     missing: [],
