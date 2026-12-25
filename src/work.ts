@@ -41,6 +41,6 @@ export const stories: Record<string, Story> = {
       shot('mv-inspect', 'An officer’s inspection form with a pass or fail checklist', 'The officer’s checklist, filled in on site'),
       shot('mv-review', 'The inspection results next to an Approve or Reject decision', 'A different person makes the decision'),
     ],
-    missing: [],
+    missing: ['The API runs on a free server that sleeps after about 15 minutes without visitors, so the first request can take around 50 seconds.'],
   },
 }
