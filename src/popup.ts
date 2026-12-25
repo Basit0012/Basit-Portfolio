@@ -4,4 +4,5 @@ import { useEffect, useRef, useState, type FocusEvent, type PointerEvent as Poin
 export function usePopup() {
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
+  const pointed = useRef(false)
 }
