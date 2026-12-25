@@ -23,6 +23,8 @@ export const Home = ({ github }: { github: Github }) => (
     <header className="hero field is-yellow">
       <div className="wrap">
         <Big on={things} turn={2}>Basit</Big>
+        <div className="hero-foot">
+          <div>
             <p className="hero-who">Software developer, from Hyderabad</p>
             <p className="hero-say">I build <Circled>web systems</Circled> that hold up when someone pushes on them, and games in Unity.</p>
             <div className="hero-do">
