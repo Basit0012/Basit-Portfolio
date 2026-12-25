@@ -57,3 +57,7 @@ test('nothing leads away from an end', () => {
     for (const s of steps) if (s.look === 'end') assert.ok(!links.some(([from]) => from === s.id), `${name}: ${s.name}`)
   })
 })
+
+test('every diagram is told in words for screen readers', () => {
+  each(({ says }, name) => assert.ok(says.length > 40, name))
+})
