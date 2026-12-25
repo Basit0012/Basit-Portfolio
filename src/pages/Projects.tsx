@@ -1,4 +1,5 @@
 import { hiddenRepos, games, more, projects, type Project } from '../data'
+import { Flow } from '../Flow'
 import type { Github } from '../live'
 import { Band, useWatch } from '../parts'
 import { Ride } from '../Ride'
@@ -15,6 +16,7 @@ const Card = ({ project: p }: { project: Project }) => (
   <li className={`project is-${p.colour}`} data-sheet>
     <h3><a href={`/projects/${p.slug}`}>{p.name}</a></h3>
     <p>{p.what}</p>
+    <Flow chart={p.chart} />
   </li>
 )
 
