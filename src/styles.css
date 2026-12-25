@@ -592,6 +592,10 @@ article + footer { padding-top: 72px; }
   .rows li { flex-direction: column; gap: 2px; }
   .rows span { max-width: none; text-align: left; }
 }
+/* Short and very narrow phones: the buttons stay on the first screen, and my email stays inside the card */
+@media (max-width: 600px) and (max-height: 700px) {
+  .hero-tile { height: 38cqw; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .flow-dot, .flow-ring { display: none; }
