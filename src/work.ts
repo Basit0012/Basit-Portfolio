@@ -4,6 +4,8 @@ export type Story = {
   /** Whose work it is. */
   role: string
   numbers: [value: string, meaning: string][]
+  /** For a game, the idea behind it. */
+  problem: string[]
   hard: { title: string; text: string[] }
   choices: [what: string, why: string][]
   /** The first one is the big picture at the top. */
