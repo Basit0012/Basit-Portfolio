@@ -457,7 +457,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .project.is-green { background: var(--green); }
 .project { position: relative; }
 .project h3 a { text-decoration: none; }
-.project h3 a::after { content: ''; position: absolute; inset: 0; }
+.project h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
 .project h3 { font: 400 36px/1.08 var(--display); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
 .project > p { font-size: 15px; line-height: 1.5; }
 .project h3 + p { margin-top: 10px; font-weight: 550; }
