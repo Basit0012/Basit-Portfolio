@@ -54,7 +54,8 @@ h1:focus { outline: none; }
 :root[data-theme='dark'] :is(.hero, footer) .button { background: var(--yellow); color: #17171a; }
 :root[data-theme='dark'] :is(.hero, footer) .button:hover { background: #ffc53d; }
 
-/* The first screen: my name as large as it goes, and me in front of it */
+/* The first screen, on two columns: my name and my photo in a tile as tall as its letters, then the words under each.
+   The numbers trim Anton's own space around capitals, so the letters themselves touch the edges. */
 .hero { padding: 120px 0 clamp(40px, 5vw, 64px); }
 .hero > .wrap { container-type: inline-size; }
 .hero-grid { --name: max(150px, min(34cqw, (100svh - 350px) / 0.86)); --cap: calc(var(--name) * 0.86); display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: clamp(24px, 3cqw, 36px) 24px; }
