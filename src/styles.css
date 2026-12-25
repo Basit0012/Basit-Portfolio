@@ -595,6 +595,7 @@ article + footer { padding-top: 72px; }
 /* Short and very narrow phones: the buttons stay on the first screen, and my email stays inside the card */
 @media (max-width: 600px) and (max-height: 700px) {
   .hero-tile { height: 38cqw; }
+  .hero-say { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
