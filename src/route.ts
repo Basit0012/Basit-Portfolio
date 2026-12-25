@@ -70,4 +70,8 @@ export function startRouter() {
     e.preventDefault()
     navigate(link.href, link.closest<HTMLElement>('[data-sheet]') ?? undefined)
   })
+  addEventListener('popstate', (e) => {
+    const path = tidy(location.pathname)
+    if (path !== current) show(path, 'back', e.state?.y ?? 0, location.hash.slice(1))
+  })
 }
