@@ -111,6 +111,10 @@ export default function Call({ onClose }: { onClose: () => void }) {
             <label>Email<input name="email" type="email" autoComplete="email" required maxLength={120} /></label>
             <label><span>What’s it about? <i>Optional</i></span><textarea name="about" rows={3} maxLength={600} /></label>
             {wrong && <p className="call-wrong" role="alert">{wrong}</p>}
+            <div className="call-do">
+              <button type="submit" className="button" aria-disabled={busy}>{busy ? 'Booking…' : 'Book it'}</button>
+              <button type="button" className="button is-quiet" onClick={() => { setTime(''); setWrong('') }}>Change time</button>
+            </div>
           </form>
       </div>
     </dialog>
