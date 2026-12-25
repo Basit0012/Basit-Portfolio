@@ -61,3 +61,11 @@ export const Ring = (place: Place) => (
   </>
 )
 
+/** The scrambled cube. Press it and it solves itself. */
+export function Cube(place: Place) {
+  const [solved, setSolved] = useState(false)
+  const box = useRef<HTMLButtonElement>(null)
+  }
+  return (
+}
+
