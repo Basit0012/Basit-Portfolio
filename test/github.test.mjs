@@ -50,3 +50,13 @@ test('a day without its tooltip is zero, not a crash', () => {
   const page = calendar({ 2: ['5 contributions', 1] }).replace(/<tool-tip for="day-2".*?<\/tool-tip>/, '')
   assert.equal(readCalendar(page).days[2][1], 0)
 })
+
+test('a page with too few days is refused, so a half-read year is never shown', () => {
+  assert.throws(() => readCalendar(calendar({}, 120)), /changed its calendar/)
+  assert.throws(() => readCalendar('<html></html>'), /changed its calendar/)
+})
+
+test('forks are left out', async () => {
+  answer([repo(), repo({ name: 'two', fork: true })])
+  assert.deepEqual((await readGithub()).repos.map((r) => r.name), ['one'])
+})
