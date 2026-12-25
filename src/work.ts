@@ -167,7 +167,9 @@ export const stories: Record<string, Story> = {
         'It can still happen. Press R and you’re back at the last gate, the right way up.',
       ],
     },
-    choices: [],
+    choices: [
+      ['Parts that don’t know each other', 'The lava only announces that it did damage. The screen listens and shows the warning, so either can change without breaking the other.'],
+    ],
     shots: [],
     missing: [],
   },
