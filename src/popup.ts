@@ -21,10 +21,16 @@ export function usePopup() {
     const press = (e: PointerEvent) => {
       if (!box.current!.contains(e.target as Node)) setOpen(false)
     }
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (box.current!.contains(document.activeElement)) box.current!.querySelector('button')!.focus()
+      setOpen(false)
+    }
     addEventListener('pointerdown', press)
     addEventListener('keydown', key)
     return () => {
       removeEventListener('pointerdown', press)
+      removeEventListener('keydown', key)
     }
   }, [open])
 
