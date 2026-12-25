@@ -83,6 +83,7 @@ function Pushable() {
           {letter}
         </span>
       ))}
+      <b className="end-king"><img src="/media/props/king.webp" alt="" width="875" height="208" loading="lazy" decoding="async" draggable={false} /></b>
     </p>
   )
 }
