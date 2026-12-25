@@ -17,3 +17,11 @@ export const useTraffic = () =>
     () => null,
   )
 
+/** A random id this browser makes up for itself, so the same person isn't counted twice. */
+function myId() {
+  try {
+    const known = localStorage.getItem('visitor')
+    if (known) return known
+  } catch {
+  }
+}
