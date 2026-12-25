@@ -34,4 +34,8 @@ export function usePopup() {
     }
   }, [open])
 
+  return {
+    open,
+    close: () => setOpen(false),
+  }
 }
