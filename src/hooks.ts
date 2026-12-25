@@ -27,6 +27,13 @@ export function travelTo(top: number) {
   else scrollTo({ top })
 }
 
+/** Stops the page behind a dialog from scrolling. */
+export function lockScroll(locked: boolean) {
+  document.documentElement.style.overflow = locked ? 'hidden' : ''
+  if (locked) lenis?.stop()
+  else lenis?.start()
+}
+
 /** The id of the section being read, for the menu. */
 export function useCurrentSection(ids: string[]) {
   const [current, setCurrent] = useState('')
