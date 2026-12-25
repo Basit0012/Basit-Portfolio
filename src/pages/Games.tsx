@@ -1,5 +1,6 @@
 import { Prop } from '../Big'
 import { games } from '../data'
+import { Pad } from '../Pad'
 import { Band } from '../parts'
 import { shown, Tile, Tiles } from '../Tile'
 
@@ -20,6 +21,7 @@ export const Games = () => (
     </Band>
     <div className="wrap first">
       <Tiles>{order.map((g) => <Tile key={g.slug} of={shown(g.slug)} shape={shapes[games.indexOf(g)]} watch heading="h2" />)}</Tiles>
+      <Pad />
     </div>
   </>
 )
