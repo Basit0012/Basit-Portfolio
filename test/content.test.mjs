@@ -82,3 +82,7 @@ test('the camera starts above the ground and leaves some room', () => {
 test('no two neighbours on the stage share a colour', () => {
   models.forEach((m, i) => i && assert.notEqual(m.colour, models[i - 1].colour, m.id))
 })
+
+test('every scene on the wall has its clip', () => {
+  for (const s of scenes) there(`/media/sims/${s.file}.mp4`)
+})
