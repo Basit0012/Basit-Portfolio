@@ -29,3 +29,7 @@ test('no box stands alone', () => {
     for (const s of steps) assert.ok(joined.has(s.id), `${name}: ${s.name}`)
   })
 })
+
+test('every diagram has one place to start', () => {
+  each(({ steps, links }, name) => assert.equal(steps.filter((s) => !links.some(([, to]) => to === s.id)).length, 1, name))
+})
