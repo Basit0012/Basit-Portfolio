@@ -86,3 +86,7 @@ test('no two neighbours on the stage share a colour', () => {
 test('every scene on the wall has its clip', () => {
   for (const s of scenes) there(`/media/sims/${s.file}.mp4`)
 })
+
+test('every scene on the wall has a still picture', () => {
+  for (const s of scenes) there(`/media/sims/${s.file}.webp`)
+})
