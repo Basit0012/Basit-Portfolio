@@ -818,6 +818,7 @@ h2 + p + .call-zone { margin-top: auto; }
   .project { padding: 20px 16px; }
   .project h3 { font-size: 28px; }
   .list li > button { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 10px 0; }
+  .list .is-open > button { padding-right: 16px; padding-left: 16px; }
   .list li > button span:last-child { display: none; }
   .preview-body { padding: 20px 16px; }
   .film-name b { font-size: 28px; }
