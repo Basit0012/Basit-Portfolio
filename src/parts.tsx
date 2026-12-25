@@ -37,6 +37,18 @@ export function Title({ children, className }: { children: string; className?: s
   )
 }
 
+/** The top of a section's page: its own colour, its name, and one sentence. */
+export const Band = ({ title, count, colour, children }: { title: string; count?: number; colour: Colour; children: ReactNode }) => (
+  <header className={`band field is-${colour}`}>
+    <div className="wrap">
+      <div className="band-title">
+        <Title>{title}</Title>
+      </div>
+      <p>{children}</p>
+    </div>
+  </header>
+)
+
 export const Contacts = () => (
   <ul className="links">
     <li><Out href={links.github}><GithubIcon />GitHub</Out></li>
