@@ -134,7 +134,9 @@ export const stories: Record<string, Story> = {
     ],
     hard: {
       title: 'Knowing whether you can see it',
-      text: [],
+      text: [
+        'The Observer walks only while you can’t see it, and vanishes when you look straight at it. That only works if the game really knows what’s on your screen.',
+      ],
     },
     choices: [],
     shots: [],
