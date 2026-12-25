@@ -124,3 +124,7 @@ test('every game’s clip and gameplay video are there', () => {
 test('every game’s cover is described', () => {
   for (const g of games) assert.ok(g.alt?.length > 20, g.slug)
 })
+
+test('the silent clips on the cards stay under half a megabyte', () => {
+  for (const g of games) if (g.clip) assert.ok(kilobytes(g.clip) < 512, g.clip)
+})
