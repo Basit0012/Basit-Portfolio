@@ -3,6 +3,7 @@ import type { Github } from '../live'
 import { Out, Title, useWatch } from '../parts'
 import { stories } from '../work'
 
+const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 /** One project or game, told in full. */
 export function Work({ of: w, github }: { of: Project | Game; github: Github }) {
@@ -11,6 +12,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
   const place = all.indexOf(w)
   const home = game ? '/games' : '/projects'
   const { role, numbers, hard, choices, shots: [first, ...shots], missing } = stories[w.slug]
+  const updated = github.repos.find((r) => w.code?.split('/')[4] === r.name)?.pushed
 
   return (
     <article>
@@ -22,6 +24,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
             <p>{w.what}</p>
             <div>
               <p>{role}</p>
+              {updated && <p>Code last changed {date.format(new Date(updated))}</p>}
             </div>
           </div>
         </div>
