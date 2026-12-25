@@ -10,6 +10,7 @@ A short home page, and a page of its own for each section, project and game. Bui
 
 - The list of pages, with the title and description of each: `src/pages.tsx`. The pages themselves: `src/pages/`
 - Moving between pages, the opening animation and the Back button: `src/route.ts`
+- The long story of each project and game (numbers, the hard part, choices, pictures, what's missing): `src/work.ts`, pictures in `public/media/work/`
 - Projects, games, 3D models, links and certificates: `src/data.ts`. The project list and its previews are made from the same file.
 - The project diagrams: `src/Flow.tsx` draws them, the steps are in `src/data.ts`
 - The list you can point at: `src/ProjectList.tsx`. Sounds: `src/sound.ts`
