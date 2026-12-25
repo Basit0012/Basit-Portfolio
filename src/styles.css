@@ -113,7 +113,6 @@ h1:focus { outline: none; }
   .pick { box-shadow: 0 -10px 30px -12px rgb(0 0 0 / 0.35); }
 }
 
-.door > span:last-child { font-size: 16px; line-height: 1.4; }
 .door > span > b:only-of-type { display: block; }
 .door > span:last-child b { font: 400 clamp(40px, 4.4vw, 64px)/1.1 var(--display); text-transform: uppercase; }
 .doors { padding-top: clamp(72px, 9vw, 112px); }
@@ -126,6 +125,7 @@ h1:focus { outline: none; }
 .door:hover :is(img, .clip) { scale: 1.04; }
 .door-count { padding: 0 10px; font-size: 17px; font-weight: 550; line-height: 1.35; }
 .door-count b { display: block; font: 400 clamp(72px, 8.4vw, 124px)/1.2 var(--display); }
+.door-name { padding: 16px 10px 10px; font-size: 16px; line-height: 1.4; }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
