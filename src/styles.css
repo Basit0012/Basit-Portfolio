@@ -701,6 +701,9 @@ footer .facts > div { min-height: 58px; padding: 8px 0; grid-template-columns: 1
 footer .facts .links { gap: 0 22px; }
 footer .facts .links a { min-height: 40px; color: inherit; font-size: 17px; }
 footer .facts .links a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* My name, rising out of the bottom edge of the page. The letters are outlines until someone touches them. */
+.end-stand { container-type: inline-size; }
 article + footer { padding-top: 72px; }
 
 .player { width: min(100vw - 32px, 960px); max-width: none; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: hidden; }
