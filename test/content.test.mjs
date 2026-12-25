@@ -1,0 +1,25 @@
+// The words, links and files of the site: nothing missing, nothing private, nothing pointing nowhere.
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { test } from 'node:test'
+import { load } from './load.mjs'
+
+const data = await load('/src/content/data.ts')
+const { stories } = await load('/src/content/work.ts')
+const { cases, certificates, cvs, extra, film, games, hiddenRepos, links, models, more, projects, scenes, skills } = data
+const file = (path) => new URL(`../public${path}`, import.meta.url)
+const there = (path) => assert.ok(existsSync(file(path)), `${path} is missing`)
+const once = (list) => assert.deepEqual(list, [...new Set(list)])
+const kilobytes = (path) => statSync(file(path)).size / 1024
+const words = readdirSync(new URL('../src/content', import.meta.url)).filter((f) => f.endsWith('.ts')).map((f) => readFileSync(new URL(`../src/content/${f}`, import.meta.url), 'utf8')).join('\n')
+const slugs = [...cases, ...games].map((w) => w.slug)
+/** The header of a GLB file, and the JSON inside it. */
+const glb = (path) => {
+  const bytes = readFileSync(file(path))
+  return { mark: bytes.toString('latin1', 0, 4), version: bytes.readUInt32LE(4), length: bytes.readUInt32LE(8), size: bytes.length, json: JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12))) }
+}
+const turnable = models.filter((m) => m.file)
+
+test('every model has its 3D file', () => {
+  for (const m of turnable) there(m.file)
+})

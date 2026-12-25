@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/snapshot.mjs && tsc --noEmit && vite build && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:build": "node --test \"test/built/*.test.mjs\""
   },
   "dependencies": {
     "@fontsource-variable/host-grotesk": "^5.3.1",
