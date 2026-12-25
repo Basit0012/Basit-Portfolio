@@ -31,6 +31,7 @@ function write(page, file) {
   ].filter(Boolean)
   let text = shell
   text = swap(text, /<title>.*?<\/title>/, `<title>${safe(page.title)}</title>`)
+  text = swap(text, /<meta name="description" content=".*?" \/>/, `<meta name="description" content="${safe(page.description)}" />`)
   text = swap(text, /<\/head>/, `  ${head.join('\n    ')}\n  </head>`)
   text = swap(text, /<div id="root"><\/div>/, `<div id="root">${html(page)}</div>`)
   if (!text.includes('<h1')) throw new Error(`${page.path} was not written into ${file}`)
