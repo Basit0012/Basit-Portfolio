@@ -32,8 +32,8 @@ export function Projects({ github }: { github: Github }) {
   const fresh = newRepos(github)
   return (
     <>
-        Four have their own story: what they do, the part that was hard, and what’s still missing. The rest are in the list below.
       <Band title="Projects" on={things} count={[cases.length + games.length + more.length + fresh.length, 'projects']} colour="orange">
+        Nine come with a case study: the problem, what I built, the part that was hard, and what’s still missing.
       </Band>
       <div className="wrap">
         <Ride title="The main four" count={projects.length}>
