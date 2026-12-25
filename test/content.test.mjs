@@ -74,3 +74,7 @@ test('the pictures shown before the 3D are light, under 120 KB', () => {
 test('every model is described for people who can’t see it', () => {
   for (const m of models) assert.ok(m.alt.length > 20, m.id)
 })
+
+test('the camera starts above the ground and leaves some room', () => {
+  for (const m of models) assert.ok(m.height > 0 && m.height < Math.PI / 2 && m.room > 0.5 && m.room <= 1, m.id)
+})
