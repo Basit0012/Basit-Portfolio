@@ -88,3 +88,19 @@ test('no token means no Authorization header', async () => {
   await readGithub()
   for (const call of asked.mock.calls) assert.ok(!call.arguments[1].headers.Authorization)
 })
+
+test('a token goes to GitHub’s API and nowhere else', async () => {
+  process.env.GITHUB_TOKEN = 'secret-token'
+  const asked = answer([])
+  await readGithub()
+  for (const { arguments: [url, { headers }] } of asked.mock.calls) {
+    assert.equal(headers.Authorization, new URL(url).host === 'api.github.com' ? 'Bearer secret-token' : undefined, url)
+  }
+})
+
+test('the site’s own address answers with the year, kept for an hour', async () => {
+  answer([repo()])
+  const said = await GET()
+  assert.equal(said.status, 200)
+  assert.match(said.headers.get('cache-control'), /s-maxage=3600/)
+})
