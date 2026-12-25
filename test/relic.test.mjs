@@ -81,3 +81,7 @@ test('the ground dips where the pond is', () => {
   const mirrored = ground[line(-pond.z) * GRID + line(-pond.x)] // as far from the middle, on dry land
   assert.ok(inside < mirrored - 0.5)
 })
+
+test('there are three relics to find', () => {
+  assert.equal(relics.length, 3)
+})
