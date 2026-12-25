@@ -517,9 +517,8 @@ article + footer { padding-top: 72px; }
   .pick-number { margin-top: 0; }
   .pick-shot { aspect-ratio: 16 / 10; margin: 0 0 0 24px; }
   .split > h2 { position: static; }
-  .door { aspect-ratio: 16 / 11; }
-  .door.is-plain { aspect-ratio: auto; gap: 40px; }
   .doors > div { grid-template-columns: 1fr; }
+  .door-top:has(.door-count) { aspect-ratio: auto; padding: 14px 0 10px; }
   .games { gap: 48px; }
   .project-cards, .film { grid-template-columns: 1fr; }
   .demo { grid-template-columns: 1fr; }
