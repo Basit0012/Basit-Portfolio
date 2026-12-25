@@ -202,3 +202,7 @@ test('my own links are all secure', () => {
 test('every CV on offer is there, in both designs', () => {
   for (const c of cvs) for (const path of [c.href, c.plain]) there(path)
 })
+
+test('the CV files are real PDFs', () => {
+  for (const c of cvs) for (const path of [c.href, c.plain]) assert.equal(readFileSync(file(path)).toString('latin1', 0, 5), '%PDF-')
+})
