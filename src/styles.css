@@ -678,7 +678,7 @@ h2 { margin-bottom: 28px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--display)
 .stage-picks button:hover { color: #fff; }
 .stage-picks button[aria-checked='true'] { color: var(--black); }
 .stage-picks button:focus-visible { outline-color: #ffd36b; outline-offset: -3px; border-radius: 22px; }
-.stage-picks a { display: flex; align-items: center; min-height: 44px; }
+.stage-picks a { display: flex; align-items: center; min-height: 44px; padding: 0 18px; }
 .stage-marker { position: absolute; top: 0; left: 0; border-radius: 22px; background: #fff; transition: translate 0.4s var(--out), width 0.4s var(--out); }
 .stage + .card-links, .film + .card-links { margin-top: 12px; }
 
