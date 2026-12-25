@@ -119,16 +119,14 @@ h1:focus { outline: none; }
 .door > span:last-child { font-size: 16px; line-height: 1.4; }
 .door > span > b:only-of-type { display: block; }
 .door > span:last-child b { font: 400 clamp(40px, 4.4vw, 64px)/1.1 var(--display); text-transform: uppercase; }
-.door.is-green { background: var(--green); color: #17171a; }
 .door.is-green img { inset: 0 0 24%; height: 76%; object-fit: contain; }
 .door.is-green::before { display: none; }
-.door.is-plain { flex-direction: column; align-items: start; justify-content: space-between; background: var(--blue); color: #17171a; }
 .door-count { font-size: 17px; font-weight: 550; line-height: 1.35; }
 .door-count b { font: 400 clamp(72px, 8.4vw, 124px)/1 var(--display); }
 .doors { padding-top: clamp(72px, 9vw, 112px); }
 .doors h2 { margin-bottom: 24px; }
 .doors > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.door { display: flex; flex-direction: column; }
+.door { display: flex; flex-direction: column; padding: 14px; border-radius: 24px; background: var(--own); color: #17171a; text-decoration: none; }
 
 /* The top of a section's page */
 .band { padding: 128px 0 clamp(36px, 5vw, 64px); }
