@@ -213,6 +213,7 @@ export const stories: Record<string, Story> = {
     numbers: [
       ['8 m', 'and the guardian starts chasing you'],
       ['3', 'relics to find'],
+      ['2', 'HLSL shaders, for the water and the relics'],
     ],
     hard: {
       title: 'Finding a way across an island that didn’t exist a second ago',
