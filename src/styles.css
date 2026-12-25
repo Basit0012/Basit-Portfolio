@@ -146,6 +146,7 @@ h1:focus { outline: none; }
 .visit-card > p { padding: 0 0 10px; color: var(--ink); font-weight: 600; }
 .visit-card dl > div { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; font-weight: 450; }
 .visit-card dt { color: var(--soft); }
+.visit-card dd { font-weight: 650; font-variant-numeric: tabular-nums; }
 
 /* The three to see first. Each one slides over the one before it. */
 .picks.wrap { padding-top: clamp(56px, 7vw, 88px); }
