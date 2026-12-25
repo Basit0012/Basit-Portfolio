@@ -34,4 +34,13 @@ export default function Call({ onClose }: { onClose: () => void }) {
   const [wrong, setWrong] = useState('')
   const [lost, setLost] = useState(false)
 
+  const read = async (known?: Kind) => {
+    setLost(false)
+    try {
+      const k = known ?? (await readKind())
+      setKind(k)
+    } catch {
+      setLost(true)
+    }
+  }
 }
