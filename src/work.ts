@@ -155,7 +155,9 @@ export const stories: Record<string, Story> = {
 
   'magma-ridge': {
     role: 'University project, with AI coding help',
-    numbers: [],
+    numbers: [
+      ['7', 'gates to drive through'],
+    ],
     hard: {
       title: 'Keeping a tall 4×4 on its wheels',
       text: [],
