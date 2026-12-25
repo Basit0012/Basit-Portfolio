@@ -271,7 +271,7 @@ section[id] h2 { margin-bottom: 28px; font: 400 72px/1 var(--display); letter-sp
 @media (min-width: 701px) and (min-height: 700px) and (prefers-reduced-motion: no-preference), (min-width: 1000px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
   .ride { margin-top: 0; }
   .ride {
-    --card: min(560px, 78vw); --edge-gap: max(28px, (100vw - 1040px) / 2); --go: calc(var(--n) * var(--card) + (var(--n) - 1) * 16px + 2 * var(--edge-gap) - 100vw);
+    --card: min(560px, 78vw); --edge-gap: max(28px, (100vw - var(--page)) / 2); --go: calc(var(--n) * var(--card) + (var(--n) - 1) * 16px + 2 * var(--edge-gap) - 100vw);
     height: calc(100svh + var(--go)); width: 100vw; margin-left: calc(50% - 50vw); view-timeline: --ride block;
   }
   .ride-hold { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; padding: clamp(84px, 12svh, 128px) 0 24px; overflow: clip; }
