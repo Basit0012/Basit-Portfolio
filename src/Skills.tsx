@@ -13,7 +13,7 @@ export function Skills() {
       {skills.map(([name, list, figure]) => (
         <li key={name}>
           <div className="figure" aria-hidden="true">{near && <Suspense><Figure of={figure} /></Suspense>}</div>
-          <h4>{name}</h4>
+          <h3>{name}</h3>
           <p>{list}</p>
         </li>
       ))}

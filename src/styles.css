@@ -476,7 +476,7 @@ section .list-head h2 { margin: 0; }
 
 .prose { max-width: 64ch; }
 .skills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
-.skills h4 { margin: 12px 0 2px; font-size: 16px; font-weight: 600; }
+.skills h3 { margin: 12px 0 2px; font-size: 16px; font-weight: 600; }
 .skills p { color: var(--soft); font-size: 14px; line-height: 1.5; }
 .figure { --hairline-plate: var(--card); aspect-ratio: 1; display: grid; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
 
@@ -514,7 +514,7 @@ footer a { display: inline-block; padding: 4px 0; font-weight: 600; }
   .skills { grid-template-columns: 1fr; gap: 20px; }
   .skills li { display: grid; grid-template-columns: 96px 1fr; gap: 0 16px; align-content: center; }
   .figure { grid-row: span 2; padding: 4px; }
-  .skills h4 { align-self: end; margin: 0; }
+  .skills h3 { align-self: end; margin: 0; }
 }
 @media (max-width: 700px) {
   .island { width: min(100% - 32px, 340px); gap: 0; }
