@@ -75,7 +75,9 @@ export const stories: Record<string, Story> = {
 
   delvo: {
     role: 'Built alone',
-    numbers: [],
+    numbers: [
+      ['3', 'ways to answer: from memory, the web or your files'],
+    ],
     hard: {
       title: 'Sources that can’t be made up',
       text: [],
