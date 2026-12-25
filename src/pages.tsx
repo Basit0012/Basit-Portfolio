@@ -53,3 +53,5 @@ export const missing: Page = {
   path: '/404', title: 'Page not found', description: 'This page does not exist.',
   draw: () => <Band title="Lost" colour="yellow">There’s no page at this address. It may have moved. <a href="/">Go to the home page</a> or <a href="/projects">see my projects</a>.</Band>,
 }
+
+export const pageAt = (path: string) => pages.find((p) => p.path === path) ?? missing
