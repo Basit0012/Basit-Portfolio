@@ -39,3 +39,8 @@ test('a script in place of an id is turned away', () => {
   assert.equal(readVisit({ id: '<script>alert(1)</script>' }), null)
   assert.equal(readVisit({ id: "redis.call('FLUSHALL')" }), null)
 })
+
+test('a page counts as opened only when it says exactly that', () => {
+  assert.equal(readVisit({ id: one, opened: true }).opened, true)
+  for (const opened of ['true', 1, {}]) assert.equal(readVisit({ id: one, opened }).opened, false)
+})
