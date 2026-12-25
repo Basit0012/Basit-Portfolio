@@ -1,4 +1,11 @@
+import { type ReactNode } from 'react'
 import { useSmoothScroll } from './hooks'
+
+const Out = ({ href, children, label }: { href: string; children: ReactNode; label?: string }) => (
+  <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
+    {children}
+  </a>
+)
 
 export function App() {
   useSmoothScroll()
