@@ -20,3 +20,6 @@ export const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone
 /** How far ahead a call can be booked, in days. */
 export const AHEAD = 28
 
+/** An answer from cal.com that the visitor can do something about. */
+export class Refused extends Error {}
+
