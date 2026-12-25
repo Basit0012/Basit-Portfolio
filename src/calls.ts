@@ -44,5 +44,7 @@ type CalKind = { slug: string; lengthInMinutes: number; hidden?: boolean; locati
 
 export async function readKind(): Promise<Kind> {
   if (practice) return { slug: '30min', minutes: 30, where: 'Google Meet' }
+  const all = await ask<CalKind[]>(`/event-types?username=${encodeURIComponent(links.call)}`, '2024-06-14')
+  const shown = all.filter((k) => !k.hidden)
 }
 
