@@ -209,6 +209,7 @@ h1:focus { outline: none; }
 @media (min-width: 861px) {
   .tile.is-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); min-height: min(600px, 78svh); }
   .is-wide .tile-shot { order: 1; aspect-ratio: auto; min-height: 100%; margin: clamp(24px, 5vw, 64px) 0 0; border-radius: 18px 0 0; }
+  .is-wide .tile-shot :is(img, video) { position: absolute; inset: 0; }
 }
 
 /* The top of a section's page */
