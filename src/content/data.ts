@@ -282,6 +282,10 @@ export const models: Model[] = [
     id: 'table', name: 'Table and chairs', alt: 'A walnut dining table set for two: white plates with gold rims, forks, knives and spoons, a vase of tulips, and two chairs with linen seats', file: '/media/3d/table.glb', poster: '/media/3d/table.webp',
     baked: { light: '/media/3d/table-light.webp', shadow: '/media/3d/table-shadow.webp' }, colour: 'green', from: 0.9, height: 0.5, room: 0.7, cruise: 0.16,
   },
+  {
+    id: 'house', name: 'House', alt: 'A timber-framed house at dusk on a small floating island, with lit windows, a picket fence, pine trees and smoke rising from the chimney', file: '/media/3d/house.glb', poster: '/media/3d/house.webp',
+    baked: { light: '/media/3d/house-light.webp', shadow: '/media/3d/house-shadow.webp' }, smoke: [-1.32, 3.3, 2.15], colour: 'blue', from: 0.62, height: 0.36, room: 0.66, cruise: 0.16,
+  },
 ]
 
 /** My practice scenes on a loop. The same pictures, names and order as in the blender-3d-models repo. Two small ones share a column. */
