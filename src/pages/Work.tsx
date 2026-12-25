@@ -35,6 +35,9 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
               </p>
             </div>
           </div>
+          <dl className="numbers">
+            {numbers.map(([value, meaning]) => <div key={meaning}><dt>{value}</dt><dd>{meaning}</dd></div>)}
+          </dl>
         </div>
       </header>
 
