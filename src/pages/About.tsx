@@ -1,12 +1,15 @@
+import { Prop } from '../Big'
 import { Contributions, Count } from '../Contributions'
 import { certificates, links } from '../data'
 import type { Github } from '../live'
 import { Band, Contacts, Out } from '../parts'
 import { Skills } from '../Skills'
 
+const things = { 3: <Prop name="3d/table" size={[1040, 541]} tall={0.52} x={-0.08} y={-0.05} deep={1.4} /> }
+
 export const About = ({ github }: { github: Github }) => (
   <>
-    <Band title="About" colour="blue">
+    <Band title="About" on={things} colour="blue">
       I like the part where things go wrong: two people pressing the button at once, a certificate someone edited, an enemy that loses
       sight of you.
     </Band>
