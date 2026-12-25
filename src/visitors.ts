@@ -39,5 +39,11 @@ export function countMe() {
   const say = async () => {
     clearTimeout(timer)
     if (off || document.hidden) return
+    const first = opened
+    opened = false
+    try {
+      const r = await fetch('/api/visitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, opened: first }) })
+    } catch {
+    }
   }
 }
