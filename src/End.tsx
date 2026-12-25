@@ -1,92 +1,28 @@
-import { useEffect, useRef, type PointerEvent } from 'react'
+import { lazy, Suspense } from 'react'
+import Magnet from './borrowed/Magnet'
 import { canBook } from './calls'
 import { links } from './data'
 import { Accounts, Clock, Fact, Facts } from './Facts'
 import { useCall } from './parts'
-import { wantsLess } from './screen'
+import { useNear, wantsLess } from './screen'
 import { shown } from './Tile'
 
-const letters = [['B', 'orange'], ['A', 'yellow'], ['S', 'red'], ['I', 'green'], ['T', 'blue']] as const
+const Name = lazy(() => import('./Name'))
 
-/** My name, at the end of every page. Push a letter: it lights up, leans, bumps the ones beside it, and stands up again. */
-function Pushable() {
-  const name = useRef<HTMLParagraphElement>(null)
-  const push = useRef((_letter: number, _lean: number, _hop: number) => {})
-
-  useEffect(() => {
-    if (wantsLess()) return
-    const all = [...name.current!.querySelectorAll('span')].map((el) => ({ el: el as HTMLElement, lean: 0, turn: 0, up: 0, rise: 0 }))
-    const king = name.current!.querySelector('img')!.parentElement!
-    let frame = 0
-    let last = 0
-    const move = (time: number) => {
-      const passed = Math.min(0.032, last ? (time - last) / 1000 : 0.016)
-      last = time
-      let moving = false
-      // Small steps, so the springs behave the same on a slow screen
-      for (let t = 0; t < 4; t++) {
-        const dt = passed / 4
-        for (const l of all) {
-          l.turn += (-190 * l.lean - 7.5 * l.turn) * dt
-          l.lean += l.turn * dt
-          l.rise += (-260 * l.up - 11 * l.rise) * dt
-          l.up += l.rise * dt
-        }
-      }
-      for (const l of all) {
-        const still = Math.abs(l.lean) < 0.03 && Math.abs(l.turn) < 0.5 && Math.abs(l.up) < 0.0005 && Math.abs(l.rise) < 0.01
-        if (still) l.lean = l.turn = l.up = l.rise = 0
-        else moving = true
-        l.el.style.transform = still ? '' : `translateY(${(-l.up).toFixed(4)}em) rotate(${l.lean.toFixed(2)}deg)`
-      }
-      // The king lies across the last two letters, so it goes wherever they push it
-      const [i, t] = all.slice(-2)
-      king.style.transform = i.up || t.up || i.lean || t.lean ? `translateY(${(-Math.max(i.up, t.up, 0) * 1.25 - Math.abs(i.lean + t.lean) * 0.0016).toFixed(4)}em) rotate(${((i.up - t.up) * 60 + (i.lean + t.lean) * 0.35).toFixed(2)}deg)` : ''
-      frame = moving ? requestAnimationFrame(move) : 0
-      if (!moving) last = 0
-    }
-    push.current = (letter, lean, hop) => {
-      all.forEach((l, i) => {
-        const share = [1, 0.38, 0.12][Math.abs(i - letter)] ?? 0
-        l.turn = Math.max(-230, Math.min(230, l.turn + lean * share))
-        l.rise = Math.min(1.6, l.rise + hop * share)
-      })
-      frame ||= requestAnimationFrame(move)
-    }
-    return () => cancelAnimationFrame(frame)
-  }, [])
-
-  const light = (el: HTMLElement, touch: boolean) => {
-    el.classList.add('is-lit')
-    clearTimeout(Number(el.dataset.off))
-    // A finger has no hover, so a tapped letter goes out by itself
-    if (touch) el.dataset.off = String(setTimeout(() => el.classList.remove('is-lit'), 700))
-  }
-  const over = (i: number) => (e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse') return
-    light(e.currentTarget, false)
-    const { left, width } = e.currentTarget.getBoundingClientRect()
-    // Which side the push comes from, and harder when the mouse is faster
-    push.current(i, (e.clientX < left + width / 2 ? 1 : -1) * (130 + Math.min(100, Math.abs(e.movementX) * 3)), 0)
-  }
-
-  return (
-    <p ref={name} className="end-name" aria-hidden="true">
-      {letters.map(([letter, colour], i) => (
-        <span
-          key={letter}
-          style={{ '--lit': `var(--${colour})` } as React.CSSProperties}
-          onPointerEnter={over(i)}
-          onPointerLeave={(e) => e.pointerType === 'mouse' && e.currentTarget.classList.remove('is-lit')}
-          onPointerDown={(e) => { light(e.currentTarget, e.pointerType !== 'mouse'); push.current(i, 0, 1.25) }}
-        >
-          {letter}
-        </span>
-      ))}
+/** My name, at the end of every page. It stands still until you are near it, then the springs arrive (Name.tsx). */
+function Stand() {
+  const [ref, near] = useNear<HTMLDivElement>()
+  const still = (
+    <p className="end-name" aria-hidden="true">
+      {[...'BASIT'].map((letter) => <span key={letter}>{letter}</span>)}
       <b className="end-king"><img src="/media/props/king.webp" alt="" width="875" height="208" loading="lazy" decoding="async" draggable={false} /></b>
     </p>
   )
+  return <div className="wrap end-stand" ref={ref}>{near && !wantsLess() ? <Suspense fallback={still}><Name /></Suspense> : still}</div>
 }
+
+/** A button that leans towards the mouse when it comes close. */
+const Drawn = ({ children }: { children: React.ReactNode }) => <Magnet padding={70} magnetStrength={3} maxOffset={14}>{children}</Magnet>
 
 export function End() {
   const call = useCall()
@@ -96,8 +32,8 @@ export function End() {
         <div className="end-ask">
           <p className="footer-ask">Convinced yet?</p>
           <div className="footer-do">
-            <a className="button" href={`mailto:${links.email}`}>Email me</a>
-            {canBook && <button type="button" className="button is-quiet" onClick={call}>Book a call</button>}
+            <Drawn><a className="button" href={`mailto:${links.email}`}>Email me</a></Drawn>
+            {canBook && <Drawn><button type="button" className="button is-quiet" onClick={call}>Book a call</button></Drawn>}
           </div>
         </div>
         <Facts>
@@ -111,7 +47,7 @@ export function End() {
           <Fact name="Elsewhere"><Accounts /></Fact>
         </Facts>
       </div>
-      <div className="wrap end-stand"><Pushable /></div>
+      <Stand />
     </footer>
   )
 }
