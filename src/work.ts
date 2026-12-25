@@ -92,7 +92,9 @@ export const stories: Record<string, Story> = {
       ['You see it working', 'Answers arrive over a WebSocket as they’re written, with a line that says when it’s searching.'],
       ['Tests without the real model', 'They use a stand-in model and a database in memory, so they need no key and cost nothing to run.'],
     ],
-    shots: [],
+    shots: [
+      shot('delvo-home', 'Delvo’s start page: Ask a hard question. Read the sources', 'The start page'),
+    ],
     missing: [],
   },
 }
