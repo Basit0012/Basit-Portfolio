@@ -237,3 +237,7 @@ test('repos already on the page don’t show up again as new ones', () => {
 test('no two lines in the project list have the same name', () => {
   once([...projects, ...games, ...extra, ...more].map((p) => p.name))
 })
+
+test('every skill group names at least three things', () => {
+  for (const [name, list] of skills) assert.ok(list.split(', ').length >= 3, name)
+})
