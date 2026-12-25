@@ -13,6 +13,7 @@ export const Home = ({ github }: { github: Github }) => (
         <p className="hero-say">I build <Circled>web systems</Circled> that hold up when someone pushes on them, and games in Unity.</p>
         <p className="hero-do">
           <a className="button" href="/projects">See my work</a>
+          <a className="open" href={`mailto:${links.email}?subject=Internship`}>Open to internships</a>
         </p>
       </div>
     </header>
