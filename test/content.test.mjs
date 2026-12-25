@@ -215,3 +215,7 @@ test('no certificate file is online without being listed', () => {
   const listed = certificates.map((c) => c.href)
   for (const f of readdirSync(file('/certificates/'))) assert.ok(listed.includes(`/certificates/${f}`), f)
 })
+
+test('every certificate says who gave it and when', () => {
+  for (const c of certificates) assert.match(c.by, /\w+.*20\d\d$/, c.name)
+})
