@@ -175,6 +175,7 @@ export const stories: Record<string, Story> = {
     shots: [
       { src: '/media/magma-lava.webp', alt: 'A narrow valley with a pool of lava across the path', says: 'The lava crossing' },
       shot('magma-gate', 'The 4x4 driving through the first yellow gate toward a glowing canyon', 'The first gate, with the canyon ahead'),
+      shot('magma-glow', 'The 4x4 beside a lava pool with a red damage warning on the screen', 'Too close to the lava'),
     ],
     missing: [],
   },
