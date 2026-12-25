@@ -213,6 +213,10 @@ export function App() {
           </ul>
         </section>
       </main>
+
+      <footer>
+        <p>Want to work together? <a href={`mailto:${links.email}`}>Email me</a></p>
+      </footer>
       <Player watch={watching} onClose={() => setWatching(null)} />
     </>
   )
