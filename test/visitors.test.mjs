@@ -53,3 +53,7 @@ test('a visitor leaves only when the page says exactly that', () => {
 test('anything else sent with a visit is dropped', () => {
   assert.deepEqual(Object.keys(readVisit({ id: one, name: 'Someone', admin: true })).sort(), ['id', 'left', 'opened'])
 })
+
+test('the first visitor is number one', () => {
+  assert.equal(countHere(visit(one), empty()).you, 1)
+})
