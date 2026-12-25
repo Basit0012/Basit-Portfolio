@@ -238,6 +238,7 @@ export const stories: Record<string, Story> = {
       ['5', 'parts: flight, taxi, village, gate, ending'],
       ['1', 'key to find in the dark'],
     ],
+    problem: ['You land in Shimla late at night and take a taxi to a village that is on no map. The driver won’t stay. The rest you find out with a torch.'],
     hard: {
       title: 'Handing the game over halfway through a ride',
       text: [
