@@ -261,4 +261,22 @@ export const more: Small[] = [
     },
     code: repo('alumni-platform'),
   },
+  {
+    name: 'Backrooms Chase',
+    kind: 'Game prototype',
+    what: 'An early horror prototype: a maze, and a zombie that always finds a path to you.',
+    made: 'Unity 6, C#',
+    colour: 'green',
+    chart: {
+      height: 44,
+      says: 'Wherever you go in the maze, a path to you is worked out every frame, and the zombie follows it.',
+      steps: [
+        { id: '1', x: 0, y: 0, name: 'You', note: 'in the maze' },
+        { id: '2', x: 120, y: 0, name: 'Path', note: 'every frame', look: 'paper' },
+        { id: '3', x: 240, y: 0, name: 'Zombie', note: 'follows it', look: 'end' },
+      ],
+      links: round.slice(0, 2),
+    },
+    code: repo('backroom-game-complete'),
+  },
 ]
