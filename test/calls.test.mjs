@@ -116,3 +116,8 @@ test('a wrong email address is named as the problem', async () => {
   says({ error: { message: 'attendee.email must be an email' } }, 400)
   await assert.rejects(book(kind, start, guest), (e) => e instanceof Refused && /email/.test(e.message))
 })
+
+test('any other trouble at cal.com is not blamed on the visitor', async () => {
+  mock.method(globalThis, 'fetch', async () => new Response('<html>down</html>', { status: 502 }))
+  await assert.rejects(book(kind, start, guest), (e) => !(e instanceof Refused) && /502/.test(e.message))
+})
