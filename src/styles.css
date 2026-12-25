@@ -531,6 +531,7 @@ article + footer { padding-top: 72px; }
   .island-me b { display: none; }
 }
 @media (max-width: 600px) {
+  .wrap { width: calc(100% - 40px); }
   .project { padding: 20px 16px; }
   .project h3 { font-size: 28px; }
   .list li > button { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 10px 0; }
