@@ -116,6 +116,7 @@ export const stories: Record<string, Story> = {
     choices: [
       ['Server-sent events', 'Progress only travels one way, from the server to the page. That needs no WebSocket and no server that stays on all day.'],
       ['Answers checked before use', 'Every AI answer has to match a Zod schema. If it doesn’t, the agent is told what was wrong and tries again.'],
+      ['A failed search isn’t the end', 'If the web search breaks or runs out of quota, the run carries on with what it has.'],
     ],
     shots: [],
     missing: [],
