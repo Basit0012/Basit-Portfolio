@@ -9,15 +9,8 @@ import { Shelf } from '../Shelf'
 import { Talk } from '../Talk'
 import { shown, Tile, Tiles } from '../Tile'
 
-/** The three things to see first. */
-const pick = (slug: string) => {
-  const p = projects.find((one) => one.slug === slug)
-  const g = games.find((one) => one.slug === slug)
-  const { name, what, colour } = (p ?? g)!
-  const { numbers, shots } = stories[slug]
-  return { slug, name, what, colour: colour as Colour, href: `/${p ? 'projects' : 'games'}/${slug}`, kind: p ? p.kind : 'Game', number: numbers[0], shot: shots[0], clip: g?.clip }
+const first = ['metriverify', 'hostel-allocation', 'the-endless-hallway'].map(shown)
 }
-const picks = ['metriverify', 'hostel-allocation', 'the-endless-hallway'].map(pick)
 
 export const Home = ({ github }: { github: Github }) => (
   <>
