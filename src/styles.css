@@ -271,7 +271,7 @@ main .year { margin-top: clamp(80px, 10vw, 136px); padding: clamp(56px, 7vw, 96p
 .band-count b { display: block; font: 400 clamp(56px, 6.6vw, 92px)/1 var(--display); }
 
 /* A project's own page: its card, opened */
-.sheet { --on: #17171a; padding: 120px 0 clamp(120px, 16vw, 260px); background: var(--own); color: var(--on); }
+.sheet { padding: 120px 0 clamp(120px, 16vw, 260px); background: var(--own); color: var(--on); }
 .sheet-place { display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; }
 .sheet-place a { padding: 10px 0; margin-block: -10px; }
 .sheet .title { margin: 20px 0 28px; font-size: clamp(60px, 11.6vw, 176px); line-height: 1.04; }
