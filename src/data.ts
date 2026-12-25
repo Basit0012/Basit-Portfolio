@@ -265,8 +265,8 @@ export const models: Model[] = [
     motion: { file: '/media/3d/sea.bin', floats: { centre: [-0.18, -1.03, -0.08], reach: 7.5, lift: 0.75 } }, space: [[-18, -5.8, -18], [18, 3, 18]], from: 0.5, height: 0.5, room: 0.84, cruise: 0.1,
   },
   {
-    id: 'ball', name: 'Falling ball', alt: 'A soft ball falling onto four coloured blocks', file: '/media/3d/blocks.glb', poster: '/media/3d/ball.webp', colour: 'blue',
-    motion: { file: '/media/3d/ball.bin', again: 'Drop it again' }, space: [[-4, 0, -3], [4, 13.5, 6]], from: 0.6, height: 0.35, room: 0.95, cruise: 0,
+    id: 'ball', name: 'Falling ball', alt: 'A red ball bouncing down four coloured steps on a walnut base, into a dish', file: '/media/3d/ball.glb', poster: '/media/3d/ball.webp', colour: 'blue',
+    motion: { again: 'Drop it again' }, space: [[-6.3, 0, -1.8], [6.8, 7, 1.8]], from: 0.42, height: 0.28, room: 0.68, cruise: 0,
   },
   {
     id: 'pillow', name: 'Pillow', alt: 'A square cushion puffed up by a cloth simulation', poster: '/media/3d/pillow.webp', colour: 'orange',
