@@ -128,3 +128,7 @@ test('every game’s cover is described', () => {
 test('the silent clips on the cards stay under half a megabyte', () => {
   for (const g of games) if (g.clip) assert.ok(kilobytes(g.clip) < 512, g.clip)
 })
+
+test('every project and game has a case study', () => {
+  for (const slug of slugs) assert.ok(stories[slug], slug)
+})
