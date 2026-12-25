@@ -97,6 +97,7 @@ h1:focus { outline: none; }
 .hero-text { position: relative; width: 0; min-width: 100%; } /* as wide as the name, never wider */
 @media (min-width: 861px) { .hero > .wrap { width: max(720px, min(100% - 56px, var(--page), (100svh - 344px) * 2.36)); } }
 .hero .big { --size: calc(100cqw / var(--wide)); }
+.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(470px, 40cqw)); gap: 24px clamp(24px, 4cqw, 60px); align-items: start; }
 .hero-who { font-size: 17px; }
 .hero-say { margin-top: 8px; font-size: clamp(24px, 2.3vw, 32px); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; text-wrap: balance; }
 .hero-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(18px, 2vw, 28px); margin-top: 20px; }
