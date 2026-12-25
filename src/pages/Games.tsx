@@ -1,9 +1,25 @@
 import { games, type Game } from '../data'
 import { Band, useWatch } from '../parts'
+
+function Card({ game: g }: { game: Game }) {
+  return (
+    <li className="game" data-sheet>
+      <div className="shot">
+        <img src={g.image} alt={g.alt} width="1200" height="750" loading="lazy" decoding="async" />
+      </div>
+      <div className="game-text">
+        <h2><a href={`/games/${g.slug}`}>{g.name}</a></h2>
+        <p>{g.what}</p>
+      </div>
+    </li>
+  )
+}
+
 export const Games = () => (
   <>
     <Band title="Games" count={games.length} colour="violet">
       All made in Unity 6 and C#. You can’t play them in a browser, so on three of their pages I rebuilt the interesting part for you to try.
     </Band>
+    <ul className="games wrap">{games.map((g) => <Card key={g.slug} game={g} />)}</ul>
   </>
 )
