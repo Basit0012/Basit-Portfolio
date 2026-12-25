@@ -55,10 +55,10 @@ h1:focus { outline: none; }
 :root[data-theme='dark'] :is(.hero, footer) .button:hover { background: #ffc53d; }
 
 /* The first screen: my name as large as it goes, and me in front of it */
-.hero { --edge: max(28px, (100% - var(--page)) / 2); --name: min(46vw, (100svh - 368px) / 1.12, 680px); position: relative; display: grid; grid-template-rows: auto 1fr; min-height: 100svh; padding: 88px var(--edge) 0; overflow: clip; }
 .hero .title { font-size: var(--name); line-height: 1.12; margin-left: -0.02em; }
 .hero .photo { position: absolute; right: var(--edge); bottom: 0; width: min(66svh, 42vw, 620px); }
 .hero-text { position: relative; align-self: end; max-width: min(700px, 50vw); padding-bottom: 24px; }
+.hero { padding: 120px 0 clamp(40px, 5vw, 64px); }
 .hero-who { font-size: 17px; }
 .hero-say { margin-top: 8px; font-size: clamp(24px, 2.3vw, 32px); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; text-wrap: pretty; }
 .hero-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(18px, 2vw, 28px); margin-top: 20px; }
