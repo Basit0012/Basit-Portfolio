@@ -29,6 +29,7 @@ export const stories: Record<string, Story> = {
     problem: ['A shop’s weighing scale has to be inspected, and the proof is a certificate. On paper, that proof is weak. The customer at the counter can’t tell whether it’s real, still in date, or meant for that scale.'],
     built: [
       ['For merchants', 'Register a scale, apply online, follow each step and download the certificate as a PDF.'],
+      ['For officers', 'A checklist, measurements and photos, recorded on site. Then a different person decides.'],
     ],
     hard: {
       title: 'An officer must never approve their own inspection',
