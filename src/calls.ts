@@ -39,3 +39,4 @@ async function ask<T>(path: string, version: string, body?: object): Promise<T> 
   return answer.data
 }
 
+const places: Record<string, string> = { 'google-meet': 'Google Meet', zoom: 'Zoom', 'cal-video': 'Cal Video', daily: 'Cal Video', msteams: 'Microsoft Teams' }
