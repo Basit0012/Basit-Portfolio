@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { links } from './data'
-import { useCurrentSection, useTheme } from './hooks'
+import { useTheme } from './hooks'
 import { MoonIcon, SoundOffIcon, SoundOnIcon, SunIcon } from './icons'
+import { usePath } from './route'
 import { useBrowserLayout } from './screen'
 import { useSounds } from './sound'
 
@@ -9,11 +10,12 @@ const sections = ['projects', 'games', 'blender', 'about']
 const title = (id: string) => id[0].toUpperCase() + id.slice(1)
 
 /**
- * The floating menu. The highlight rests on the section being read and slides to any link you point at.
+ * The floating menu. The highlight rests on the page being read and slides to any link you point at.
  * On a phone it is a small pill, and the links open in a panel below it.
  */
 export function Island() {
-  const current = useCurrentSection(sections)
+  const path = usePath()
+  const current = sections.find((id) => path.split('/')[1] === id) ?? ''
   const toggle = useTheme()
   const sound = useSounds()
   const [open, setOpen] = useState(false)
@@ -23,7 +25,7 @@ export function Island() {
   const list = useRef<HTMLDivElement>(null)
   const marker = useRef<HTMLSpanElement>(null)
 
-  // Slide the highlight to the link being pointed at, or back to the section being read
+  // Slide the highlight to the link being pointed at, or back to the page being read
   useBrowserLayout(() => {
     const box = list.current!
     const place = () => {
