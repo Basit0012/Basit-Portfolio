@@ -106,3 +106,13 @@ test('a call that still has to be accepted says it is waiting', async () => {
   says(made({ status: 'pending' }))
   assert.equal((await book(kind, start, guest)).waits, true)
 })
+
+test('a time someone else just took asks for another one', async () => {
+  says({ error: { message: 'User either already has booking at this time or is not available' } }, 400)
+  await assert.rejects(book(kind, start, guest), (e) => e instanceof Refused && /Pick another/.test(e.message))
+})
+
+test('a wrong email address is named as the problem', async () => {
+  says({ error: { message: 'attendee.email must be an email' } }, 400)
+  await assert.rejects(book(kind, start, guest), (e) => e instanceof Refused && /email/.test(e.message))
+})
