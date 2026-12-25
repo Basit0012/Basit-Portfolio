@@ -759,9 +759,6 @@ h2 + p + .call-zone { margin-top: auto; }
   .island nav > div > a::after { position: static; width: 6px; height: 6px; }
   .island nav > .island-cta { display: grid; margin: 0; }
 }
-@media (max-width: 350px) {
-  .island-me b { display: none; }
-}
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); }
   .hero { padding: 92px 0 36px; }
