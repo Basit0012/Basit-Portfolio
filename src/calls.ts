@@ -5,3 +5,4 @@ import { links } from './data'
  * and sends both sides the invitation with the video link. No key is needed, so this works wherever the site is hosted.
  */
 
+export type Kind = { slug: string; minutes: number; where: string }
