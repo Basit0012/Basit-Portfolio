@@ -551,6 +551,8 @@ article + footer { padding-top: 72px; }
   .hero .photo { position: relative; right: auto; justify-self: end; width: 80vw; margin: -13vw -20px 0 0; }
   .hero-text { align-self: start; max-width: none; padding: 24px 0 40px; }
   .hero-say { font-size: 25px; }
+  .hero-do { position: relative; }
+  .talk { position: static; }
   .band { padding-top: 112px; }
   .sheet { padding-top: 104px; }
   .numbers { grid-template-columns: 1fr; gap: 18px; }
