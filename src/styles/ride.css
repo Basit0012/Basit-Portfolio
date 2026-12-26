@@ -11,6 +11,7 @@
 .project > p { font-size: 15px; line-height: 1.5; }
 .project h3 + p { margin-top: 10px; font-weight: 550; }
 .project :focus-visible { outline-color: var(--on); }
+.project .card-shot { width: 100%; height: auto; margin: 22px 0; border-radius: 12px; aspect-ratio: 16 / 10; object-fit: cover; }
 .project .fact { margin-top: auto; }
 .project .fact b { margin-right: 4px; font: 400 30px/1.2 var(--display); text-transform: uppercase; }
 .project .tech { margin-top: 8px; padding-top: 0; color: inherit; }
@@ -40,6 +41,7 @@
   .ride .project:hover { translate: none; }
   .ride .project > * { flex: none; }
   .ride .project .flow { flex: 0 1 auto; max-width: none; min-height: 0; margin-block: auto; padding-block: 12px; }
+  .ride .project .card-shot { flex: 0 1 auto; min-height: 0; margin-block: auto; }
   .ride-line { display: block; flex: none; width: var(--wide); height: 3px; margin: clamp(12px, 2.4svh, 22px) 0 0 var(--edge-gap); border-radius: 2px; background: var(--line); overflow: hidden; }
   .ride-line i { display: block; height: 100%; border-radius: 2px; background: var(--ink); transform-origin: 0 50%; scale: calc(.12 + .88 * var(--done, 0)) 1; }
   @supports (animation-timeline: view()) {
@@ -52,7 +54,7 @@
   .ride { --card: min(860px, 74vw); }
   .ride .project { display: grid; grid-template: repeat(3, auto) 1fr repeat(2, auto) / minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; }
   .ride .project > * { grid-column: 1; }
-  .ride .project .flow { grid-column: 2; grid-row: 1 / -2; align-self: center; margin: 0; }
+  .ride .project :is(.flow, .card-shot) { grid-column: 2; grid-row: 1 / -2; align-self: center; margin: 0; }
   .ride .project .fact { align-self: end; }
   .ride .project .card-links { grid-column: 1 / -1; }
 }

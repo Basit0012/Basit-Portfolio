@@ -1,5 +1,6 @@
 import { Cube } from '../ui/Big'
 import { cases, hiddenRepos, games, more, projects, type Project } from '../content/data'
+import { stories } from '../content/work'
 import { Flow } from '../sections/Flow'
 import { TechList } from '../ui/icons'
 import type { Github } from '../lib/live'
@@ -19,7 +20,7 @@ const Card = ({ project: p }: { project: Project }) => (
   <li className={`project is-${p.colour}`} data-sheet>
     <h3><a href={`/projects/${p.slug}`}>{p.name}</a></h3>
     <p>{p.what}</p>
-    <Flow chart={p.chart} />
+    {p.pictured ? <img className="card-shot" src={stories[p.slug].shots[0].src} alt={stories[p.slug].shots[0].alt} width="1440" height="900" loading="lazy" decoding="async" /> : <Flow chart={p.chart} />}
     <p className="fact"><b>{p.fact[0]}</b> {p.fact[1]}</p>
     <TechList of={p.tech} />
     <p className="card-links" aria-hidden="true"><span>Read the case study</span></p>
@@ -33,10 +34,10 @@ export function Projects({ github }: { github: Github }) {
   return (
     <>
       <Band title="Projects" on={things} count={[cases.length + games.length + more.length + fresh.length, 'projects']} colour="orange">
-        Nine come with a case study: the problem, what I built, the part that was hard, and what’s still missing.
+        Ten come with a case study: the problem, what I built, the part that was hard, and what’s still missing.
       </Band>
       <div className="wrap">
-        <Ride title="The main four" count={projects.length} row="project-cards" link={<a href="#all-projects">See the full list</a>}>
+        <Ride title="The main five" count={projects.length} row="project-cards" link={<a href="#all-projects">See the full list</a>}>
           {projects.map((p) => <Card key={p.slug} project={p} />)}
         </Ride>
         <ProjectList fresh={fresh} onWatch={useWatch()} />

@@ -160,6 +160,44 @@ export const stories: Record<string, Story> = {
     missing: ['The code isn’t public yet.', 'It gives you two arguments and an opinion. It isn’t financial advice.'],
   },
 
+  '2am-os': {
+    role: 'Made alone, with AI coding help',
+    numbers: [
+      ['12', 'apps, and none asks you to sign in'],
+      ['17 ms', 'a frame in the heaviest scene, down from 41 ms'],
+      ['6 ms', 'a frame while the dock moves, down from 18 ms'],
+    ],
+    problem: ['A CV says what I can do. It doesn’t say what I watch, where I grew up or what’s playing at 2 in the morning. I wanted a place for that, and one you’d enjoy poking around in.'],
+    built: [
+      ['The desktop', 'Windows that drag, resize, stack and shrink into the dock, a menu bar that works, and files you can throw away.'],
+      ['Notes and Photos', 'The places I’ve lived as small moving scenes, the films I like as posters drawn for the site, and photos I took.'],
+      ['A terminal', 'Real commands, with history on the arrow keys and Tab to finish a word.'],
+      ['A Trash with opinions', 'It won’t delete my projects. Insist, and it argues back.'],
+    ],
+    hard: {
+      title: 'Smooth, even with everything moving',
+      text: [
+        'The dock and the menu bar look like frosted glass. The browser can do that by itself, but it blurs the picture again whenever something behind it changes, which here is all the time. So I blurred the wallpaper once, saved it as a second picture, and lined the two up. It looks the same and costs almost nothing.',
+        'The dock had its own problem. Growing an icon by changing its width made the browser lay out the whole row again on every movement. Now the icons are only scaled and shifted, which the graphics card does alone.',
+      ],
+    },
+    choices: [
+      ['Nothing opens a sign-in page', 'LinkedIn, mail and music all open as windows here. Nobody should have to log in to look around.'],
+      ['Each app loads when it’s needed', 'Its code is fetched as the pointer comes near the icon, so the desktop starts light and the window still opens at once.'],
+      ['The CV comes from this site', 'The Resume window reads the same files as the ones here. Update one and both change.'],
+      ['Calm when you ask for it', 'With reduced motion turned on, windows fade instead of flying. Every control also works from the keyboard.'],
+    ],
+    shots: [
+      shot('os-hero', 'The 2AM OS desktop at an angle, with the Terminal, Photos and Notes windows floating above it', 'The desktop, with its windows lifted off it'),
+      shot('os-home', 'The 2AM OS desktop at dusk with the Notes window open, a row of film posters in it and the dock below', 'The desktop, with Notes open'),
+      shot('os-places', 'A drawn mountain scene titled Himachal, with two photos pinned to it and a line of eight places below', 'One of the places I’ve lived. The scene is drawn, the photos are mine'),
+      shot('os-terminal', 'A terminal window listing ten projects after the command projects', 'The terminal, asked for my projects'),
+      shot('os-trash', 'The Trash window with a message: You can’t delete my projects', 'The Trash, being difficult'),
+    ],
+    result: ['It’s live, on computers and phones. Every push to GitHub puts the new version online.', 'The idea came from an open-source Mac desktop by ankurdotio. I studied how it worked, wrote down what I’d change, and built my own.'],
+    missing: ['The repo has no automated tests yet. I check it with browser scripts on my own computer.', 'Its browser can’t show sites that refuse to open inside another page, and there are many.', 'Songs play in Spotify’s own player, which gives a short preview unless you’re signed in to Spotify.'],
+  },
+
   'the-endless-hallway': {
     role: 'Made alone, with AI coding help',
     numbers: [

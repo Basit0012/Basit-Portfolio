@@ -13,7 +13,7 @@ const rules = ({ text }) => Object.fromEntries(/http-equiv="Content-Security-Pol
 const known = pages.filter((p) => p.path !== '404.html')
 
 test('every page is a file of its own', () => {
-  assert.equal(known.length, 14)
+  assert.equal(known.length, 15)
   for (const { text, path } of pages) assert.match(text, /<h1\b/, path)
 })
 

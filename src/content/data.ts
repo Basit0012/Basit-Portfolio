@@ -32,6 +32,8 @@ export type Project = {
   how: string
   colour: Colour
   chart: FlowChart
+  /** Its card shows the big picture from its case study in place of the diagram. */
+  pictured?: boolean
   fact: [value: string, meaning: string]
   tech: Tech[]
   live?: string
@@ -174,6 +176,38 @@ export const projects: Project[] = [
     },
     fact: ['6–8 s', 'a verdict, down from 12–15 s one step at a time'],
     tech: ['Next.js', 'TypeScript', 'LangGraph'],
+  },
+  {
+    slug: '2am-os',
+    name: '2AM OS',
+    kind: 'Web app',
+    what: 'A Mac-style desktop in the browser that shows who I am outside work: my notes, my photos, my playlist, and a Trash that refuses to delete my projects.',
+    how: 'The hard part was keeping it smooth. The glass behind the dock was blurred again on every frame, so I blurred the wallpaper once and used that instead.',
+    colour: 'red',
+    chart: {
+      height: 126,
+      says: 'The pointer comes near an icon and the app’s code starts to load. A click opens a window that grows out of the icon. You can drag and resize it, and it shrinks back into the dock.',
+      steps: [
+        { id: 'near', x: 0, y: 0, name: 'Pointer', note: 'nears an icon' },
+        { id: 'code', x: 120, y: 0, name: 'App code', note: 'loads early', look: 'paper' },
+        { id: 'click', x: 240, y: 0, name: 'Click', note: 'opens the app' },
+        { id: 'window', x: 240, y: 82, name: 'Window', note: 'grows out', look: 'solid' },
+        { id: 'use', x: 120, y: 82, name: 'Desktop', note: 'drag, resize', look: 'paper' },
+        { id: 'dock', x: 0, y: 82, name: 'Dock', note: 'shrinks back', look: 'end' },
+      ],
+      links: [
+        ['near', 'code', 'r', 'l'],
+        ['code', 'click', 'r', 'l'],
+        ['click', 'window', 'b', 't'],
+        ['window', 'use', 'l', 'r'],
+        ['use', 'dock', 'l', 'r'],
+      ],
+    },
+    pictured: true,
+    fact: ['12', 'apps, and none asks you to sign in'],
+    tech: ['React', 'JavaScript', 'Vite', 'Sass'],
+    live: 'https://2am-os.vercel.app',
+    code: repo('2AM-OS'),
   },
 ]
 

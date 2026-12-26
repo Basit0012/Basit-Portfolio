@@ -81,6 +81,19 @@ export const projects = {
       'Validated every model answer against a Zod schema, with automatic retries that tell the model what was wrong.',
     ],
   },
+  os: {
+    name: '2AM OS', what: 'Mac-style desktop in the browser, made with AI coding help', when: 'Dec 2026', tech: 'React, JavaScript, Vite, Sass, Motion',
+    links: [['Live', 'https://2am-os.vercel.app'], code('2AM-OS')],
+    points: [
+      'Twelve apps in windows that drag, resize and shrink into the dock. Each one’s code loads only when it’s needed.',
+      'Blurring the wallpaper once, instead of on every frame, cut the heaviest scene from 41 to 17 ms a frame.',
+      'Works from the keyboard, on phones and with reduced motion, and goes live on Vercel with every push.',
+    ],
+    did: [
+      'Built a desktop of 12 lazy-loaded apps with draggable, resizable windows that also work by keyboard and on phones.',
+      'Cut frame time in the heaviest scene from 41 to 17 ms by replacing live background blur with a pre-blurred image.',
+    ],
+  },
   rental: {
     name: 'Vehicle Renting System', what: 'Console app', when: 'Aug 2026', tech: 'C++17, no outside libraries',
     links: [code('Rental-Vehicle-System')],
@@ -191,7 +204,7 @@ export const cvs = {
     title: 'Software Developer',
     about: 'Final-year computer science student who builds web systems and tests the parts that usually break: two people pressing the button at once, a certificate someone edited, a source an AI made up. Available now for an internship.',
     skills: ['languages', 'web', 'data', 'ai', 'testing'],
-    projects: [['metriverify', 4], ['hostel', 3], ['delvo', 3], ['rental', 1]],
+    projects: [['metriverify', 4], ['hostel', 3], ['delvo', 3], ['os', 2]],
     training: ['dsa', 'oci', 'odp'],
     solved: true,
   },
@@ -209,7 +222,7 @@ export const cvs = {
   softwarePlain: {
     page: 'plain', title: 'Software Engineer',
     skills: ['languages', 'web', 'data', 'ai', 'testing'],
-    projects: [['metriverify', 4], ['hostel', 3], ['delvo', 3], ['agent', 2], ['rental', 2]],
+    projects: [['metriverify', 4], ['hostel', 3], ['delvo', 3], ['agent', 2], ['os', 2], ['rental', 2]],
     training: ['dsa', 'oci', 'odp'],
     solved: true,
   },
