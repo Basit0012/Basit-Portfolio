@@ -9,7 +9,7 @@ export const links = {
   x: 'https://x.com/basitxek',
   youtube: 'https://www.youtube.com/@CodexBasit',
   /** My name on cal.com, e.g. 'basitxek'. "Book a call" appears once this is set. */
-  call: '',
+  call: 'basitxek',
 }
 
 /** One page each, made from cv/facts.mjs. */
