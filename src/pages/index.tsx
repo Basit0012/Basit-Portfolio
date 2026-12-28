@@ -27,16 +27,16 @@ export const pages: Page[] = [
   },
   {
     path: '/projects', title: 'Projects by Basit',
-    description: 'Web apps, AI agents, games and tools by Basit. Ten come with a case study: the problem, what was built, the hard part, and what is still missing.',
+    description: 'Web apps, AI agents, games and tools by Basit. Eleven come with a case study: the problem, what was built, the hard part, and what is still missing.',
     draw: (github) => <Projects github={github} />,
   },
   ...cases.map((p) => ({ path: `/projects/${p.slug}`, title: `${p.name}, a case study by Basit`, description: p.what, draw: (github: Github) => <Work key={p.slug} of={p} github={github} /> })),
   {
-    path: '/games', title: 'Unity games by Basit',
-    description: 'Four Unity 6 games by Basit, with gameplay videos and parts you can try in the browser.',
+    path: '/games', title: 'Games by Basit, in Three.js and Unity',
+    description: 'A multiplayer browser game in Three.js and four Unity 6 games by Basit, with gameplay videos and parts you can try on the page.',
     draw: () => <Games />,
   },
-  ...games.map((g) => ({ path: `/games/${g.slug}`, title: `${g.name}, a Unity game by Basit`, description: g.what, draw: (github: Github) => <Work key={g.slug} of={g} github={github} /> })),
+  ...games.map((g) => ({ path: `/games/${g.slug}`, title: `${g.name}, a ${g.tech[0].split(' ')[0]} game by Basit`, description: g.what, draw: (github: Github) => <Work key={g.slug} of={g} github={github} /> })),
   {
     path: '/blender', title: 'Blender work by Basit',
     description: 'A short night scene made in Blender, and models you can turn in 3D on the page.',

@@ -34,7 +34,7 @@ export function Projects({ github }: { github: Github }) {
   return (
     <>
       <Band title="Projects" on={things} count={[cases.length + games.length + more.length + fresh.length, 'projects']} colour="orange">
-        Ten come with a case study: the problem, what I built, the part that was hard, and what’s still missing.
+        Eleven come with a case study: the problem, what I built, the part that was hard, and what’s still missing.
       </Band>
       <div className="wrap">
         <Ride title="The main five" count={projects.length} row="project-cards" link={<a href="#all-projects">See the full list</a>}>

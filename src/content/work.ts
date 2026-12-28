@@ -198,6 +198,43 @@ export const stories: Record<string, Story> = {
     missing: ['The repo has no automated tests yet. I check it with browser scripts on my own computer.', 'Its browser can’t show sites that refuse to open inside another page, and there are many.', 'Songs play in Spotify’s own player, which gives a short preview unless you’re signed in to Spotify.'],
   },
 
+  'awaaz-mat-kar': {
+    role: 'Made alone, with AI coding help',
+    numbers: [
+      ['34', 'kinds of object to hide as'],
+      ['10', 'people in one room, with bots for the empty places'],
+      ['82', 'automated tests, all passing'],
+    ],
+    problem: ['The name means “don’t make a sound”, and you will. You hide at a wedding as a clay pot or a plastic chair, but every 20 seconds your disguise makes a loud, silly noise. Uncle has come by auto-rickshaw to follow it.'],
+    built: [
+      ['The match', 'Four rounds, with points and a winner. You play as a hider and as Uncle.'],
+      ['The house', 'Nine areas and more than 300 objects, partly moved around before each round.'],
+      ['Playing together', 'Send a link or read out a five-letter code. Alone, you play against bots.'],
+      ['The ride', 'While everybody hides, Uncle sits in an auto on a busy street. There’s a cow in the way.'],
+    ],
+    hard: {
+      title: 'Keeping a secret from the hunter’s own browser',
+      text: [
+        'In a browser game, anybody can open the tools and read what the server sends. If one of those messages says which pot is a player, the game is over.',
+        'So it never does. Real furniture and players are sent in the same form, each under a random number, and noises are rounded to half a metre. While Uncle is still on the road, his browser gets nothing about the house at all.',
+      ],
+    },
+    choices: [
+      ['The server decides', 'Browsers only send which keys are pressed. One that was changed to shoot and run five times too fast gains nothing, and a test checks that.'],
+      ['Light worked out beforehand', 'Blender bakes the light of the house into one picture. Things you can turn into are left out, or their shadows would show which pot is new.'],
+      ['Your own steps don’t wait', 'Your moves show at once and the server corrects them later. The tests play over a line with a 150 ms delay and 2% of packets lost.'],
+    ],
+    shots: [
+      { src: '/media/awaaz-matka.webp', alt: 'Uncle in a checked lungi standing in a sunny wedding courtyard, looking for hiders beside a clay pot and a plastic chair', says: 'One of these is a player' },
+      shot('awaaz-ride', 'The view from the back seat of an auto-rickshaw, past the driver, onto a street with bunting', 'Uncle’s ride to the wedding'),
+      shot('awaaz-cow', 'A brown and white cow standing in front of an auto-rickshaw on a street with shops', 'The cow in the way'),
+      shot('awaaz-hunt', 'Uncle’s view of the courtyard with his colour gun, as pink powder bursts beside a running guest', 'Found one'),
+      shot('awaaz-house', 'A red carpet leading through a courtyard with a tree, scooters and fairy lights to the door of a turquoise house', 'The courtyard of the wedding house'),
+    ],
+    result: ['A whole match can be played in the browser, alone or with friends on the same Wi-Fi. In a test on my laptop, one processor core carried 30 full rooms, which is 300 people.'],
+    missing: ['There’s no public address yet, so you can’t play it from here. It needs a server of its own.', 'It still has to get faster on weak laptops.', 'The scanned materials and some objects come from Poly Haven, and the bodies from MakeHuman. The film and meme clips in the trailer are by other people.'],
+  },
+
   'the-endless-hallway': {
     role: 'Made alone, with AI coding help',
     numbers: [

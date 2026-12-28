@@ -10,7 +10,8 @@ import { Shelf } from '../sections/Shelf'
 import { Talk } from '../layout/Talk'
 import { shown, Tile, Tiles } from '../ui/Tile'
 
-const first = ['metriverify', 'hostel-allocation', 'the-endless-hallway'].map(shown)
+const first = ['metriverify', 'hostel-allocation', 'the-endless-hallway', 'awaaz-mat-kar'].map(shown)
+const shapes = ['wide', 'half', 'half', 'wide is-flipped'] as const
 const others = games.filter((g) => !first.some((f) => f.name === g.name))
 
 const things = {
@@ -46,7 +47,7 @@ export const Home = ({ github }: { github: Github }) => (
     <div className="wrap">
       <section>
         <div className="head"><h2>Start with these</h2><a href="/projects">See all projects</a></div>
-        <Tiles>{first.map((t, i) => <Tile key={t.name} of={t} shape={i ? 'half' : 'wide'} />)}</Tiles>
+        <Tiles>{first.map((t, i) => <Tile key={t.name} of={t} shape={shapes[i]} />)}</Tiles>
       </section>
 
       <section>

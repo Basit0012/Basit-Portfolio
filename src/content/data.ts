@@ -53,7 +53,8 @@ export type Game = {
   how: string
   fact?: [value: string, meaning: string]
   tech: Tech[]
-  code: string
+  /** Left out while the repo is private. */
+  code?: string
   video?: string
 }
 
@@ -213,6 +214,19 @@ export const projects: Project[] = [
 
 export const games: Game[] = [
   {
+    slug: 'awaaz-mat-kar',
+    name: 'Awaaz Mat Kar',
+    colour: 'yellow',
+    what: 'Multiplayer hide and seek in an Indian wedding house, right in the browser. Hide as a clay pot or a chair, but every 20 seconds you make a noise.',
+    image: '/media/awaaz-matka.webp',
+    alt: 'Uncle in a checked lungi standing in a sunny wedding courtyard, looking for hiders beside a clay pot and a plastic chair',
+    tech: ['Three.js', 'TypeScript', 'Node.js', 'Blender'],
+    clip: '/media/awaaz-clip.mp4',
+    video: '/media/awaaz-mat-kar.mp4',
+    how: 'The server never tells a hunter’s browser which object is a player. Pots and players arrive in the same form, each under a random number.',
+    fact: ['34', 'kinds of object to hide as'],
+  },
+  {
     slug: 'the-endless-hallway',
     name: 'The Endless Hallway',
     colour: 'red',
@@ -361,7 +375,7 @@ export const film = {
 }
 
 /** Repos that are already on the page under another name, or don't belong on it. Any other public repo with a description shows up by itself. */
-export const hiddenRepos = ['Basit0012', 'basit0012.github.io', 'Portfolio', 'Basit-Portfolio', 'Capstone', 'The-Endless-Hallway', 'BACKROOMS-GAME', 'blender-3d-models']
+export const hiddenRepos = ['Basit0012', 'basit0012.github.io', 'Portfolio', 'Basit-Portfolio', 'Capstone', 'awaaz-mat-kar', 'The-Endless-Hallway', 'BACKROOMS-GAME', 'blender-3d-models']
 
 export type Small = Pick<Project, 'name' | 'kind' | 'what' | 'colour' | 'chart'> & { made: string; code: string }
 
@@ -469,6 +483,6 @@ export const skills: [name: string, list: string, figure: FigureName][] = [
   ['Languages', 'C++, Python, TypeScript, JavaScript, C#, HLSL, SQL', 'terminal'],
   ['Web', 'React, Node.js, Express, Django, Socket.IO', 'app'],
   ['Data', 'PostgreSQL, MongoDB, Supabase', 'rack'],
-  ['Games and 3D', 'Unity 6, URP shaders, NavMesh AI, Blender', 'blocks'],
+  ['Games and 3D', 'Unity 6, Three.js, URP shaders, NavMesh AI, Blender', 'blocks'],
   ['Testing and tools', 'pytest, Vitest, Playwright, Docker, Git, GitHub Actions', 'commits'],
 ]
