@@ -3,8 +3,8 @@ import { travelTo } from '../lib/hooks'
 
 /**
  * A row of cards you ride through by scrolling down: the page holds still, the cards slide sideways, then the page carries on.
- * The movement is plain CSS tied to the scroll position, so no script runs while it moves. On phones it is a row to swipe,
- * and with less motion it is a normal grid.
+ * The movement is plain CSS tied to the scroll position, so no script runs while it moves. It works the same on phones;
+ * held sideways they get a row to swipe, and with less motion it is a normal grid.
  */
 export function Ride({ title, count, row, link, children }: { title: string; count: number; row: string; link: ReactNode; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
