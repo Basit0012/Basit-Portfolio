@@ -94,6 +94,23 @@ export const projects = {
       'Cut frame time in the heaviest scene from 41 to 17 ms by replacing live background blur with a pre-blurred image.',
     ],
   },
+  // The repo is private, so there is no code link
+  awaaz: {
+    name: 'Awaaz Mat Kar', what: 'Multiplayer 3D browser game in development, made with AI coding help', when: 'Dec 2026', tech: 'Three.js, TypeScript, Node.js, Colyseus, Blender',
+    links: [],
+    points: [
+      'Up to ten people play hide and seek as objects in an Indian wedding house, with bots in the empty places.',
+      'The server decides every move and hit, and never tells a hunter’s browser which object is a player.',
+      'In a load test on my laptop, one processor core carried 30 full rooms, which is 300 players.',
+      'More than 90 automated tests, one of them a whole match with a 150 ms delay and 2% packet loss.',
+    ],
+    did: [
+      'Built a 3D prop hunt for up to 10 players a room in Three.js, with a server that decides every move and hit.',
+      'Carried 300 simulated players in 30 rooms on one processor core in a load test on a laptop.',
+      'Wrote 90+ automated tests, one of them a whole match with a 150 ms delay and 2% packet loss.',
+      'Limited cheating by never telling a hunter’s browser which object is a player.',
+    ],
+  },
   rental: {
     name: 'Vehicle Renting System', what: 'Console app', when: 'Aug 2026', tech: 'C++17, no outside libraries',
     links: [code('Rental-Vehicle-System')],
@@ -174,7 +191,7 @@ export const projects = {
 
 export const skills = {
   languages: ['Languages', 'Python, TypeScript, JavaScript, C++, C#, SQL'],
-  web: ['Web', 'React, Node.js, Express, Django, REST APIs, Socket.IO'],
+  web: ['Web', 'React, Node.js, Express, Django, REST APIs, Socket.IO, Three.js'],
   data: ['Data', 'PostgreSQL, MongoDB, Supabase'],
   ai: ['AI', 'LLM agents, RAG, semantic search, LangChain, LangGraph, AI coding assistants'],
   testing: ['Testing and tools', 'pytest, Vitest, Playwright, Git, CI/CD (GitHub Actions), Docker, Postman'],
@@ -204,7 +221,7 @@ export const cvs = {
     title: 'Software Developer',
     about: 'Final-year computer science student who builds web systems and tests the parts that usually break: two people pressing the button at once, a certificate someone edited, a source an AI made up. Available now for an internship.',
     skills: ['languages', 'web', 'data', 'ai', 'testing'],
-    projects: [['metriverify', 4], ['hostel', 3], ['delvo', 3], ['os', 2]],
+    projects: [['metriverify', 3], ['hostel', 3], ['delvo', 2], ['awaaz', 2], ['os', 1]],
     training: ['dsa', 'oci', 'odp'],
     solved: true,
   },
@@ -212,9 +229,9 @@ export const cvs = {
     title: 'Unity Game Developer',
     about: 'Final-year computer science student who builds 3D games in Unity 6 and C#: enemies that know when you’re looking, cars that would rather roll over, and tests that keep both honest. Available immediately for an internship or junior role.',
     skills: ['code', 'unity', 'tools', 'art'],
-    projects: [['hallway', 5], ['magma', 2], ['relic', 2], ['hollow', 1]],
+    projects: [['hallway', 4], ['awaaz', 2], ['magma', 2], ['relic', 2], ['hollow', 1]],
     note: 'My own projects, made with AI coding help. Some models, animations and sounds are by other people.',
-    beside: [['blender', 2]],
+    beside: [['blender', 1]],
     training: ['dsa'],
     solved: true,
   },
@@ -222,14 +239,14 @@ export const cvs = {
   softwarePlain: {
     page: 'plain', title: 'Software Engineer',
     skills: ['languages', 'web', 'data', 'ai', 'testing'],
-    projects: [['metriverify', 4], ['hostel', 3], ['delvo', 3], ['agent', 2], ['os', 2], ['rental', 2]],
+    projects: [['metriverify', 4], ['hostel', 3], ['delvo', 3], ['awaaz', 2], ['agent', 1], ['os', 1], ['rental', 1]],
     training: ['dsa', 'oci', 'odp'],
     solved: true,
   },
   gamesPlain: {
     page: 'plain', title: 'Unity Game Developer',
     skills: ['code', 'unity', 'tools', 'art'],
-    projects: [['hallway', 6], ['magma', 2], ['relic', 2], ['hollow', 1], ['blender', 1], ['rental', 1]],
+    projects: [['hallway', 5], ['awaaz', 3], ['magma', 2], ['relic', 2], ['hollow', 1], ['blender', 1], ['rental', 1]],
     note: 'My own projects, made with AI coding help. Some models, animations and sounds are by other people.',
     training: ['dsa'],
     solved: true,
