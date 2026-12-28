@@ -8,6 +8,7 @@ export const me = {
   open: 'Open to remote and relocation',
   email: 'basitworks144@gmail.com',
   links: [
+    ['basitx.me', 'https://basitx.me/'],
     ['GitHub', 'https://github.com/Basit0012'],
     ['LinkedIn', 'https://www.linkedin.com/in/md-abdul-basit18/'],
   ],
