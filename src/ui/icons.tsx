@@ -1,14 +1,14 @@
 import {
   siBlender, siCplusplus, siDjango, siDotnet, siExpress, siGithub, siJavascript, siLangchain, siLanggraph, siLaravel,
   siMistralai, siMongodb, siNextdotjs, siNodedotjs, siPostgresql, siPython, siReact, siSass, siSocketdotio, siSupabase,
-  siTailwindcss, siTypescript, siUnity, siVite,
+  siTailwindcss, siThreedotjs, siTypescript, siUnity, siVite,
 } from 'simple-icons'
 
 const marks = {
   Blender: siBlender, 'C++': siCplusplus, Django: siDjango, 'C#': siDotnet, Express: siExpress, JavaScript: siJavascript,
   LangChain: siLangchain, LangGraph: siLanggraph, Laravel: siLaravel, Mistral: siMistralai, MongoDB: siMongodb,
   'Next.js': siNextdotjs, 'Node.js': siNodedotjs, PostgreSQL: siPostgresql, Python: siPython, React: siReact,
-  Sass: siSass, 'Socket.IO': siSocketdotio, Supabase: siSupabase, 'Tailwind CSS': siTailwindcss, TypeScript: siTypescript, 'Unity 6': siUnity, Vite: siVite,
+  Sass: siSass, 'Socket.IO': siSocketdotio, Supabase: siSupabase, 'Tailwind CSS': siTailwindcss, 'Three.js': siThreedotjs, TypeScript: siTypescript, 'Unity 6': siUnity, Vite: siVite,
 }
 export type Tech = keyof typeof marks
 

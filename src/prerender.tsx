@@ -41,6 +41,6 @@ const me = (site: string) => ({
   },
   hasPart: [
     ...cases.map((p) => ({ '@type': 'SoftwareSourceCode', name: p.name, description: p.what, ...(p.code && { codeRepository: p.code }) })),
-    ...games.map((g) => ({ '@type': 'VideoGame', name: g.name, description: g.what, url: g.code })),
+    ...games.map((g) => ({ '@type': 'VideoGame', name: g.name, description: g.what, ...(g.code && { url: g.code }) })),
   ],
 })

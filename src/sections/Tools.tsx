@@ -5,7 +5,7 @@ import { holdWhileScrolling, noGraphicsCard, useOnScreen } from '../lib/screen'
 
 const rows: Tech[][] = [
   ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'C++', 'Socket.IO', 'Express', 'Next.js', 'Tailwind CSS', 'MongoDB', 'JavaScript'],
-  ['Unity 6', 'C#', 'Blender', 'Python', 'Django', 'LangGraph', 'LangChain', 'Mistral', 'Supabase', 'Laravel'],
+  ['Unity 6', 'C#', 'Three.js', 'Blender', 'Python', 'Django', 'LangGraph', 'LangChain', 'Mistral', 'Supabase', 'Laravel'],
 ]
 
 /** Everything I build with, on two belts that run past each other. Point at them, or tap, and they stop. */
