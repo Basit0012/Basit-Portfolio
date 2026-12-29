@@ -252,4 +252,13 @@ export const cvs = {
     training: ['dsa'],
     solved: true,
   },
+  // For web and server jobs at game companies: the multiplayer server first, one Unity game to show I make games too
+  fullStackGames: {
+    page: 'plain', title: 'Full-Stack Developer',
+    skills: ['languages', 'web', 'data', 'testing', 'unity', 'ai'],
+    projects: [['awaaz', 4], ['metriverify', 4], ['hostel', 3], ['delvo', 2], ['hallway', 3]],
+    note: 'The Endless Hallway was also made with AI coding help. Some of its art and sounds are by other people.',
+    training: ['dsa', 'oci', 'odp'],
+    solved: true,
+  },
 }

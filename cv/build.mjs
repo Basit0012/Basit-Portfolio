@@ -80,12 +80,12 @@ ${cv.beside ? `<h2>3D work</h2>${cv.beside.map(project).join('')}` : ''}
 const plainStyle = (size) => `
 @page { size: A4; margin: 12mm 14mm }
 * { box-sizing: border-box; margin: 0; padding: 0 }
-body { font: 400 ${size}pt/1.3 'Times New Roman', Times, serif; color: #000; font-variant-ligatures: none }
+body { font: 400 ${size}pt/1.28 'Times New Roman', Times, serif; color: #000; font-variant-ligatures: none; word-spacing: .07em }
 a { color: inherit; text-underline-offset: 1.5px; text-decoration-thickness: .5pt }
 header { text-align: center }
 h1 { font-size: 2.15em; line-height: 1.15 }
 .role { font-size: 1.12em; font-weight: 700 }
-h2 { margin: 8.5pt 0 4pt; padding-bottom: 1.5pt; border-bottom: .75pt solid #000; font-size: 1.12em; break-after: avoid }
+h2 { margin: 8.5pt 0 4pt; padding-bottom: 1.5pt; border-bottom: .75pt solid #000; font-size: 12pt; break-after: avoid }
 .job { margin-top: 5pt; break-inside: avoid }
 h2 + .job { margin-top: 0 }
 .top { display: flex; justify-content: space-between; gap: 12pt }
@@ -132,6 +132,7 @@ try {
   write('Md_Abdul_Basit_Unity_Game_Developer', cvs.games)
   write('Md_Abdul_Basit_Resume_Software_Engineer', cvs.softwarePlain)
   write('Md_Abdul_Basit_Resume_Game_Developer', cvs.gamesPlain)
+  if (flag > 0) write('Md_Abdul_Basit_Resume_Full_Stack_Games', cvs.fullStackGames)
   if (flag > 0) {
     const all = (list) => Object.keys(list)
     write('Md_Abdul_Basit_Master_CV', { title: 'Master CV: everything, to cut the others from', about: cvs.software.about, skills: all(skills), heading: 'Projects', projects: all(projects).map((id) => [id, 99]), note: cvs.games.note, training: all(training), solved: true }, 2)

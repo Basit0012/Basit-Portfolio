@@ -107,3 +107,4 @@ def write(file, cv, size):
 folder.mkdir(parents=True, exist_ok=True)
 write('Md_Abdul_Basit_Resume_Software_Engineer', facts['cvs']['softwarePlain'], 11)
 write('Md_Abdul_Basit_Resume_Game_Developer', facts['cvs']['gamesPlain'], 11)
+write('Md_Abdul_Basit_Resume_Full_Stack_Games', facts['cvs']['fullStackGames'], 10.5)
