@@ -15,6 +15,7 @@
 @import './graph.css'; /* The GitHub graph */
 @import './shots.css'; /* Pictures, clips, tool lists and rows */
 @import './film.css'; /* The short film */
+@import './reel.css'; /* An upright video from a post */
 @import './demos.css'; /* Try it here: the game systems */
 @import './list.css'; /* The project list and its preview */
 @import './stage.css'; /* The 3D stage */

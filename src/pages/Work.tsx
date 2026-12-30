@@ -5,6 +5,7 @@ import { PlayIcon, TechList } from '../ui/icons'
 import { HallwayDemo, IslandDemo, MagmaDemo } from '../sections/Inside'
 import { Lit } from '../ui/Lit'
 import type { Github } from '../lib/live'
+import { Reel } from '../ui/Reel'
 import { Out, Title, useWatch } from '../ui/parts'
 import { stories } from '../content/work'
 
@@ -20,7 +21,7 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
   const place = all.indexOf(w)
   const next = all[(place + 1) % all.length]
   const home = game ? '/games' : '/projects'
-  const { role, numbers, problem, built, hard, choices, shots: [first, ...shots], result, missing } = stories[w.slug]
+  const { role, numbers, problem, built, hard, choices, reel, shots: [first, ...shots], result, missing } = stories[w.slug]
   const Demo = demos[w.slug]
   const updated = github.repos.find((r) => w.code?.split('/')[4] === r.name)?.pushed
 
@@ -58,6 +59,12 @@ export function Work({ of: w, github }: { of: Project | Game; github: Github }) 
           <h2>{game ? 'The idea' : 'The problem'}</h2>
           <div className="prose is-lead">{problem.map((t) => <Lit key={t}>{t}</Lit>)}</div>
         </section>
+        {reel && (
+          <section className="split">
+            <h2>See it in action</h2>
+            <Reel of={reel} />
+          </section>
+        )}
         <section className="split">
           <h2>What I built</h2>
           <div>

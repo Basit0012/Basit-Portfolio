@@ -1,4 +1,6 @@
 /** The case study of each project and game, for its own page. Every fact here comes from that project's code or README. */
+import type { Posted } from '../ui/Reel'
+
 type Shot = { src: string; alt: string; says: string }
 type Story = {
   /** Whose work it is. */
@@ -6,6 +8,8 @@ type Story = {
   numbers: [value: string, meaning: string][]
   /** For a game, the idea behind it. */
   problem: string[]
+  /** A video of it that I posted. */
+  reel?: Posted
   built: [part: string, what: string][]
   hard: { title: string; text: string[] }
   choices: [what: string, why: string][]
@@ -168,6 +172,15 @@ export const stories: Record<string, Story> = {
       ['6 ms', 'a frame while the dock moves, down from 18 ms'],
     ],
     problem: ['A CV says what I can do. It doesn’t say what I watch, where I grew up or what’s playing at 2 in the morning. I wanted a place for that, and one you’d enjoy poking around in.'],
+    reel: {
+      video: '/media/os-skills.mp4',
+      poster: '/media/os-skills.webp',
+      alt: 'The 2AM OS desktop with the Trash open and a Skills folder in it, under the words: POV, you try to delete my skills from my fake Mac',
+      name: 'Try to delete my skills',
+      says: 'Four attempts, and the Trash argues back every time. Then the genie effect, the terminal and my playlist.',
+      length: '30 seconds, with sound',
+      post: 'https://x.com/basitxek/status/2137612350773764235',
+    },
     built: [
       ['The desktop', 'Windows that drag, resize, stack and shrink into the dock, a menu bar that works, and files you can throw away.'],
       ['Notes and Photos', 'The places I’ve lived as small moving scenes, the films I like as posters drawn for the site, and photos I took.'],

@@ -149,6 +149,21 @@ test('every picture in a case study is there', () => {
   for (const { shots } of Object.values(stories)) for (const s of shots) there(s.src)
 })
 
+test('every posted video in a case study is there, and starts without loading to its end', () => {
+  for (const { reel } of Object.values(stories)) if (reel) {
+    there(reel.poster)
+    there(reel.video)
+    const bytes = readFileSync(file(reel.video))
+    assert.ok(bytes.indexOf('moov') < bytes.indexOf('mdat'), reel.video)
+    assert.ok(kilobytes(reel.poster) < 120, reel.poster)
+    assert.ok(reel.alt.length > 20 && reel.says && reel.length, reel.video)
+  }
+})
+
+test('every posted video links to a post of mine', () => {
+  for (const { reel } of Object.values(stories)) if (reel) assert.ok(reel.post.startsWith(`${links.x}/status/`), reel.post)
+})
+
 test('every picture in a case study is described and has a caption', () => {
   for (const { shots } of Object.values(stories)) for (const s of shots) assert.ok(s.alt.length > 15 && s.says.length > 5, s.src)
 })

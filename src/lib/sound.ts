@@ -77,7 +77,7 @@ function saved() {
   }
 }
 
-const HOVER = '.project, .card, .film-main, .stage-picks button, .island a, .island button, .links a'
+const HOVER = '.project, .card, .film-main, .reel-play, .stage-picks button, .island a, .island button, .links a'
 
 function set(on: boolean) {
   enabled = on
