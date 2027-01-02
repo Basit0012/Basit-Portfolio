@@ -71,7 +71,7 @@ export const projects = {
     ],
   },
   agent: {
-    name: 'Investment Research Agent', what: 'Internship assignment', when: '2026', tech: 'Next.js, TypeScript, LangGraph',
+    name: 'Investment Research Agent', what: 'Hiring assignment', when: '2026', tech: 'Next.js, TypeScript, LangGraph',
     links: [],
     points: [
       'One AI argues for a company, one argues against, and a third judges. Running both sides at once cut a run from 12–15 seconds to 6–8.',
@@ -220,7 +220,7 @@ export const solved = 'Solved more than 195 problems on LeetCode and GeeksforGee
 export const cvs = {
   software: {
     title: 'Software Developer',
-    about: 'Final-year computer science student who builds web systems and tests the parts that usually break: two people pressing the button at once, a certificate someone edited, a source an AI made up. Available now for an internship.',
+    about: 'Final-year computer science student who builds web systems and tests the parts that usually break: two people pressing the button at once, a certificate someone edited, a source an AI made up. Open to work.',
     skills: ['languages', 'web', 'data', 'ai', 'testing'],
     projects: [['metriverify', 3], ['hostel', 3], ['delvo', 2], ['awaaz', 2], ['os', 1]],
     training: ['dsa', 'oci', 'odp'],
@@ -228,7 +228,7 @@ export const cvs = {
   },
   games: {
     title: 'Unity Game Developer',
-    about: 'Final-year computer science student who builds 3D games in Unity 6 and C#: enemies that know when you’re looking, cars that would rather roll over, and tests that keep both honest. Available immediately for an internship or junior role.',
+    about: 'Final-year computer science student who builds 3D games in Unity 6 and C#: enemies that know when you’re looking, cars that would rather roll over, and tests that keep both honest. Open to work.',
     skills: ['code', 'unity', 'tools', 'art'],
     projects: [['hallway', 4], ['awaaz', 2], ['magma', 2], ['relic', 2], ['hollow', 1]],
     beside: [['blender', 1]],
