@@ -132,7 +132,7 @@ export const stories: Record<string, Story> = {
   },
 
   'investment-research-agent': {
-    role: 'Made for an internship assignment',
+    role: 'Made for a hiring assignment',
     numbers: [
       ['6–8 s', 'to a verdict, down from 12–15 s one step at a time'],
       ['4', 'AI steps: research, for, against, judge'],

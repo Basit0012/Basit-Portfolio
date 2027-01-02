@@ -153,7 +153,7 @@ export const projects: Project[] = [
     name: 'Investment Research Agent',
     kind: 'AI agent',
     what: 'Type a company name. One AI argues for investing, another argues against, and a third weighs both and says invest or pass, with how sure it is.',
-    how: 'The two sides never see each other’s case, so neither can sway the other. They also work at the same time, which halved the wait. I built it for an internship assignment.',
+    how: 'The two sides never see each other’s case, so neither can sway the other. They also work at the same time, which halved the wait. I built it for a hiring assignment.',
     colour: 'green',
     chart: {
       height: 186,

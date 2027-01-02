@@ -18,13 +18,13 @@ const ways = [
   ...cvs.map((c) => ({ name: c.name, icon: <FileIcon />, href: c.href, shown: 'One page, PDF' })),
 ]
 
-/** "Open to internships and freelance work". Point at it, tap it or press Enter, and a card with every way to reach me opens above it. */
+/** "Open to work". Point at it, tap it or press Enter, and a card with every way to reach me opens above it. */
 export function Talk() {
   const { open, close, around, button } = usePopup()
   const call = useCall()
   return (
     <div className={`talk${open ? ' is-open' : ''}`} {...around}>
-      <button {...button} className="open" aria-controls="talk"><span>Open to internships and freelance work</span></button>
+      <button {...button} className="open" aria-controls="talk"><span>Open to work</span></button>
       <div className="talk-card" id="talk" role="group" aria-label="Ways to reach me">
         <div className="talk-top">
           <b>Go on, say hi</b>
